@@ -141,15 +141,28 @@ body:has(.deck) > .desk-header {
   text-underline-offset: 0.15em;
 }
 
+.deck-phone .deck-copy {
+  min-width: 0;
+}
+
 .deck-phone .deck-links {
+  container-type: inline-size;
   background: var(--paper);
   border: 2px solid var(--foreground);
   padding: clamp(16px, 2.2vw, 28px);
 }
 
 .deck-demo-link {
-  font-size: clamp(32px, 4.6vw, 62px);
+  --address-max: clamp(32px, 4.6vw, 62px);
+  font-size: clamp(
+    16px,
+    calc(100cqi / (0.61 * var(--address-fit))),
+    var(--address-max)
+  );
   font-weight: 700;
+  white-space: nowrap;
+  overflow-wrap: normal;
+  overflow-x: auto;
 }
 
 .deck-after-session,
@@ -178,7 +191,7 @@ body:has(.deck) > .desk-header {
 
 @media (min-width: 641px), print {
   .deck-phone:has(.deck-qr) .deck-demo-link {
-    font-size: clamp(28px, 3vw, 48px);
+    --address-max: clamp(28px, 3vw, 48px);
   }
 
   .deck .floor-tape {
@@ -242,7 +255,7 @@ body:has(.deck) > .desk-header {
   }
 
   .deck-demo-link {
-    font-size: 24px;
+    --address-max: 24px;
   }
 
   .deck-after-session,
