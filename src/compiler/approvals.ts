@@ -4,6 +4,7 @@ import type { Db } from "../db";
 import { now } from "../lib/clock";
 import { command } from "./commands";
 import { playbookPaths } from "./input";
+import { learnedCounts, logLearned } from "./learned";
 import { getRun, journal } from "./store";
 
 export interface ReplanResult {
@@ -82,8 +83,10 @@ export async function approve(
   const accepted = await acceptPlaybook(root, run.playbook_id, replanner, log);
   if (!accepted) throw new Error("Acceptance tests failed");
   const ids = affectedOrderIds(db, run.record_type);
+  const learned = learnedCounts(root, run.record_type);
   await replanner.setEnabled(run.playbook_id, true);
   log.add("enable", `Enabled ${run.playbook_id}`);
+  logLearned(log, learned);
   try {
     const result = await replanner.replan(ids);
     db.prepare(

@@ -126,6 +126,8 @@
   "ops.compile.enabled": "Diaktifkan oleh {name}",
   "ops.compile.replanned": "{orders} pesanan dirancang semula, {dates} tarikh janji baharu",
   "ops.compile.failed": "Gagal: {reason}",
+  "ops.compile.learned": "Kendali {after} jenis gangguan, naik daripada {before}.",
+  "ops.compile.kind.learned": "Dipelajari",
   "ops.compile.kind.plan": "Rancang",
   "ops.compile.kind.file": "Fail",
   "ops.compile.kind.run": "Jalan",

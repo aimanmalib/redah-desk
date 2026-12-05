@@ -126,6 +126,8 @@
   "ops.compile.enabled": "Enabled by {name}",
   "ops.compile.replanned": "{orders} orders replanned, {dates} new promise dates",
   "ops.compile.failed": "Failed: {reason}",
+  "ops.compile.learned": "Handles {after} kinds of disruption, up from {before}.",
+  "ops.compile.kind.learned": "Learned",
   "ops.compile.kind.plan": "Plan",
   "ops.compile.kind.file": "File",
   "ops.compile.kind.run": "Run",
