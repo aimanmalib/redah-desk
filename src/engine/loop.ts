@@ -24,7 +24,7 @@ import {
 } from "./history";
 import { guard } from "./guard";
 import { loadQueries, type EngineQueries } from "./queries";
-import { highestLevel, levelRank } from "./records";
+import { highestLevel, levelRank, citedDisruptionType } from "./records";
 
 export { latestProposals } from "./audit";
 export { openEscalations } from "./apply";
@@ -194,6 +194,7 @@ function decide(
     order,
     previousStatus,
     proposal,
+    disruptionType: citedDisruptionType(records, draft.disruption_ids),
     result: checked,
     context,
     inputHash: hash,

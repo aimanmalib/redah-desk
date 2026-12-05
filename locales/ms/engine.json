@@ -9,5 +9,9 @@
   "pickup_redirect": "Pembeli boleh mengambil bungkusan di pusat pengambilan dalam daerah",
   "pickup_unavailable": "Tiada pusat pengambilan ditetapkan dalam daerah",
   "watch": "Daerah penghantaran pada paras waspada",
-  "release": "Amaran di daerah penghantaran telah tamat"
+  "release": "Amaran di daerah penghantaran telah tamat",
+  "engine.disruption.flood": "banjir",
+  "engine.disruption.road_closure": "penutupan jalan",
+  "engine.disruption.storm": "ribut",
+  "engine.disruption.other": "gangguan penghantaran"
 }

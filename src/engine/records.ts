@@ -1,5 +1,5 @@
 import { levels } from "../../config/thresholds.json";
-import type { DisruptionRecord, Level } from "../lib/types";
+import type { DisruptionRecord, DisruptionType, Level } from "../lib/types";
 
 export function levelRank(level: Level): number {
   return levels.indexOf(level);
@@ -13,4 +13,13 @@ export function highestLevel(records: DisruptionRecord[]): Level | undefined {
         : highest,
     undefined,
   );
+}
+
+export function citedDisruptionType(
+  records: DisruptionRecord[],
+  evidenceIds: string[],
+): DisruptionType {
+  const cited = records.filter(({ id }) => evidenceIds.includes(id));
+  const level = highestLevel(cited);
+  return cited.find((record) => record.level === level)?.type ?? "other";
 }

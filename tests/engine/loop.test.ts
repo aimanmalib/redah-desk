@@ -1,5 +1,6 @@
 import { afterEach, beforeEach, expect, test } from "vitest";
 import { openDb } from "../../src/db";
+import { renderStoredTemplate } from "../../src/chat/templates";
 import { setNow } from "../../src/lib/clock";
 import type { DisruptionRecord, Order, Playbook } from "../../src/lib/types";
 import {
@@ -168,6 +169,36 @@ test("a new warning reply redirects once, with confirmation left to chat", async
   expect(orderById(db, order.id)?.status).toBe("redirected");
   expect(count("audit_entries")).toBe(2);
   expect(count("messages")).toBe(2);
+});
+
+test("stores questions that render the full flood message in both buyer locales", async () => {
+  insertOrder({ ...order, id: "second", buyer_lang: "en" });
+  records = [{ ...record, level: "warning" }];
+  await runLoop(db, options());
+
+  const messages = db
+    .prepare<
+      [],
+      {
+        template_id: string;
+        locale: Order["buyer_lang"];
+        template_vars: string;
+      }
+    >("SELECT template_id, locale, template_vars FROM messages ORDER BY rowid")
+    .all();
+  expect(
+    messages.map(({ template_id, locale, template_vars }) =>
+      renderStoredTemplate(template_id, locale, JSON.parse(template_vars)),
+    ),
+  ).toEqual([
+    'Hai Mira, pesanan order (Books) dijadualkan ke Klang. Kawasan itu sedang mengalami banjir. Adakah anda masih di alamat 1 Jalan Baru? Balas "ya" atau beritahu lokasi anda sekarang. (Mesej automatik; lokasi anda hanya digunakan untuk pesanan ini.)',
+    'Hi Mira, order second (Books) is on its way to Klang. That area is affected by flood. Are you still at 1 Jalan Baru? Reply "yes" or tell us where you are now. (Automated message; your location is used only for this order.)',
+  ]);
+  expect(latestProposals(db)[0]?.proposal).toMatchObject({
+    reason_code: "flood_awaiting_buyer",
+    reason_ms: "Menunggu pengesahan lokasi daripada pembeli",
+    reason_en: "Waiting for the buyer to confirm their location",
+  });
 });
 
 test.each(["warning", "watch", null] as const)(
