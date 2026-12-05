@@ -302,7 +302,7 @@ export function Ops({
           <DistrictMap board={view.board} query={query} t={t} />
           <Escalations snapshot={snapshot} query={query} t={t} />
         </div>
-        <Signals snapshot={view} t={t} />
+        <Signals snapshot={view} t={t} query={query} />
       </div>
       <div className="desk-pair compiler-pair">
         <BulletinForm

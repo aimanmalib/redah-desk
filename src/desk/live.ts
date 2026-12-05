@@ -14,6 +14,8 @@ import { listPlaybooks } from "../engine/child";
 import { mode, now } from "../lib/clock";
 import type { DisruptionRecord, Signal } from "../lib/types";
 import { affectedOrders } from "../orders/queries";
+import { matchDistrict } from "../signals/districts";
+import type { DeskSignal } from "./signals";
 import { activeRecordsByDistrict, latestSignals } from "../signals/store";
 import type { DeskSnapshot } from "./_fixtures";
 import type { DeskOrder, District } from "./board";
@@ -134,8 +136,19 @@ function readSignals(db: Db, at: string) {
     source: Signal["source"],
     reading_at: string,
     raw: string,
+    state: DeskSignal["state"],
+    district: DeskSignal["district"],
     stale = false,
-  ): Signal => ({ id, source, fetched_at: at, reading_at, raw, stale });
+  ): DeskSignal => ({
+    id,
+    source,
+    fetched_at: at,
+    reading_at,
+    raw,
+    state,
+    district,
+    stale,
+  });
   return [
     ...readings.jps.flatMap((row, index) =>
       row.reading_at
@@ -145,16 +158,32 @@ function readSignals(db: Db, at: string) {
               "jps",
               row.reading_at,
               row.station_name,
+              row.state,
+              matchDistrict(row.state, row.district) ?? row.district,
               row.stale,
             ),
           ]
         : [],
     ),
     ...readings.met.map((row) =>
-      signal(row.id, "met", row.reading_at, row.evidence?.title ?? ""),
+      signal(
+        row.id,
+        "met",
+        row.reading_at,
+        row.evidence?.title ?? "",
+        row.state,
+        row.district,
+      ),
     ),
     ...readings.jkm.map((row, index) =>
-      signal(`jkm-${index}`, "jkm", row.reading_at, row.district),
+      signal(
+        `jkm-${index}`,
+        "jkm",
+        row.reading_at,
+        row.district,
+        row.state,
+        row.district,
+      ),
     ),
   ];
 }

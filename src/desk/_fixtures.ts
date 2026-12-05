@@ -1,3 +1,4 @@
+import type { DeskSignal } from "./signals";
 import clock from "../../config/clock.json";
 import registry from "../../config/playbooks.json";
 import templates from "../../config/templates.json";
@@ -263,7 +264,7 @@ export type DeskSnapshot = {
   at: string;
   orders: DeskOrder[];
   board: District[];
-  signals: Signal[];
+  signals: DeskSignal[];
   sources: Signal["source"][];
   queue: Escalation[];
   playbooks: RegistryEntry[];
