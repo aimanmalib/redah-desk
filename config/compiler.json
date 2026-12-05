@@ -1,6 +1,9 @@
 {
-  "rehearsal": null,
-  "open_pr": true,
+  "rehearsal": {
+    "branch": "playbook/road-closure-6",
+    "pr": 1
+  },
+  "open_pr": false,
   "compile_timeout_s": 240,
   "read_only": ["src/engine/", "src/lib/", "src/db/", "config/"],
   "policy_intents": {

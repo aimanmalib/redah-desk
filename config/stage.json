@@ -126,6 +126,18 @@
       "headline": "stage.beat.replay.headline",
       "caption": "stage.beat.replay.caption",
       "status": {}
+    },
+    {
+      "id": "built",
+      "rail": 7,
+      "ops": "/built",
+      "chat": null,
+      "rider": null,
+      "side": null,
+      "focus": [],
+      "headline": "stage.beat.built.headline",
+      "caption": "stage.beat.built.caption",
+      "status": {}
     }
   ],
   "personas": {
