@@ -15,6 +15,7 @@ interface Props {
   available: boolean;
   words: Record<string, string>;
   previewCaption?: string;
+  backLabel?: string;
 }
 
 function CallHeader({ orderId, locale, embed, words, previewCaption }: Props) {
@@ -120,6 +121,11 @@ export function CallPhone(props: Props) {
           <Button asChild variant="outline">
             <Link href={chat}>{t("chat")}</Link>
           </Button>
+          {props.backLabel && (
+            <Link href="/try" prefetch={false} className="underline">
+              {props.backLabel}
+            </Link>
+          )}
         </div>
       )}
     </main>
