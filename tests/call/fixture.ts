@@ -1,13 +1,17 @@
 import { openDb } from "../../src/db";
 import { decideOrder } from "../../src/engine/loop";
 import { setNow } from "../../src/lib/clock";
+import type { Locale } from "../../src/lib/i18n";
 import { upsertRecords } from "../../src/signals/store";
 import { at, order, record } from "../engine/fixtures";
 
 export const id = "call-order";
 export const buyer = "Private Fixture Buyer";
 
-export async function callFixture() {
+export async function callFixture(
+  level: "warning" | "danger" = "warning",
+  buyerLang: Locale = order.buyer_lang,
+) {
   setNow(at);
   const db = openDb(":memory:");
   db.prepare(
@@ -24,10 +28,11 @@ export async function callFixture() {
     ...order,
     id,
     buyer_name: buyer,
+    buyer_lang: buyerLang,
     address: JSON.stringify(order.address),
     cod: Number(order.cod),
   });
-  upsertRecords(db, [{ ...record, level: "warning" }]);
+  upsertRecords(db, [{ ...record, level }]);
   await decideOrder(db, id);
   return db;
 }
