@@ -25,6 +25,22 @@ export function fetchJps(code: string): Promise<string> {
   return fetchText(jpsUrl(code));
 }
 
+const expectedHeaders = [
+  "No.",
+  "Station ID",
+  "Station Name",
+  "District",
+  "Main Basin",
+  "Sub River Basin",
+  "Last Updated",
+  "Water Level (m)",
+  "Threshold",
+  "Normal",
+  "Alert",
+  "Warning",
+  "Danger",
+];
+
 export function parseJps(html: string, code: string): StationReading[] {
   const $ = load(html);
   const state =
@@ -33,6 +49,22 @@ export function parseJps(html: string, code: string): StationReading[] {
     .filter((_, element) => /Station ID/i.test($(element).find("th").text()))
     .first();
   if (!table.length) throw new Error("JPS station table missing");
+  const headers = table
+    .find("tr > th")
+    .map((_, cell) =>
+      $(cell)
+        .text()
+        .trim()
+        .replace(/\s+/g, " ")
+        .replace(/\(Graph\)$/, ""),
+    )
+    .get();
+  if (
+    headers.length !== expectedHeaders.length ||
+    headers.some((header, index) => header !== expectedHeaders[index])
+  ) {
+    throw new Error("JPS station table schema changed");
+  }
   return table
     .find("tr")
     .toArray()

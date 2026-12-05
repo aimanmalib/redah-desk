@@ -7,7 +7,7 @@ import type { decideOrder } from "../engine/loop";
 import { now } from "../lib/clock";
 import type { Message, Order } from "../lib/types";
 import { orderById } from "../orders/queries";
-import { classifyReply, unclearReply } from "./classifier";
+import { classifyReply, locationNeedsReview, unclearReply } from "./classifier";
 import { escalateReply } from "./escalation";
 import { openQuestion, repeatedUnclear, timedOutOrders } from "./questions";
 import { renderStoredTemplate, templateFields } from "./templates";
@@ -153,10 +153,11 @@ function saveClassifiedReply(
       const handoff =
         intent === "complaint_or_money"
           ? intent
-          : intent === "unclear" &&
-              question !== null &&
-              repeatedUnclear(db, orderId, question)
-            ? intent
+          : reason === locationNeedsReview ||
+              (intent === "unclear" &&
+                question !== null &&
+                repeatedUnclear(db, orderId, question))
+            ? "unclear"
             : null;
       if (handoff && !terminal) escalateReply(db, order, reply, handoff);
       return {

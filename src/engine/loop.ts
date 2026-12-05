@@ -289,11 +289,11 @@ export async function decideOrders(
     .transaction(() => {
       const { queries, time } = run;
       const records = queries.activeRecordsByDistrict(db, time);
-      const candidates = ids ?? loopOrderIds(db, records, queries);
+      const candidates = ids
+        ? [...new Set(ids)].flatMap((id) => queries.orderById(db, id) ?? [])
+        : loopOrders(db, records, queries);
       const decisions: Applied[] = [];
-      for (const id of new Set(candidates)) {
-        const order = queries.orderById(db, id);
-        if (!order) continue;
+      for (const order of candidates) {
         const result = decide(db, order, districtRecords(order, records), run);
         if (result) decisions.push(result);
       }
@@ -302,11 +302,11 @@ export async function decideOrders(
     .immediate();
 }
 
-function loopOrderIds(
+function loopOrders(
   db: Db,
   records: Map<string, DisruptionRecord[]>,
   queries: EngineQueries,
-): string[] {
+): Order[] {
   const affected = records.size
     ? queries.affectedOrders(db, [...records.keys()])
     : [];
@@ -314,7 +314,13 @@ function loopOrderIds(
     db,
     "SELECT id FROM orders WHERE status IN ('held', 'awaiting_buyer')",
   ).all() as { id: string }[];
-  return [...affected, ...held].map(({ id }) => id);
+  const orders = new Map(affected.map((order) => [order.id, order]));
+  for (const { id } of held) {
+    if (orders.has(id)) continue;
+    const order = queries.orderById(db, id);
+    if (order) orders.set(id, order);
+  }
+  return [...orders.values()];
 }
 
 export async function runLoop(db: Db, options: Options = {}) {

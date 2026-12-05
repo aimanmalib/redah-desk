@@ -52,7 +52,7 @@ export function latestBulletin(db: Db) {
   const records = recordsById(
     db,
     ids.map(({ id }) => id),
-  );
+  ).filter(({ status }) => status !== "expired");
   return {
     sourceId: signal.id,
     text: signal.raw,

@@ -1,5 +1,8 @@
 import { z } from "zod";
+import models from "../../config/models.json";
 import thresholds from "../../config/thresholds.json";
+import en from "../../locales/en/desk.json";
+import ms from "../../locales/ms/desk.json";
 import { now } from "../lib/clock";
 import { getModel, type Model } from "../lib/model";
 import type { DisruptionRecord, Signal } from "../lib/types";
@@ -44,6 +47,84 @@ function reviewReason(
   return null;
 }
 
+async function completeBeforeDeadline(model: Model, prompt: string) {
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  try {
+    const deadline = new Promise<never>((_, reject) => {
+      timer = setTimeout(reject, models.model_timeout_ms);
+    });
+    return await Promise.race([model.complete(resultSchema, prompt), deadline]);
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+function reviewNote(
+  signal: Signal,
+  reason: string,
+  summary_ms: string,
+  summary_en: string,
+): DisruptionRecord {
+  return {
+    id: signalId(signal.id, reason),
+    type: "other",
+    level: "watch",
+    state: null,
+    district: null,
+    source_refs: [signal.id],
+    starts_at: signal.fetched_at,
+    expires_at: signal.fetched_at,
+    confidence: 0,
+    summary_ms,
+    summary_en,
+    status: "needs_review",
+    review_reason: reason,
+    created_by: "bulletin-model",
+  };
+}
+
+function bulletinRecord(
+  signal: Signal,
+  row: z.infer<typeof resultSchema>["records"][number],
+): DisruptionRecord {
+  const { fetched_at: pasted_at, raw: text } = signal;
+  const state = row.state ? stateName(row.state) : null;
+  const district =
+    state && row.district ? matchDistrict(state, row.district) : null;
+  const reason = reviewReason(row, district, text);
+  const expires_at = new Date(row.expires_at).toISOString();
+  const expired = Date.parse(expires_at) <= Date.parse(pasted_at);
+  return {
+    ...row,
+    id: signalId(
+      signal.id,
+      row.type,
+      state,
+      district ?? row.district,
+      row.level,
+      expires_at,
+      row.quote,
+    ),
+    state,
+    district,
+    expires_at,
+    source_refs: [signal.id],
+    starts_at: pasted_at,
+    summary_ms: row.quote,
+    summary_en: row.quote,
+    created_by:
+      process.env.REDAH_FAKE_MODEL === "1" ? "recorded run" : "bulletin-model",
+    status: expired ? "expired" : reason ? "needs_review" : "active",
+    review_reason: reason,
+    evidence: {
+      source: "bulletin",
+      reading_at: pasted_at,
+      type: row.type,
+      expires_at,
+    },
+  };
+}
+
 export async function normaliseBulletin(
   bulletin: Bulletin,
   model: Model = getModel(),
@@ -68,68 +149,34 @@ export async function normaliseBulletin(
     text,
   ].join("\n");
   try {
-    const result = await model.complete(resultSchema, prompt);
+    const result = await completeBeforeDeadline(model, prompt);
+    if (result.records.length === 0) {
+      return {
+        signal,
+        records: [
+          reviewNote(
+            signal,
+            "No district named",
+            ms["ops.bulletin.no_district"],
+            en["ops.bulletin.no_district"],
+          ),
+        ],
+      };
+    }
     return {
       signal,
-      records: result.records.map((row) => {
-        const state = row.state ? stateName(row.state) : null;
-        const district =
-          state && row.district ? matchDistrict(state, row.district) : null;
-        const reason = reviewReason(row, district, text);
-        const expires_at = new Date(row.expires_at).toISOString();
-        return {
-          ...row,
-          id: signalId(
-            signal.id,
-            row.type,
-            state,
-            district ?? row.district,
-            row.level,
-            expires_at,
-            row.quote,
-          ),
-          state,
-          district,
-          expires_at,
-          source_refs: [signal.id],
-          starts_at: pasted_at,
-          summary_ms: row.quote,
-          summary_en: row.quote,
-          created_by:
-            process.env.REDAH_FAKE_MODEL === "1"
-              ? "recorded run"
-              : "bulletin-model",
-          status: reason ? "needs_review" : "active",
-          review_reason: reason,
-          evidence: {
-            source: "bulletin",
-            reading_at: pasted_at,
-            type: row.type,
-            expires_at,
-          },
-        };
-      }),
+      records: result.records.map((row) => bulletinRecord(signal, row)),
     };
   } catch {
     return {
       signal,
       records: [
-        {
-          id: signalId(signal.id, "unavailable"),
-          type: "other",
-          level: "watch",
-          state: null,
-          district: null,
-          source_refs: [signal.id],
-          starts_at: pasted_at,
-          expires_at: pasted_at,
-          confidence: 0,
-          summary_ms: "Perlu semakan: model tidak tersedia",
-          summary_en: "Needs review: model unavailable",
-          status: "needs_review",
-          review_reason: "needs review: model unavailable",
-          created_by: "bulletin-model",
-        },
+        reviewNote(
+          signal,
+          "needs review: model unavailable",
+          "Perlu semakan: model tidak tersedia",
+          "Needs review: model unavailable",
+        ),
       ],
     };
   }
