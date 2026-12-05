@@ -41,5 +41,8 @@
   "landing.today.others": "Bencana lain pada halaman itu hari ini, ikut daerah: {list}.",
   "landing.today.type.kebakaran": "kebakaran",
   "landing.today.type.tanah_runtuh": "tanah runtuh",
-  "landing.today.type.ribut": "ribut"
+  "landing.today.type.ribut": "ribut",
+  "landing.built": "Cara Codex membina ini hari ini: {runs} larian atas {cards} kad tugas.",
+  "landing.more.exercise": "Banjir yang dirakam sebagai latihan meja",
+  "landing.more.sources": "Suapan rasmi yang meja baca"
 }
