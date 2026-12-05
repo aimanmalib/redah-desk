@@ -1,0 +1,398 @@
+.floor-tape {
+  --tape-max: 61px;
+  --tape-clip: polygon(
+    0 0,
+    100% 0,
+    calc(100% - 10px) 12.5%,
+    100% 25%,
+    calc(100% - 10px) 37.5%,
+    100% 50%,
+    calc(100% - 10px) 62.5%,
+    100% 75%,
+    calc(100% - 10px) 87.5%,
+    100% 100%,
+    0 100%
+  );
+  width: fit-content;
+  max-width: 100%;
+  margin-left: calc(-1 * var(--desk-margin, 32px));
+  background: var(--foreground);
+  padding: 2px 2px 2px 0;
+  clip-path: var(--tape-clip);
+  font: 800
+    clamp(
+      20px,
+      calc((100vw - 64px) / (0.48 * var(--tape-fit))),
+      var(--tape-max)
+    ) /
+    1 var(--font-display);
+  text-transform: uppercase;
+  animation: tape-feed 700ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.floor-tape-stage,
+.floor-tape-hero {
+  --tape-max: 84px;
+}
+.floor-tape-paper {
+  display: block;
+  background: var(--paper);
+  clip-path: var(--tape-clip);
+  padding: 11px 35px 14px max(16px, var(--desk-margin, 32px));
+}
+.floor-clock {
+  margin-top: 10px;
+  padding: 2px 0 4px 340px;
+  min-height: 26px;
+  color: var(--muted-foreground);
+  font-size: 14.5px;
+}
+.floor-clock time {
+  font-family: var(--font-mono);
+  font-weight: 700;
+}
+[data-viewing-hour="true"] .floor-clock {
+  background: var(--accent);
+}
+.floor-belt {
+  position: relative;
+  height: 70px;
+  margin-left: calc(-1 * var(--desk-margin, 32px));
+  padding-left: var(--desk-margin, 32px);
+  background: var(--belt);
+  border-block: 4px solid var(--belt-edge);
+}
+.belt-track {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+.belt-track::before {
+  content: "";
+  position: absolute;
+  inset: 0 -40px;
+  background-size: 40px 100%;
+  background-image: repeating-linear-gradient(
+    90deg,
+    var(--belt-stripe) 0 3px,
+    transparent 3px 40px
+  );
+  animation: belt-track 1s linear infinite;
+}
+.belt-parcel {
+  position: absolute;
+  left: -40px;
+  top: 16px;
+  display: block;
+  width: 38px;
+  height: 30px;
+  background: var(--box);
+  border: 2px solid var(--box-edge);
+  animation: belt-parcel 10s linear infinite;
+}
+.belt-parcel::before {
+  content: "";
+  display: block;
+  margin-top: 8px;
+  height: 6px;
+  background: var(--box-tape);
+}
+.belt-parcel::after {
+  content: "";
+  position: absolute;
+  top: 8px;
+  right: 3px;
+  width: 9px;
+  height: 10px;
+  background: var(--paper);
+}
+.belt-gate {
+  position: absolute;
+  z-index: 1;
+  top: -22px;
+  left: calc(var(--desk-margin, 32px) + 172px);
+  width: 150px;
+  height: 106px;
+  text-align: center;
+  border-inline: 10px solid var(--foreground);
+  font-family: var(--font-display);
+  font-weight: 800;
+  text-transform: uppercase;
+}
+.belt-gate strong {
+  display: block;
+  margin-inline: -10px;
+  padding-block: 2px;
+  background: var(--follow);
+  font-size: 19px;
+  letter-spacing: 0.08em;
+}
+.belt-gate div {
+  display: flex;
+  justify-content: center;
+  gap: 4px;
+  padding-top: 11px;
+}
+.belt-gate div span {
+  padding: 0 5px;
+  font-size: 13.5px;
+}
+.belt-exit {
+  position: absolute;
+  inset: -4px 0 -4px auto;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  justify-content: center;
+  width: 224px;
+  background: var(--foreground);
+  color: var(--paper);
+  font: 800 40px/1 var(--font-display);
+}
+.belt-exit p {
+  max-width: 112px;
+  font-size: 12.5px;
+  text-transform: uppercase;
+}
+.floor-lanes {
+  display: grid;
+  grid-template-columns: 5fr 5fr 3fr 3fr;
+}
+.floor-lane {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  min-width: 0;
+  min-height: 232px;
+  border-left: 5px solid var(--lane);
+  border-bottom: 5px solid var(--lane);
+  padding: 13px 10px 6px;
+}
+.floor-lane:last-child {
+  border-right: 5px solid var(--lane);
+}
+.lane-boxes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--box-gap-y, 4px) var(--box-gap-x, 4px);
+  align-content: start;
+}
+.lane-box {
+  display: inline-block;
+  flex: 0 0 auto;
+  width: var(--box-width, 18px);
+  height: var(--box-height, 15px);
+  border: 1px solid var(--box-edge);
+  background: var(--box);
+  position: relative;
+}
+.lane-box::before {
+  content: "";
+  display: block;
+  height: 2px;
+  background: var(--box-tape);
+  margin-top: 35%;
+}
+.lane-box[data-changed="true"] {
+  border-color: var(--follow);
+}
+.lane-box[data-followed="true"] {
+  outline: 2px solid var(--follow);
+  outline-offset: 1px;
+}
+.lane-footer {
+  margin-top: auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 5px 9px;
+  padding-top: 6px;
+}
+.lane-total {
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  font-weight: 800;
+  line-height: 0.95;
+}
+.lane-total > span:first-child {
+  font-size: 80px;
+}
+.lane-total > span:nth-child(2) {
+  font-size: 22px;
+  padding-top: 4px;
+}
+.lane-total:hover,
+.lane-order:hover,
+.note-title a:hover {
+  text-decoration: underline;
+}
+.lane-change,
+.lane-decide {
+  font-size: 12px;
+  padding: 2px 5px;
+  border: 1px solid var(--foreground);
+  background: var(--paper);
+}
+.lane-order {
+  margin-top: 6px;
+  font-size: 13px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.floor-lanes[data-framed="true"] {
+  height: 266px;
+  grid-template-columns: 268fr 268fr 160fr 175fr;
+}
+.floor-lanes[data-framed="true"] .floor-lane {
+  min-height: 0;
+}
+.floor-lanes[data-framed="true"] .lane-box[data-followed="true"] {
+  outline: none;
+  background: transparent;
+}
+.floor-lanes[data-framed="true"] .lane-box[data-followed="true"]::before {
+  display: none;
+}
+.floor-lanes[data-narrow="medium"] {
+  --box-width: 14px;
+  --box-height: 12px;
+  --box-gap-x: 3px;
+  --box-gap-y: 3px;
+}
+.floor-lanes[data-narrow="small"] {
+  --box-width: 10px;
+  --box-height: 8px;
+  --box-gap-x: 2px;
+  --box-gap-y: 2px;
+}
+.floor-stamp {
+  display: inline-block;
+  width: max-content;
+  max-width: 100%;
+  padding: 3px 10px;
+  color: var(--destructive);
+  border: 3px double var(--follow);
+  border-radius: 5px;
+  font: 800 19px/1.1 var(--font-display);
+  text-transform: uppercase;
+  animation: stamp-land 320ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.floor-sheet,
+.note-paper {
+  background: var(--paper);
+  border: 2px solid var(--foreground);
+  box-shadow: 0 20px 30px -20px
+    color-mix(in srgb, var(--foreground), transparent 60%);
+}
+.floor-sheet {
+  padding: 14px;
+  min-width: 0;
+}
+.floor-sheet > .floor-stamp {
+  display: block;
+  margin: 10px 0 0 auto;
+}
+.note-title {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 5px;
+}
+.note-title a {
+  font-weight: 700;
+}
+.note-paper {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  position: relative;
+}
+.note-paper small {
+  display: block;
+  font: 700 12px/1.1 var(--font-display);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.note-identity {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-bottom: 2px solid var(--foreground);
+}
+.note-identity p {
+  padding: 10px;
+}
+.note-identity p + p {
+  border-left: 1px solid var(--border);
+}
+.note-address {
+  border-right: 2px solid var(--foreground);
+}
+.note-log {
+  padding: 10px;
+  min-width: 0;
+}
+.note-log ol {
+  margin-block: 6px;
+}
+.note-log li {
+  display: grid;
+  grid-template-columns: 43px 1fr;
+  gap: 6px;
+  padding-block: 2px;
+  border-bottom: 1px solid var(--border);
+  font-size: 13.5px;
+}
+.note-log .floor-stamp {
+  display: block;
+  margin-left: auto;
+}
+.note-parcel {
+  position: absolute;
+  z-index: 1;
+  top: -17px;
+  outline: 2px solid var(--follow);
+  outline-offset: 1px;
+}
+[data-framed="true"] .note-title {
+  display: none;
+}
+[data-framed="true"] .note-paper {
+  height: 184px;
+}
+[data-framed="true"] .note-log li span:last-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+@keyframes tape-feed {
+  from {
+    transform: translateX(-101%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+@keyframes belt-track {
+  to {
+    transform: translateX(40px);
+  }
+}
+@keyframes belt-parcel {
+  to {
+    transform: translateX(calc(100vw + 40px));
+  }
+}
+@keyframes stamp-land {
+  from {
+    transform: scale(1.9);
+    opacity: 0;
+  }
+  80% {
+    transform: scale(0.96);
+  }
+  to {
+    transform: scale(1);
+  }
+}
