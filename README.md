@@ -25,7 +25,7 @@ before the event in `data/fixtures/` and `data/ref/` (JPS water-level pages, Met
 postcode dataset, a station registry, DOSM district population, a district name table, a public-domain coastline from Natural
 Earth), and sample data the team wrote (one bulletin with its expected normaliser output, buyer replies with their expected
 classifications, and three synthetic voice notes of those replies made with ElevenLabs text to speech; the fake model returns these
-when the network or the model is down).
+when the network or the model is down). The upgrade cards in cards/ (U1 to U12) were written on the day, after the product ran end to end; the other cards were written before the event.
 
 ## What you see
 
@@ -97,7 +97,9 @@ The model reads a pasted notice and sorts a buyer's reply. It never chooses an a
 | `/rider` | Choose a district to view rider assignments. |
 | `/built` | Read how Redah was built. |
 | `/exercise` | Open the tabletop exercise sheet. |
-| `/sources` | Review the sources behind disruption records. |
+| `/sources` | See which official feeds the desk reads. |
+| `/evals` | See how each model did on the desk's own prompts. |
+| `/deck` | Read the pitch deck; its figures come from the product. |
 
 ## Status
 
