@@ -103,6 +103,9 @@ export function Compiler({
       ({ kind, status }) => kind === "replan" && status === "passed",
     ),
   );
+  const rehearsed = snapshot?.events.some(
+    ({ kind, status }) => kind === "replay" && status === "passed",
+  );
   const timedOut =
     run && (run.elapsed_ms ?? 0) >= config.compile_timeout_s * 1000;
   return (
@@ -145,7 +148,13 @@ export function Compiler({
                   {(event.elapsed_ms / 1000).toFixed(1)} s
                 </span>
                 <b>{t(kindKey(event.kind))}</b>
-                <span>{event.text}</span>
+                <span>
+                  {event.kind === "replay" && event.status === "passed"
+                    ? fill(t("ops.compile.replayed"), {
+                        pr: event.text.match(/#(\d+)$/)?.[1] ?? "",
+                      })
+                    : event.text}
+                </span>
               </li>
             ))
           ) : (
@@ -155,17 +164,20 @@ export function Compiler({
           )}
         </ol>
         <div className="compile-controls">
-          {runId && tested && !approved && run?.status === "green" && (
-            <Button
-              disabled={pending}
-              onClick={() =>
-                void request("/api/playbooks/approve", "POST", { runId })
-              }
-            >
-              {t("ops.playbooks.approve")}
-            </Button>
-          )}
-          {runId && tested && (
+          {runId &&
+            (tested || rehearsed) &&
+            !approved &&
+            run?.status === "green" && (
+              <Button
+                disabled={pending}
+                onClick={() =>
+                  void request("/api/playbooks/approve", "POST", { runId })
+                }
+              >
+                {t("ops.playbooks.approve")}
+              </Button>
+            )}
+          {runId && run?.status === "green" && (
             <Button
               disabled={pending}
               variant="outline"

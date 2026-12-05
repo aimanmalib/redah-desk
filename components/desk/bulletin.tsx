@@ -16,7 +16,7 @@ import { LevelChip, Panel } from "./shared";
 export function BulletinForm({
   query,
   playbooks,
-  initial,
+  initial: bulletin,
 }: {
   query: DeskQuery;
   playbooks: DeskSnapshot["playbooks"];
@@ -24,7 +24,6 @@ export function BulletinForm({
 }) {
   const { t } = useLocale();
   const router = useRouter();
-  const [bulletin, setBulletin] = useState(initial);
   const [pending, setPending] = useState(false);
   const [error, setError] = useState(false);
 
@@ -43,7 +42,6 @@ export function BulletinForm({
         body: JSON.stringify({ text }),
       });
       if (!response.ok) throw new Error();
-      setBulletin((await response.json()) as DeskSnapshot["bulletin"]);
       router.refresh();
     } catch {
       setError(true);
@@ -102,7 +100,7 @@ function BulletinRow({
 }) {
   const { t } = useLocale();
   const router = useRouter();
-  const [confirmed, setConfirmed] = useState(record.status === "active");
+  const confirmed = record.status === "active";
   const [pending, setPending] = useState(false);
   const [error, setError] = useState(false);
   const [intent, setIntent] = useState(
@@ -129,7 +127,6 @@ function BulletinRow({
       );
       if (!response.ok) throw new Error();
       if (endpoint === "confirm") {
-        setConfirmed(true);
         router.refresh();
       } else {
         const { runId } = (await response.json()) as { runId: string };
@@ -142,7 +139,7 @@ function BulletinRow({
     }
   }
 
-  const review = !confirmed || !record.district;
+  const review = record.status === "needs_review" || !record.district;
   return (
     <li>
       <strong>{record.district ?? t("ops.bulletin.no_district")}</strong>{" "}
@@ -163,7 +160,7 @@ function BulletinRow({
               },
             )}
       </p>
-      {review && record.district && (
+      {record.status === "needs_review" && record.district && (
         <Button disabled={pending} onClick={() => void submit("confirm")}>
           {t("ops.bulletin.confirm")}
         </Button>
@@ -179,7 +176,7 @@ function BulletinRow({
             />
           </label>
           <Button
-            disabled={pending || review}
+            disabled={pending || !confirmed}
             onClick={() => void submit("compile")}
           >
             {t("ops.bulletin.write_playbook")}

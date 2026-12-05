@@ -212,6 +212,7 @@ function OpsLanes({
   return (
     <Lanes
       lanes={floor.lanes}
+      highestRevision={view.highest}
       revisions={Object.fromEntries(
         view.orders.map(({ order, rowid }) => [order.id, rowid]),
       )}
@@ -335,7 +336,10 @@ export function Ops({
               level === "watch" && action === "deliver_as_normal",
           ).length
         }
-        highest={Math.max(0, ...snapshot.orders.map(({ rowid }) => rowid))}
+        highest={
+          snapshot.highest ??
+          Math.max(0, ...snapshot.orders.map(({ rowid }) => rowid))
+        }
       />
       {audit && (
         <AuditDrawer row={audit} close={opsLink(query, { audit: undefined })} />

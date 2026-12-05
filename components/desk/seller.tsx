@@ -10,6 +10,7 @@ import {
 } from "../../src/desk/format";
 import type { Locale } from "../../src/lib/i18n";
 import { Sheet } from "../floor/sheet";
+import { Replay } from "./replay";
 import { Refresh } from "./runtime";
 import { LevelChip } from "./shared";
 
@@ -27,6 +28,7 @@ function SellerRow({
   const question = row.messages.find(
     ({ template_id }) => template_id === "ask_still_here",
   );
+  const evidence = row.records[0]?.evidence;
   const reply = row.messages.findLast(({ direction }) => direction === "in");
   return (
     <li data-followed={followed}>
@@ -35,6 +37,16 @@ function SellerRow({
         {row.order.address.district}, {row.order.address.state}
         <br />
         <LevelChip level={row.level} t={t} />
+      </div>
+      <div>
+        {evidence && (
+          <>
+            <strong>{t(`desk.source.${evidence.source}`)}</strong>{" "}
+            <time className="font-mono">{clockTime(evidence.reading_at)}</time>
+            <br />
+            {evidenceText(evidence, row.level, t)}
+          </>
+        )}
       </div>
       <div>
         <strong>{t(`action.${row.action}`)}</strong>
@@ -130,11 +142,16 @@ export function Seller({
         {rows.length > 0 && (
           <>
             <div className="seller-columns" aria-hidden="true">
-              {["order", "destination", "action", "buyer", "promise"].map(
-                (column) => (
-                  <b key={column}>{t(`seller.${column}`)}</b>
-                ),
-              )}
+              {[
+                "order",
+                "destination",
+                "signal",
+                "action",
+                "buyer",
+                "promise",
+              ].map((column) => (
+                <b key={column}>{t(`seller.${column}`)}</b>
+              ))}
             </div>
             <ul className="seller-orders">
               {rows.map((row) => (
@@ -168,6 +185,7 @@ export function Seller({
           </>
         )}
       </Sheet>
+      <Replay rows={snapshot.replay} framed={framed} />
     </main>
   );
 }
