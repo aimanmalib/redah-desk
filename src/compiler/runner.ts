@@ -1,4 +1,5 @@
 import type { ThreadEvent } from "@openai/codex-sdk";
+import { commandEnvironment } from "./commands";
 import type { CompileInput } from "./input";
 
 export interface Runner {
@@ -20,7 +21,7 @@ export async function loadCodex() {
 export const codexRunner: Runner = {
   async *run(prompt, { root, signal }) {
     const Codex = await loadCodex();
-    const codex = new Codex();
+    const codex = new Codex({ env: commandEnvironment() });
     const thread = codex.startThread({
       workingDirectory: root,
       sandboxMode: "workspace-write",
