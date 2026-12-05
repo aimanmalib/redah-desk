@@ -6,5 +6,8 @@
   "try.no_warning": "Tiada amaran aktif",
   "try.call": "Jawab panggilan",
   "try.chat": "Balas melalui chat",
-  "try.taken": "Semua bungkusan demo sudah diambil. Tonton di pentas."
+  "try.taken": "Semua bungkusan demo sudah diambil. Tonton di pentas.",
+  "try.done.title": "Apa yang meja buat dengan jawapan anda",
+  "try.done.look": "Lihat skrin besar: bungkusan anda kini di bawah lorong {lane}.",
+  "try.back": "Lihat apa yang meja buat"
 }

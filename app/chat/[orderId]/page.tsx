@@ -1,3 +1,5 @@
+import { headers } from "next/headers";
+import Link from "next/link";
 import { connection } from "next/server";
 import { Suspense } from "react";
 import { VoiceReply } from "../../../components/chat/voice-reply";
@@ -56,12 +58,22 @@ async function Content({ params }: Props) {
         {t("state.error")}
       </main>
     );
+  const publicRequest = (await headers()).get("x-redah-public") === "1";
   return (
-    <Chat
-      {...result}
-      t={t}
-      voice={result.row && <VoiceReply orderId={result.row.order.id} />}
-    />
+    <>
+      <Chat
+        {...result}
+        t={t}
+        voice={result.row && <VoiceReply orderId={result.row.order.id} />}
+      />
+      {publicRequest && result.row && (
+        <div className="chat-page">
+          <Link href="/try" prefetch={false} className="underline">
+            {t("try.back")}
+          </Link>
+        </div>
+      )}
+    </>
   );
 }
 

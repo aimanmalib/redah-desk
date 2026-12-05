@@ -6,5 +6,8 @@
   "try.no_warning": "No active warning",
   "try.call": "Take the call",
   "try.chat": "Reply by chat",
-  "try.taken": "All demo parcels are taken. Watch the stage."
+  "try.taken": "All demo parcels are taken. Watch the stage.",
+  "try.done.title": "What the desk did with your answer",
+  "try.done.look": "Look at the big screen: your parcel is now under {lane}.",
+  "try.back": "See what the desk did"
 }

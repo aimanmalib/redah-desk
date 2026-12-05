@@ -82,3 +82,20 @@ body:has(.try-page) {
   outline: 3px solid var(--ring);
   outline-offset: 3px;
 }
+
+.try-log {
+  display: grid;
+  gap: 8px;
+  margin-block: 16px;
+  font-size: 13px;
+}
+
+.try-log li {
+  display: grid;
+  grid-template-columns: 5ch minmax(0, 1fr);
+  gap: 8px;
+}
+
+.try-look {
+  margin-top: 12px;
+}

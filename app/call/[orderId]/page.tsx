@@ -1,3 +1,4 @@
+import { headers } from "next/headers";
 import { Suspense } from "react";
 import { connection } from "next/server";
 import { CallPhone } from "@/components/call/phone";
@@ -25,6 +26,7 @@ async function Phone({ params, searchParams }: Props) {
     );
     const activePreview =
       available && process.env.REDAH_FAKE_MODEL === "1" && preview === "active";
+    const publicRequest = (await headers()).get("x-redah-public") === "1";
     return (
       <CallPhone
         key={`${orderId}:${locale}`}
@@ -33,6 +35,9 @@ async function Phone({ params, searchParams }: Props) {
         embed={embed === "1"}
         available={available}
         words={words}
+        backLabel={
+          publicRequest ? getDictionary(locale)["try.back"] : undefined
+        }
         previewCaption={activePreview ? words["call.preview_agent"] : undefined}
       />
     );
