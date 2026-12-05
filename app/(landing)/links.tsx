@@ -27,12 +27,12 @@ export async function LandingLinks({
   t: Translate;
   publicRequest: boolean;
 }) {
-  const totals = await builtTotals();
-  const optionalPages = publicRequest
-    ? []
-    : ["evals", "deck", "rider"].filter((page) =>
-        existsSync(join(process.cwd(), "app", page, "page.tsx")),
-      );
+  const pageExists = (page: string) =>
+    existsSync(join(process.cwd(), "app", page, "page.tsx"));
+  const totals = pageExists("built") ? await builtTotals() : null;
+  const pages = ["exercise", "sources", "evals", "deck", "rider"].filter(
+    (page) => (!publicRequest || page !== "rider") && pageExists(page),
+  );
   return (
     <>
       {totals && (
@@ -42,15 +42,9 @@ export async function LandingLinks({
           </a>
         </p>
       )}
-      {!publicRequest && (
+      {pages.length > 0 && (
         <p className="mt-2 flex flex-wrap gap-x-5 gap-y-1">
-          <a className="underline underline-offset-2" href="/exercise">
-            {t("landing.more.exercise")}
-          </a>
-          <a className="underline underline-offset-2" href="/sources">
-            {t("landing.more.sources")}
-          </a>
-          {optionalPages.map((page) => (
+          {pages.map((page) => (
             <a
               key={page}
               className="underline underline-offset-2"
