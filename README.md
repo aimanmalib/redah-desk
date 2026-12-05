@@ -1,5 +1,15 @@
 # Redah
 
+It holds the parcel first, then asks the buyer.
+
+![The Redah desk: eight districts under an official warning, and what the desk did with each parcel](docs/screens/desk.png)
+
+## Open it
+
+- Demo: https://redah.sasateguh.com (a copy on a server: recorded official signals, synthetic orders and sample answers the team wrote; no key needed)
+- Dataset: https://huggingface.co/datasets/sasateguh/flood-signals-my (one month of hourly official flood signals by district, built today by `scripts/export-dataset.ts` from hourly copies of the public pages that a server recorded before and during the event; those copies are not in this repository)
+- On a phone: open `/try` on the demo, answer as the buyer, and watch that parcel move on the desk.
+
 A disruption desk for parcel delivery. Public signals (river gauges, weather warnings, relief centres open, bulletins) come in; per-parcel decisions from
 a fixed action menu go out; buyers get one message in Malay or English that fits their situation; sellers get an appeal pack; and
 when a new kind of disruption appears, the desk writes a new playbook as tested code and asks a human to approve it.
@@ -16,6 +26,26 @@ postcode dataset, a station registry, DOSM district population, a district name 
 Earth), and sample data the team wrote (one bulletin with its expected normaliser output, buyer replies with their expected
 classifications, and three synthetic voice notes of those replies made with ElevenLabs text to speech; the fake model returns these
 when the network or the model is down).
+
+## What you see
+
+`/stage`: one recorded flood in seven steps, each step the real desk in a frame
+
+![The presenter stage at the official warning](docs/screens/stage-1.png)
+
+The last step, Proof: the same hours replayed under three policies; a simulation, as the Status section says
+
+![The presenter stage showing the replay results](docs/screens/stage-9.png)
+
+`/try`: a judge's phone becomes a buyer
+
+![The buyer experience on a phone](docs/screens/try-phone.png)
+
+`/exercise`: the same flood as a tabletop exercise sheet
+
+![The tabletop exercise sheet](docs/screens/exercise.png)
+
+Pictures taken on 5 December 2026 from the running build, with recorded signals and sample answers.
 
 ## Run
 
@@ -36,6 +66,38 @@ See `PRD.md`. The short version: signals to disruption records (deterministic ru
 to proposals through versioned playbooks; a guard that allows only the fixed menu and never money; buyer chat with escalation; an
 audit entry for every action; buyer answers by text or voice note in Malay or English, or by a live voice call (OpenAI Realtime) when
 the Status section lists it, all through the same decision path; an appeal pack per seller; a replay that measures failed attempts avoided against two baselines.
+
+## How it works
+
+```mermaid
+flowchart LR
+    sig["Official signals (JPS gauges, MetMalaysia warnings, JKM relief centres, pasted notices)"] --> rec["Disruption records"]
+    rec --> play["Playbooks (tested code)"]
+    play --> guard["Guard (fixed action menu, never money)"]
+    guard --> act["Hold, ask the buyer, redirect, or hand to a person"]
+    act --> audit["Audit entry for every action"]
+    notice["A notice of a new kind"] --> codex["Codex writes a playbook and its tests"]
+    codex --> approve["A person approves"]
+    approve --> play
+```
+
+The model reads a pasted notice and sorts a buyer's reply. It never chooses an action.
+
+## Pages
+
+| Route | What you can do |
+| --- | --- |
+| `/` | Learn about Redah and open the demo. |
+| `/ops` | Review disruptions, parcel decisions and escalations. |
+| `/stage` | Present the recorded flood demo step by step. |
+| `/try` | Answer a delivery question as a buyer. |
+| `/chat/<order>` | Read and reply to messages about an order. |
+| `/call/<order>` | Talk to Redah about an order. |
+| `/seller/<id>` | Review affected orders and open the seller's appeal pack. |
+| `/rider` | Choose a district to view rider assignments. |
+| `/built` | Read how Redah was built. |
+| `/exercise` | Open the tabletop exercise sheet. |
+| `/sources` | Review the sources behind disruption records. |
 
 ## Status
 
