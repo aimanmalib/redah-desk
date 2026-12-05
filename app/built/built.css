@@ -10,7 +10,7 @@
 }
 
 .built-framed {
-  padding: 10px 0 12px 44px;
+  padding: 10px 0 6px 44px;
 }
 
 .built-lead {
@@ -20,7 +20,7 @@
 }
 
 .built-framed .built-lead {
-  margin-top: 0;
+  margin: 0 0 8px;
 }
 
 .built-chart-scroll {
@@ -50,6 +50,10 @@
   text-transform: uppercase;
 }
 
+.built-framed .built-card {
+  font-size: 11px;
+}
+
 .built-mark {
   stroke: currentColor;
   fill: currentColor;
@@ -73,6 +77,10 @@
   font-size: 15px;
 }
 
+.built-framed .built-key {
+  margin: 4px 0 8px;
+}
+
 .built-key li {
   display: flex;
   align-items: center;
@@ -85,6 +93,10 @@
   gap: 10px 36px;
   padding: 9px 0 11px;
   border-block: 1.5px solid var(--border);
+}
+
+.built-framed .built-totals {
+  padding-block: 5px;
 }
 
 .built-totals div {
@@ -107,6 +119,10 @@
 .built-compiles,
 .built-how {
   margin-top: 12px;
+}
+
+.built-framed :is(.built-compiles, .built-how) {
+  margin-top: 6px;
 }
 
 .built-compiles h2 {
