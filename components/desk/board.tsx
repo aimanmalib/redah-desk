@@ -21,7 +21,18 @@ export function DistrictBoard({
   t: Translate;
   summary: string;
 }) {
-  const maximum = Math.max(1, ...board.map(({ needs_action }) => needs_action));
+  const districts =
+    query.embed === "1" && query.at
+      ? board
+          .filter(
+            ({ level, needs_action }) => level !== "watch" && needs_action > 0,
+          )
+          .sort((a, b) => b.needs_action - a.needs_action)
+      : board;
+  const maximum = Math.max(
+    1,
+    ...districts.map(({ needs_action }) => needs_action),
+  );
   return (
     <Panel
       id="districts"
@@ -29,9 +40,9 @@ export function DistrictBoard({
       className="district-board"
     >
       <p className="text-sm text-ink-3">{summary}</p>
-      {!board.length && <p>{t("state.empty")}</p>}
+      {!districts.length && <p>{t("state.empty")}</p>}
       <ul>
-        {board.map((district) => (
+        {districts.map((district) => (
           <li key={`${district.state}/${district.district}`}>
             <a
               href={opsLink(
