@@ -15,7 +15,7 @@ export function Note({
   note,
   labels,
   audit,
-  followed = false,
+  parcelLane,
 }: {
   note: NoteData;
   labels: {
@@ -27,9 +27,10 @@ export function Note({
     open: string;
   };
   audit: string;
-  followed?: boolean;
+  parcelLane?: number;
 }) {
   const lines = note.lines.slice(-5);
+  const parcelPosition = [15.5, 46.7, 71.5, 90][parcelLane ?? -1];
   return (
     <section className="consignment" id="latest-order">
       <div className="note-title">
@@ -37,8 +38,12 @@ export function Note({
         <a href={audit}>{labels.open}</a>
       </div>
       <div className="note-paper">
-        {followed && (
-          <span className="note-parcel lane-box" aria-hidden="true" />
+        {parcelPosition != null && (
+          <span
+            className="note-parcel lane-box"
+            style={{ left: `${parcelPosition}%` }}
+            aria-hidden="true"
+          />
         )}
         <div className="note-address">
           <div className="note-identity">

@@ -352,7 +352,6 @@
   position: absolute;
   z-index: 1;
   top: -17px;
-  left: 67%;
   outline: 2px solid var(--follow);
   outline-offset: 1px;
 }

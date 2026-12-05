@@ -147,9 +147,10 @@ function OpsFloor({
         {note && (
           <Note
             note={note}
-            followed={
-              framed &&
-              Boolean(current && current.action !== "deliver_as_normal")
+            parcelLane={
+              framed
+                ? floor.lanes.findIndex(({ ids }) => ids.includes(note.id))
+                : undefined
             }
             audit={opsLink(query, { order: note.id, audit: "1" })}
             labels={{
