@@ -41,7 +41,16 @@ export function Signals({
             <span className="font-mono">
               {clockTime(signal.reading_at ?? signal.fetched_at)}
             </span>
-            {signal.raw && <p>{signal.raw}</p>}
+            {(signal.raw || (signal.source === "met" && signal.district)) && (
+              <p>
+                {signal.source === "met" && signal.district}
+                {signal.source === "met" &&
+                  signal.district &&
+                  signal.raw &&
+                  " · "}
+                {signal.raw}
+              </p>
+            )}
             {signal.stale && <p>{t("ops.signals.stale")}</p>}
             {snapshot.board
               .filter(
