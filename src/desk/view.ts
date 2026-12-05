@@ -2,7 +2,8 @@ import type { DeskSnapshot } from "./_fixtures";
 import type { Db } from "../db";
 import { liveHeadlineData } from "./live";
 import { boardHeadline, type DeskOrder, type DeskQuery } from "./board";
-import { readHours, selectedHour } from "./replay";
+import { selectedHour } from "./replay";
+import { readHours } from "../replay/files";
 
 export function latestOrder(rows: DeskOrder[], id?: string) {
   return (
@@ -72,8 +73,8 @@ export function deskView(snapshot: DeskSnapshot, at?: string) {
   };
 }
 
-export function deskHeadline(db: Db, at?: string) {
-  const hour = at && selectedHour(readHours(), at);
+export async function deskHeadline(db: Db, at?: string) {
+  const hour = at && selectedHour(await readHours(), at);
   if (hour) {
     return {
       ...boardHeadline(hour.districts, []),

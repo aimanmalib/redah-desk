@@ -12,7 +12,8 @@ import { affectedOrders, orderById, orderWithAudit } from "../orders/queries";
 import { activeRecordsByDistrict, latestSignals } from "../signals/store";
 import type { DeskSnapshot } from "./_fixtures";
 import type { DeskOrder, District } from "./board";
-import { readHours, readReplay, selectedHour } from "./replay";
+import { selectedHour } from "./replay";
+import { readHours, readLatest } from "../replay/files";
 
 function clockAt() {
   return mode() === "recorded"
@@ -137,7 +138,7 @@ function readSignals(db: Db, at: string) {
   ];
 }
 
-function readDesk(db: Db, runId?: string, selected?: string) {
+async function readDesk(db: Db, runId?: string, selected?: string) {
   const at = clockAt();
   const active = activeRecordsByDistrict(db, at);
   const queue = openEscalations(db);
@@ -146,7 +147,8 @@ function readDesk(db: Db, runId?: string, selected?: string) {
     active,
     queue.map(({ order_id }) => order_id),
   );
-  const hours = readHours();
+  const [entries, replay] = await Promise.all([readHours(), readLatest()]);
+  const hours = entries.slice(-5);
   const hour = selectedHour(hours, selected);
   const historicalOrders =
     hour?.orders.flatMap(({ order_id }) => {
@@ -172,7 +174,7 @@ function readDesk(db: Db, runId?: string, selected?: string) {
     queue,
     hours,
     historicalOrders,
-    replay: readReplay(),
+    replay,
     bulletin: null,
     approval: approval
       ? { sourceId: "", orderIds: approval.replanned_order_ids }
@@ -187,10 +189,11 @@ export async function liveDesk(
 ): Promise<DeskSnapshot> {
   const db = openDb();
   try {
-    return {
-      ...readDesk(db, runId, selected),
-      playbooks: await listPlaybooks(),
-    };
+    const [snapshot, playbooks] = await Promise.all([
+      readDesk(db, runId, selected),
+      listPlaybooks(),
+    ]);
+    return { ...snapshot, playbooks };
   } finally {
     db.close();
   }
