@@ -29,5 +29,17 @@
   "landing.compile.file": "Playbook ditulis",
   "landing.compile.tests": "Ujian lulus",
   "landing.compile.team": "Ujian pasukan lulus",
-  "landing.compile.approved": "Diaktifkan oleh"
+  "landing.compile.approved": "Diaktifkan oleh",
+  "landing.today.title": "Hari ini",
+  "landing.today.updated": "Halaman JKM, dikemas kini {time}",
+  "landing.today.centres": "pusat pemindahan banjir dibuka",
+  "landing.today.districts": "daerah",
+  "landing.today.people": "orang di dalamnya",
+  "landing.today.source": "Dibaca dari halaman awam InfoBencana Jabatan Kebajikan Masyarakat.",
+  "landing.today.none": "Tiada pusat pemindahan banjir dibuka, mengikut bacaan halaman itu sekarang.",
+  "landing.today.unreachable": "Halaman JKM tidak menjawab dari rangkaian ini.",
+  "landing.today.others": "Bencana lain pada halaman itu hari ini, ikut daerah: {list}.",
+  "landing.today.type.kebakaran": "kebakaran",
+  "landing.today.type.tanah_runtuh": "tanah runtuh",
+  "landing.today.type.ribut": "ribut"
 }
