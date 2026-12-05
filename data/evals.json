@@ -1,0 +1,106 @@
+{
+  "ran_at": "2026-12-05T05:54:06.522Z",
+  "fake": false,
+  "timeout_ms": 15000,
+  "configured": {
+    "normalise": "gpt-5.4-mini",
+    "classify": "gpt-5.4-mini"
+  },
+  "sets": {
+    "replies": 21,
+    "notices": 2,
+    "warnings": 20
+  },
+  "warnings": {
+    "dataset": "flood-signals-my",
+    "max_chars": 400
+  },
+  "models": [
+    {
+      "model": "gpt-5.4-mini",
+      "replies": {
+        "cases": 21,
+        "answered": 21,
+        "median_ms": 2075,
+        "slowest_ms": 4720,
+        "intent": 21,
+        "relocated": 7,
+        "relief_centre": 7,
+        "district": 7
+      },
+      "notices": {
+        "cases": 2,
+        "answered": 2,
+        "median_ms": 3378,
+        "slowest_ms": 3378,
+        "exact": 1
+      },
+      "warnings": {
+        "cases": 20,
+        "answered": 20,
+        "median_ms": 4765,
+        "slowest_ms": 13120,
+        "records": 230,
+        "accepted": 156,
+        "unknown_district": 59,
+        "quote_absent": 8,
+        "low_confidence": 0,
+        "no_district": 7
+      },
+      "misses": [
+        {
+          "set": "notices",
+          "case": "bulletin-landslide-live.txt",
+          "expected": "[{\"type\":\"road_closure\",\"state\":\"KELANTAN\",\"district\":\"Jeli\"},{\"type\":\"road_closure\",\"state\":\"KELANTAN\",\"district\":\"Kuala Krai\"},{\"type\":\"road_closure\",\"state\":\"KELANTAN\",\"district\":\"Tanah Merah\"},{\"type\":\"road_closure\",\"state\":\"PERAK\",\"district\":\"Hulu Perak\"}]",
+          "got": "[{\"type\":\"road_closure\",\"state\":\"KELANTAN\",\"district\":\"Kuala Krai\"},{\"type\":\"road_closure\",\"state\":\"KELANTAN\",\"district\":\"Tanah Merah\"},{\"type\":\"road_closure\",\"state\":\"PERAK\",\"district\":\"Hulu Perak\"}]"
+        }
+      ]
+    },
+    {
+      "model": "gpt-5-mini",
+      "replies": {
+        "cases": 21,
+        "answered": 21,
+        "median_ms": 4425,
+        "slowest_ms": 7812,
+        "intent": 21,
+        "relocated": 7,
+        "relief_centre": 7,
+        "district": 7
+      },
+      "notices": {
+        "cases": 2,
+        "answered": 0,
+        "median_ms": 0,
+        "slowest_ms": 0,
+        "exact": 0
+      },
+      "warnings": {
+        "cases": 20,
+        "answered": 1,
+        "median_ms": 10950,
+        "slowest_ms": 10950,
+        "records": 4,
+        "accepted": 0,
+        "unknown_district": 0,
+        "quote_absent": 0,
+        "low_confidence": 4,
+        "no_district": 0
+      },
+      "misses": [
+        {
+          "set": "notices",
+          "case": "bulletin-landslide.txt",
+          "expected": "[{\"type\":\"road_closure\",\"state\":\"KELANTAN\",\"district\":\"Jeli\"},{\"type\":\"road_closure\",\"state\":\"KELANTAN\",\"district\":\"Kuala Krai\"},{\"type\":\"road_closure\",\"state\":\"KELANTAN\",\"district\":\"Tanah Merah\"},{\"type\":\"road_closure\",\"state\":\"PERAK\",\"district\":\"Hulu Perak\"}]",
+          "got": "no answer"
+        },
+        {
+          "set": "notices",
+          "case": "bulletin-landslide-live.txt",
+          "expected": "[{\"type\":\"road_closure\",\"state\":\"KELANTAN\",\"district\":\"Jeli\"},{\"type\":\"road_closure\",\"state\":\"KELANTAN\",\"district\":\"Kuala Krai\"},{\"type\":\"road_closure\",\"state\":\"KELANTAN\",\"district\":\"Tanah Merah\"},{\"type\":\"road_closure\",\"state\":\"PERAK\",\"district\":\"Hulu Perak\"}]",
+          "got": "no answer"
+        }
+      ]
+    }
+  ]
+}
