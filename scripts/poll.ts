@@ -1,5 +1,6 @@
+import { timeouts } from "../src/chat/thread";
 import { openDb } from "../src/db";
-import { runLoop } from "../src/engine/loop";
+import { runLoop, summarize } from "../src/engine/loop";
 import { mode } from "../src/lib/clock";
 import { pollSignals } from "../src/signals/poll";
 
@@ -10,9 +11,10 @@ async function main() {
     console.log(
       `Polled ${mode()} sources. Disruption records created: ${count}`,
     );
+    const timedOut = summarize(await timeouts(db));
     const { replanned, promiseMoved, escalated } = await runLoop(db);
     console.log(
-      `Orders replanned: ${replanned}. Promise dates moved: ${promiseMoved}. Escalated: ${escalated}.`,
+      `Orders replanned: ${replanned + timedOut.replanned}. Promise dates moved: ${promiseMoved + timedOut.promiseMoved}. Escalated: ${escalated + timedOut.escalated}.`,
     );
   } finally {
     db.close();
