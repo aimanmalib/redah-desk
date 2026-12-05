@@ -1,0 +1,8 @@
+{
+  "dataset": {
+    "url": "https://huggingface.co/datasets/sasateguh/flood-signals-my",
+    "openings_with_evacuees": 22,
+    "gauge_warned_first": 11
+  },
+  "event": "Sea x OpenAI Regional Codex Hackathon Malaysia"
+}

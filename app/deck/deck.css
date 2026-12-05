@@ -1,0 +1,162 @@
+html:has(.deck) {
+  scroll-snap-type: y mandatory;
+}
+
+body:has(.deck) > .desk-header {
+  display: none;
+}
+
+.deck-slide {
+  --desk-margin: 64px;
+  min-height: 100dvh;
+  padding: 28px var(--desk-margin) 44px;
+  scroll-snap-align: start;
+  color: var(--foreground);
+  background: var(--floor);
+}
+
+.deck-roll {
+  margin-top: 24px;
+  font-size: 28px;
+  line-height: 1.2;
+}
+
+.deck-roll > * + * {
+  border-top: 1.5px solid var(--border);
+}
+
+.deck-roll > :not(img) {
+  padding-block: 12px;
+}
+
+.deck-pair,
+.deck-policy {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+  column-gap: 24px;
+}
+
+.deck-policy {
+  grid-template-columns: minmax(0, 0.8fr) repeat(2, minmax(0, 1.6fr));
+}
+
+.deck-figure {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+}
+
+.deck-figure strong {
+  font: 800 72px/0.88 var(--font-display);
+  font-variant-numeric: tabular-nums;
+}
+
+.deck-note {
+  color: var(--ink-3);
+}
+
+.deck-replay-notes p + p {
+  margin-top: 12px;
+}
+
+.deck-address {
+  font-family: var(--font-mono);
+  overflow-wrap: anywhere;
+}
+
+.deck-address a {
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+.deck-qr {
+  display: block;
+  width: 320px;
+  height: auto;
+  max-width: 100%;
+  margin-bottom: 12px;
+}
+
+.deck-counter {
+  position: fixed;
+  right: 20px;
+  bottom: 12px;
+  font: 500 14px/1 var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-3);
+  background: var(--floor);
+}
+
+@media (min-width: 641px) {
+  .deck .floor-tape {
+    font-size: min(72px, calc((100vw - 160px) / (0.48 * var(--tape-fit))));
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 640px) {
+  .deck-slide {
+    --desk-margin: 16px;
+  }
+
+  .deck .floor-tape {
+    font-size: 34px;
+    white-space: normal;
+  }
+
+  .deck-roll {
+    font-size: 18px;
+  }
+
+  .deck-figure {
+    gap: 8px;
+  }
+
+  .deck-figure strong {
+    font-size: 44px;
+  }
+
+  .deck-policy {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 8px;
+  }
+
+  .deck-policy > strong {
+    grid-column: 1 / -1;
+  }
+}
+
+@media print {
+  @page {
+    size: 1280px 720px;
+    margin: 0;
+  }
+
+  html:has(.deck) {
+    scroll-snap-type: none;
+  }
+
+  .deck-slide {
+    width: 1280px;
+    height: 720px;
+    min-height: 0;
+    overflow: hidden;
+    break-inside: avoid;
+    break-after: page;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  .deck-slide:last-of-type {
+    break-after: auto;
+  }
+
+  .deck .floor-tape {
+    animation: none;
+  }
+
+  .deck-counter {
+    display: none;
+  }
+}
