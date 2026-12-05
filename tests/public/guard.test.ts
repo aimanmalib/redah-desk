@@ -61,11 +61,32 @@ it("allows the public pages, pooled APIs, landing read and assets", () => {
   }
 });
 
+const readOnlyPages = ["/built", "/sources", "/exercise", "/evals", "/deck"];
+
+it.each(readOnlyPages)("allows public GET and HEAD for %s", (path) => {
+  for (const method of ["GET", "HEAD"]) {
+    const response = request(path, { method });
+    expect(response.headers.get("x-middleware-request-x-redah-public")).toBe(
+      "1",
+    );
+  }
+});
+
+it.each(readOnlyPages)(
+  "blocks public POST to %s with an empty 404",
+  async (path) => {
+    const response = request(path, { method: "POST" });
+    expect(response.status).toBe(404);
+    expect(await response.text()).toBe("");
+  },
+);
+
 it("blocks controls, other orders and private reads with an empty 404", async () => {
   for (const path of [
     "/ops",
     "/stage",
     "/seller/demo",
+    "/rider",
     "/api/compile",
     "/api/demo-reset",
     "/api/playbooks/approve",
