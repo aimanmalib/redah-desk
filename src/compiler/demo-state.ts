@@ -36,19 +36,16 @@ function checkDistricts(db: Db) {
   const atDanger = districts
     .filter(([, records]) => highestLevel(records) === "danger")
     .map(([district]) => district);
-  const atFloodWarning = districts.filter(
-    ([, records]) =>
-      highestLevel(records) === "warning" &&
-      records.some(
-        ({ level, type }) => level === "warning" && type === "flood",
-      ),
-  );
-  const atReliefWarning = atFloodWarning
-    .filter(([, records]) =>
-      records.some(
-        ({ level, type, created_by }) =>
-          level === "warning" && type === "flood" && created_by === "jkm-rule",
-      ),
+  const atReliefWarning = districts
+    .filter(
+      ([, records]) =>
+        highestLevel(records) === "warning" &&
+        records.some(
+          ({ level, type, created_by }) =>
+            level === "warning" &&
+            type === "flood" &&
+            created_by === "jkm-rule",
+        ),
     )
     .map(([district]) => district);
   for (const [actual, expected, label] of [
@@ -63,7 +60,6 @@ function checkDistricts(db: Db) {
         `Expected ${label} districts ${expected.join(", ")}; found ${actual.join(", ")}`,
       );
   }
-  return atFloodWarning.map(([district]) => district);
 }
 
 function count(db: Db, query: string) {
@@ -99,10 +95,10 @@ function requireLane(db: Db, districts: string[], status: string) {
 }
 
 export function checkDemoState(db: Db) {
-  const warning = checkDistricts(db);
+  checkDistricts(db);
   if (count(db, "SELECT count(*) FROM orders") !== seed.orders)
     throw new Error(`Expected ${seed.orders} seeded orders`);
-  const asked = requireLane(db, warning, "awaiting_buyer");
+  const asked = requireLane(db, relief, "awaiting_buyer");
   const held = requireLane(db, danger, "held");
   const redirected = count(
     db,
