@@ -42,6 +42,26 @@ function render(query: DeskQuery = {}) {
 }
 
 describe("latest signals", () => {
+  it("names the district of each MET warning with the same title and time", () => {
+    const warnings = ["Kerian", "Kampar", "Manjung"].map((district) => ({
+      ...latest[0],
+      id: district,
+      district,
+      source: "met" as const,
+      raw: "Thunderstorms Warning",
+    }));
+    const html = renderToStaticMarkup(
+      <Signals
+        snapshot={{ ...snapshot, signals: warnings }}
+        query={{}}
+        t={(key) => key}
+      />,
+    );
+    for (const { district } of warnings) {
+      expect(html).toContain(`<p>${district} · Thunderstorms Warning</p>`);
+    }
+  });
+
   it("shows eight newest source-district readings and links to the next step", () => {
     const html = render({ status: "held" });
     expect(html.match(/<li>/g)).toHaveLength(8);

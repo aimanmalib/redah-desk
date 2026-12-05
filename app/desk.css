@@ -193,6 +193,10 @@ body:has([data-framed="true"]) {
   fill: var(--secondary);
   stroke: var(--ink-3);
 }
+.map-leader {
+  fill: none;
+  stroke: var(--ink-3);
+}
 .map-marker {
   font: 700 13px var(--font-sans);
   fill: var(--foreground);
