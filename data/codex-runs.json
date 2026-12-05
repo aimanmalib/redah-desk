@@ -25,8 +25,8 @@
     {"lane": "main-T0", "card": "T0", "attempt": 1, "started": "11:00", "finished": "11:04", "result": "passed", "tokens": 34888},
     {"lane": "T5", "card": "T5", "attempt": 1, "started": "11:00", "finished": "11:03", "result": "sent_back", "tokens": 60706},
     {"lane": "T3", "card": "T3", "attempt": 1, "started": "11:00", "finished": "11:06", "result": "passed", "tokens": 61357},
-    {"lane": "T5", "card": "T5", "attempt": 2, "started": "11:03", "finished": "11:04", "result": "waited", "tokens": null},
-    {"lane": "P", "card": "P", "attempt": 1, "started": "11:04", "finished": "11:06", "result": "waited", "tokens": null},
+    {"lane": "T5", "card": "T5", "attempt": 2, "started": "11:03", "finished": "11:04", "result": "sent_back", "tokens": null},
+    {"lane": "P", "card": "P", "attempt": 1, "started": "11:04", "finished": "11:06", "result": "sent_back", "tokens": null},
     {"lane": "P", "card": "P", "attempt": 1, "started": "11:06", "finished": "11:29", "result": "passed", "tokens": 213020},
     {"lane": "H", "card": "H", "attempt": 1, "started": "11:06", "finished": "11:16", "result": "passed", "tokens": 100903},
     {"lane": "L", "card": "L", "attempt": 1, "started": "11:08", "finished": "11:18", "result": "passed", "tokens": 125796},
@@ -84,12 +84,18 @@
     {"lane": "W", "card": "W", "attempt": 1, "started": "14:23", "finished": "14:29", "result": "passed", "tokens": 88465},
     {"lane": "S", "card": "S", "attempt": 1, "started": "14:23", "finished": "14:25", "result": "sent_back", "tokens": 52283},
     {"lane": "Q", "card": "Q", "attempt": 1, "started": "14:24", "finished": "14:29", "result": "passed", "tokens": 35744},
-    {"lane": "S", "card": "S", "attempt": 2, "started": "14:25", "finished": null, "result": "waited", "tokens": null},
-    {"lane": "W", "card": "W", "attempt": 1, "started": "14:31", "finished": null, "result": "waited", "tokens": null}
+    {"lane": "S", "card": "S", "attempt": 2, "started": "14:25", "finished": "14:27", "result": "passed", "tokens": null},
+    {"lane": "W", "card": "W", "attempt": 1, "started": "14:31", "finished": "14:36", "result": "passed", "tokens": 51869},
+    {"lane": "L", "card": "L", "attempt": 1, "started": "14:33", "finished": "14:37", "result": "passed", "tokens": 57189},
+    {"lane": "U12", "card": "U12", "attempt": 1, "started": "14:40", "finished": "14:43", "result": "passed", "tokens": 62582},
+    {"lane": "main-T0", "card": "T0", "attempt": 1, "started": "14:40", "finished": "14:43", "result": "passed", "tokens": 31444},
+    {"lane": "U4", "card": "U4", "attempt": 1, "started": "14:47", "finished": "14:53", "result": "passed", "tokens": 67819},
+    {"lane": "U12", "card": "U12", "attempt": 1, "started": "14:47", "finished": "14:53", "result": "passed", "tokens": 60684}
   ],
   "compiles": [
     {"started": "10:26", "seconds": 98.339, "tests": "85/85"},
-    {"started": "12:42", "seconds": 105.644, "tests": "247/247"}
+    {"started": "12:42", "seconds": 105.644, "tests": "247/247"},
+    {"started": "14:35", "seconds": 135.7, "tests": "322/322"}
   ],
-  "totals": {"cards": 31, "runs": 85, "sent_back": 15, "merges": 56, "tests": 301, "tokens": 6140320}
+  "totals": {"cards": 31, "runs": 90, "sent_back": 17, "merges": 61, "tests": 304, "tokens": 6471907}
 }

@@ -121,9 +121,9 @@ Grades: works offline with recorded data, works live (needs `OPENAI_API_KEY` or 
 
 The team lead set the direction, scope and demo. Codex wrote the product and its verification gate. A supervisor dispatched task cards to parallel Codex sessions in local Git worktrees, ran the gate, and merged green branches.
 
-The [build log](codex-log.md) records **31 cards**, **85 Codex runs**, **56 merge commits**, **301 passing tests** in the latest recorded suite, and **6,140,320 tokens** reported by the Codex CLI across lane runs. The lane log recorded 15 runs sent back and 14 numbered retries. The gate log recorded 17 RED results.
+The [build log](codex-log.md) records **31 cards**, **90 Codex runs**, **61 merge commits**, **304 passing tests** in the latest recorded gate suite, and **6,471,907 tokens** reported by the Codex CLI across lane runs. The records show 17 runs sent back or interrupted, 14 numbered retries, and 17 RED gate results. No lane waited for quota.
 
-Inside Redah, the Codex SDK wrote the first live road-closure playbook from a bulletin. The full suite went green in 97.778 seconds (85/85 tests). The compiler left the playbook disabled for operator approval.
+Inside Redah, the Codex SDK wrote the first live road-closure playbook from a bulletin. The full suite went green in 97.778 seconds (85/85 tests). The compiler left the playbook disabled for operator approval. The team recorded 322/322 passing tests in 135.7 seconds for the 14:35 rehearsal.
 
 ## Team
 
