@@ -1,5 +1,6 @@
 import { afterEach, expect, it, vi } from "vitest";
 import { POST } from "../../app/api/bulletin/route";
+import { latestBulletin } from "../../src/desk/stored";
 import { runLoop } from "../../src/engine/loop";
 import { setNow } from "../../src/lib/clock";
 import * as model from "../../src/lib/model";
@@ -42,6 +43,7 @@ it("logs a bulletin record already past expiry without proposing an action", asy
     addOrder(db);
     const response = await POST(jsonRequest("/api/bulletin", { text }));
     expect(response.status).toBe(200);
+    expect(latestBulletin(db)).toMatchObject({ text, records: [] });
     expect(activeRecordsByDistrict(db, at).size).toBe(0);
     expect((await runLoop(db)).replanned).toBe(0);
     expect(orderWithAudit(db, order.id)?.audit).toEqual([]);
