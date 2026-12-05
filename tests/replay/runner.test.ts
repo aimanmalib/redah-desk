@@ -18,6 +18,8 @@ it("retries failed deliveries and holds affected states or districts until relea
       failed_attempts: 0,
       escalations: 1,
       late_orders: 0,
+      delivered: 1,
+      held_at_end: 0,
       resolved_without_human_share: 0,
       touched_share: 0.5,
     }),
@@ -35,6 +37,8 @@ it("retries failed deliveries and holds affected states or districts until relea
       escalations: 0,
       late_orders: 1,
       avoided_vs_deliver_anyway: 1,
+      delivered: 2,
+      held_at_end: 0,
       touched_share: 0.5,
     }),
   ]);
@@ -82,3 +86,39 @@ it("classifies recorded replies, keeps danger holds, and redirects after release
     model_calls: 1,
   });
 });
+
+it.each(["danger", "warning"] as const)(
+  "counts deliveries and parcels still held at the end of a %s window",
+  async (level) => {
+    const record = { ...flood, level, expires_at: "2026-11-17T09:14:00Z" };
+    const result = await runScenario(
+      {
+        ...scenario,
+        timeline: scenario.timeline.map(({ at }) => ({ at, records: [record] })),
+      },
+      {
+        seed(db, seed) {
+          const orders = seedTwo(db, seed);
+          const [affected] = orders;
+          affected.promise_date = "2026-11-18";
+          db.prepare("UPDATE orders SET promise_date = ? WHERE id = ?").run(
+            affected.promise_date,
+            affected.id,
+          );
+          return orders;
+        },
+        courier: {
+          ...config,
+          failure_probability: { danger: 1, warning: 1, normal: 0 },
+          buyer_reply_probability: 0,
+        },
+      },
+    );
+
+    expect(result).toMatchObject([
+      { policy: "agent", failed_attempts: 0, delivered: 1, held_at_end: 1 },
+      { policy: "deliver_anyway", failed_attempts: 2, delivered: 1, held_at_end: 0 },
+      { policy: "hold_all", failed_attempts: 0, delivered: 0, held_at_end: 2 },
+    ]);
+  },
+);

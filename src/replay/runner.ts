@@ -3,7 +3,7 @@ import { openDb, type Db } from "../db";
 import { dayMs, localDate } from "../engine/calendar";
 import { decideOrders } from "../engine/loop";
 import { setNow } from "../lib/clock";
-import type { Order, ReplayPolicy, ReplaySummary } from "../lib/types";
+import type { Order, ReplayPolicy } from "../lib/types";
 import { seedOrders } from "../orders/seed";
 import { loadEnabledPlaybooks } from "../playbooks/registry";
 import { highestByDistrict } from "../signals/derive";
@@ -58,22 +58,25 @@ function simulateAttempts(
     "UPDATE orders SET status = 'delivered' WHERE id = ?",
   );
   const date = localDate(Date.parse(hour.at));
+  tally.heldAtEnd = 0;
   db.transaction(() => {
     for (const order of book) {
       const state = status.get(order.id);
       if (
         state === "delivered" ||
         state === "failed" ||
-        state === "escalated" ||
-        state === "held" ||
-        state === "awaiting_buyer"
+        state === "escalated"
       )
         continue;
       if (
-        policy === "hold_all" &&
-        heldStates.has(order.address.state.toUpperCase())
-      )
+        state === "held" ||
+        state === "awaiting_buyer" ||
+        (policy === "hold_all" &&
+          heldStates.has(order.address.state.toUpperCase()))
+      ) {
+        tally.heldAtEnd++;
         continue;
+      }
       const level = districts.get(districtKey(order.address));
       const draw = seededDraw(seed, order.id, hour.at, "attempt");
       if (attemptFails(courier, level, state === "redirected", draw)) {
@@ -81,6 +84,7 @@ function simulateAttempts(
         continue;
       }
       delivered.run(order.id);
+      tally.delivered++;
       if (date > order.promise_date) {
         tally.late++;
         tally.daysLate +=
@@ -104,7 +108,7 @@ async function simulatePolicy(
     const orders = new Map(book.map((order) => [order.id, order]));
     const records = hours.flatMap((hour) => hour.records);
     const classifier = recordedClassifier();
-    const attempts = { failed: 0, late: 0, daysLate: 0 };
+    const attempts = { failed: 0, delivered: 0, heldAtEnd: 0, late: 0, daysLate: 0 };
     for (const hour of hours) {
       setNow(hour.at);
       if (policy === "agent") {
@@ -148,7 +152,7 @@ async function simulatePolicy(
 export async function runScenario(
   scenario: Scenario,
   overrides: Partial<Options> = {},
-): Promise<ReplaySummary[]> {
+) {
   const options = {
     seed: seedOrders,
     courier: config,

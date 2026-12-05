@@ -1,6 +1,8 @@
 {
   "policy": "agent",
   "failed_attempts": 115,
+  "delivered": 1970,
+  "held_at_end": 0,
   "resolved_without_human_share": 0.9777448071216617,
   "escalations": 30,
   "messages_sent": 110,
