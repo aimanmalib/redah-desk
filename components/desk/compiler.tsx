@@ -31,7 +31,11 @@ export function Compiler({
 }) {
   const { t } = useLocale();
   const router = useRouter();
-  const [snapshot, setSnapshot] = useState(initial);
+  const [polled, setPolled] = useState<Compile | null>(null);
+  const snapshot =
+    polled && polled.events.length >= (initial?.events.length ?? 0)
+      ? polled
+      : initial;
   const [pending, setPending] = useState(false);
   const [error, setError] = useState(false);
   const [code, setCode] = useState<{ path: string; content: string }[] | null>(
@@ -51,7 +55,7 @@ export function Compiler({
           `/api/compile/${encodeURIComponent(runId)}/events`,
           { signal: controller.signal },
         );
-        if (response.ok) setSnapshot((await response.json()) as Compile);
+        if (response.ok) setPolled((await response.json()) as Compile);
       } catch {
         if (!controller.signal.aborted) setError(true);
       }
@@ -109,7 +113,7 @@ export function Compiler({
   const timedOut =
     run && (run.elapsed_ms ?? 0) >= config.compile_timeout_s * 1000;
   return (
-    <div className="desk-compiler">
+    <div className="desk-compiler [.compiler-only[data-framed=true]_&]:grid [.compiler-only[data-framed=true]_&]:h-dvh [.compiler-only[data-framed=true]_&]:grid-rows-[auto_minmax(0,1fr)]">
       <Panel id="playbooks" title={t("ops.playbooks")}>
         {!playbooks.length && <p>{t("state.empty")}</p>}
         <ul className="desk-ruled">
@@ -139,12 +143,18 @@ export function Compiler({
           ))}
         </ul>
       </Panel>
-      <Sheet title={t("ops.compile.title")} className="compile-roll">
-        <ol className="compile-events" ref={events}>
+      <Sheet
+        title={t("ops.compile.title")}
+        className="compile-roll [.compiler-only[data-framed=true]_&]:min-h-0"
+      >
+        <ol
+          className="compile-events [.compiler-only[data-framed=true]_&]:max-h-none [.compiler-only[data-framed=true]_&]:flex-1"
+          ref={events}
+        >
           {snapshot?.events.length ? (
             snapshot.events.map((event) => (
               <li key={event.sequence}>
-                <span className="font-mono">
+                <span className="font-mono text-sm whitespace-nowrap">
                   {(event.elapsed_ms / 1000).toFixed(1)} s
                 </span>
                 <b>{t(kindKey(event.kind))}</b>
@@ -153,7 +163,9 @@ export function Compiler({
                     ? fill(t("ops.compile.replayed"), {
                         pr: event.text.match(/#(\d+)$/)?.[1] ?? "",
                       })
-                    : event.text}
+                    : event.kind === "learned"
+                      ? learnedLine(t("ops.compile.learned"), event.text)
+                      : event.text}
                 </span>
               </li>
             ))
@@ -163,7 +175,7 @@ export function Compiler({
             </li>
           )}
         </ol>
-        <div className="compile-controls">
+        <div className="compile-controls shrink-0">
           {runId &&
             (tested || rehearsed) &&
             !approved &&
@@ -251,6 +263,15 @@ export function Compiler({
   );
 }
 
+function learnedLine(template: string, text: string) {
+  const counts = JSON.parse(text) as { before: number; after: number };
+  return template.split(/(\{before\}|\{after\})/).map((part) => {
+    if (part === "{before}") return <strong key={part}>{counts.before}</strong>;
+    if (part === "{after}") return <strong key={part}>{counts.after}</strong>;
+    return part;
+  });
+}
+
 function kindKey(kind: string) {
   const names: Record<string, string> = {
     todo_list: "plan",
@@ -260,6 +281,7 @@ function kindKey(kind: string) {
     file_guard: "guard",
     acceptance: "accept",
     enable: "enabled",
+    learned: "learned",
     replan: "enabled",
     replay: "run",
     branch: "branch",

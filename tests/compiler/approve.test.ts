@@ -90,7 +90,11 @@ it("accepts first, enables, replans affected orders and saves the result", async
     "b4",
     "b5",
   ]);
-  expect(events.slice(5).map(({ kind }) => kind)).toEqual(["enable", "replan"]);
+  expect(events.slice(5).map(({ kind }) => kind)).toEqual([
+    "enable",
+    "learned",
+    "replan",
+  ]);
 });
 
 it("refuses when the acceptance file is missing or the suite fails", async () => {

@@ -6,6 +6,7 @@ import compiler from "../../config/compiler.json";
 import thresholds from "../../config/thresholds.json";
 import type { DeskSnapshot } from "../../src/desk/_fixtures";
 import { opsLink, type DeskQuery } from "../../src/desk/board";
+import { hasEnabledPlaybook } from "../../src/desk/bulletin-playbooks";
 import { fill } from "../../src/desk/format";
 import type { DisruptionRecord } from "../../src/lib/types";
 import { useLocale } from "../locale-provider";
@@ -72,11 +73,7 @@ export function BulletinForm({
                 key={record.id}
                 record={record}
                 bulletin={bulletin.text}
-                enabled={playbooks.some(
-                  (entry) =>
-                    entry.enabled &&
-                    entry.id === record.type.replaceAll("_", "-"),
-                )}
+                enabled={hasEnabledPlaybook(playbooks, record.type)}
                 query={query}
               />
             ))}
