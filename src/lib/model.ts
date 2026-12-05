@@ -29,10 +29,17 @@ async function structured<T>(
   return response.output_parsed;
 }
 
-const openAIModel: Model = {
-  complete: (schema, prompt) => structured(schema, prompt, models.normalise),
-  classify: (schema, text) => structured(schema, text, models.classify),
-};
+export function openAIModelFor(names: {
+  normalise: string;
+  classify: string;
+}): Model {
+  return {
+    complete: (schema, prompt) => structured(schema, prompt, names.normalise),
+    classify: (schema, text) => structured(schema, text, names.classify),
+  };
+}
+
+const openAIModel = openAIModelFor(models);
 
 function fixture(...segments: string[]): string {
   return readFileSync(

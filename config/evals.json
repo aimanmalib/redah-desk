@@ -1,0 +1,11 @@
+{
+  "candidates": ["gpt-5.4-mini", "gpt-5-mini"],
+  "concurrency": 3,
+  "reply_destination": { "district": "Klang", "state": "Selangor" },
+  "warnings": {
+    "count": 20,
+    "max_chars": 400,
+    "titles": ["Thunderstorms Warning", "Continuous Rain Warning"],
+    "dataset": "flood-signals-my"
+  }
+}
