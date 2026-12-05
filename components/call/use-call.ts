@@ -17,6 +17,7 @@ export function useCall(
   const [heard, setHeard] = useState(preview?.heard ?? "");
   const [decision, setDecision] = useState("");
   const [mic, setMic] = useState(true);
+  const [slow, setSlow] = useState(false);
   const call = useRef<RealtimeCall | null>(null);
   useEffect(() => () => call.current?.end(false, false), []);
 
@@ -26,6 +27,7 @@ export function useCall(
     try {
       call.current = new RealtimeCall(endpoint, `?lang=${lang}`, {
         connected: () => setScreen("active"),
+        slow: setSlow,
         caption: (side, text) => (side === "agent" ? setAgent : setHeard)(text),
         decision: setDecision,
         micUnavailable: () => setMic(false),
@@ -48,6 +50,7 @@ export function useCall(
     heard,
     decision,
     mic,
+    slow,
     screen,
     answer,
     end,

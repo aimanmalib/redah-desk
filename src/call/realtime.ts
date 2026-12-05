@@ -3,6 +3,7 @@ import { CallAudio, delay } from "./audio";
 
 interface CallEvents {
   connected(): void;
+  slow(waiting: boolean): void;
   caption(side: "agent" | "heard", text: string): void;
   decision(say: string): void;
   micUnavailable(): void;
@@ -26,7 +27,7 @@ export class RealtimeCall {
   private readonly abort = new AbortController();
   private readonly tools = new Set<string>();
   private timeout?: ReturnType<typeof setTimeout>;
-  private connectTimeout?: ReturnType<typeof setTimeout>;
+  private firstCaptionTimeout?: ReturnType<typeof setTimeout>;
   private hangup?: ReturnType<typeof setTimeout>;
   private heard = "";
   private spoken = false;
@@ -46,6 +47,10 @@ export class RealtimeCall {
 
   async start(player: HTMLAudioElement) {
     try {
+      this.firstCaptionTimeout = setTimeout(
+        () => this.events.slow(true),
+        config.connect_ms,
+      );
       const resume = this.audio.context.resume();
       this.peer.ontrack = ({ track }) => {
         player.srcObject = new MediaStream([track]);
@@ -57,7 +62,6 @@ export class RealtimeCall {
         this.audio.destination.stream,
       );
       this.channel.onopen = () => {
-        clearTimeout(this.connectTimeout);
         this.events.connected();
         this.send({ type: "response.create" });
         if (config.turn === "server_vad") void this.enableMic();
@@ -92,7 +96,6 @@ export class RealtimeCall {
     const { value } = (await secret.json()) as { value: string };
     const offer = await this.peer.createOffer();
     await this.peer.setLocalDescription(offer);
-    this.connectTimeout = setTimeout(() => this.end(true), config.connect_ms);
     const response = await fetch(config.calls_url, {
       method: "POST",
       headers: {
@@ -117,8 +120,13 @@ export class RealtimeCall {
   private async receive(event: RealtimeEvent) {
     switch (event.type) {
       case "response.output_audio_transcript.done":
-        this.spoken = true;
-        this.events.caption("agent", event.transcript ?? "");
+        if (!event.transcript?.trim()) break;
+        if (!this.spoken) {
+          this.spoken = true;
+          clearTimeout(this.firstCaptionTimeout);
+          this.events.slow(false);
+        }
+        this.events.caption("agent", event.transcript);
         break;
       case "conversation.item.input_audio_transcription.completed":
         this.heard = event.transcript?.trim() ?? "";
@@ -258,7 +266,7 @@ export class RealtimeCall {
     if (this.abort.signal.aborted) return;
     this.abort.abort();
     clearTimeout(this.timeout);
-    clearTimeout(this.connectTimeout);
+    clearTimeout(this.firstCaptionTimeout);
     clearTimeout(this.hangup);
     this.channel.close();
     this.peer.close();

@@ -112,3 +112,29 @@ it("uses the tool argument when the transcript is empty", async () => {
     db.close();
   }
 });
+
+it.each([
+  ["ms", "ms", "terjejas oleh banjir;"],
+  ["en", "ms", "affected by flood;"],
+  ["en", "en", "affected by flood;"],
+] as const)(
+  "speaks the disruption name in %s for a %s buyer when a hold stays in place",
+  async (locale, buyerLocale, phrase) => {
+    const db = await callFixture("danger", buyerLocale);
+    try {
+      const heard = readFileSync(
+        `data/fixtures/replies/still_here-${locale}-1.txt`,
+        "utf8",
+      ).trim();
+      const result = await answerCall(db, id, locale, { heard });
+      expect(result).toMatchObject({
+        intent: "still_here",
+        status: "held",
+        done: true,
+      });
+      expect(result.say).toContain(phrase);
+    } finally {
+      db.close();
+    }
+  },
+);

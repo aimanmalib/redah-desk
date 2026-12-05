@@ -80,6 +80,8 @@ export function CallPhone(props: Props) {
       : undefined,
   );
   const { screen, heard, decision } = live;
+  const waiting =
+    screen === "connecting" || (screen === "active" && !live.agent);
   const showResult =
     !available || ["unavailable", "ended", "declined"].includes(screen);
 
@@ -90,10 +92,18 @@ export function CallPhone(props: Props) {
       {available && screen === "incoming" && (
         <Incoming t={t} answer={live.answer} decline={live.decline} />
       )}
-      {screen === "connecting" && (
-        <p className="call-state" role="status">
-          {t("connecting")}
-        </p>
+      {waiting && (
+        <div className="call-state">
+          <p role="status">{t("connecting")}</p>
+          {live.slow && (
+            <>
+              <p role="status">{t("slow")}</p>
+              <Button asChild variant="outline">
+                <Link href={chat}>{t("chat_instead")}</Link>
+              </Button>
+            </>
+          )}
+        </div>
       )}
       {screen === "active" && (
         <LiveCall

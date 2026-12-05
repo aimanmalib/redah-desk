@@ -1,8 +1,41 @@
 import { renderStoredTemplate } from "../chat/templates";
 import { handleReply, threadFor } from "../chat/thread";
 import type { Db } from "../db";
-import { t, type Locale } from "../lib/i18n";
-import { orderById, orderWithAudit } from "../orders/queries";
+import { getDictionary, t, type Locale } from "../lib/i18n";
+import type { DisruptionType, Message } from "../lib/types";
+import { orderById } from "../orders/queries";
+
+function holdDisruption(
+  db: Db,
+  replyId: string,
+  confirmation: Message,
+  locale: Locale,
+): string {
+  const labels = getDictionary(locale);
+  const messageLabels =
+    confirmation.locale === locale
+      ? labels
+      : getDictionary(confirmation.locale);
+  const stored = confirmation.template_vars?.disruption;
+  const storedKey = Object.keys(labels).find(
+    (key) =>
+      key.startsWith("engine.disruption.") && messageLabels[key] === stored,
+  );
+  if (storedKey) return labels[storedKey];
+
+  // Older chat confirmations store the proposal reason in this field.
+  const evidence = db
+    .prepare<[string], { type: DisruptionType }>(
+      `SELECT record.type
+       FROM audit_entries AS audit
+       JOIN json_each(audit.disruption_ids) AS evidence
+       JOIN disruption_records AS record ON record.id = evidence.value
+       WHERE audit.message_id = ?
+       ORDER BY evidence.key LIMIT 1`,
+    )
+    .get(replyId);
+  return labels[`engine.disruption.${evidence?.type ?? "other"}`];
+}
 
 export async function answerCall(
   db: Db,
@@ -31,18 +64,11 @@ export async function answerCall(
   if (intent === "unclear") {
     return { say: t("call.say.unclear", locale), intent, status, done: false };
   }
-  const proposal =
-    confirmation?.template_id === "confirm_hold"
-      ? orderWithAudit(db, orderId)?.audit.findLast(
-          ({ at, message_id }) =>
-            message_id === replyId || at === confirmation.at,
-        )?.proposal
-      : undefined;
   const say = confirmation?.template_id
     ? renderStoredTemplate(confirmation.template_id, locale, {
         ...confirmation.template_vars,
-        ...(proposal && {
-          disruption: locale === "ms" ? proposal.reason_ms : proposal.reason_en,
+        ...(confirmation.template_id === "confirm_hold" && {
+          disruption: holdDisruption(db, replyId, confirmation, locale),
         }),
       })
     : t(status ? `status.${status}` : "call.ended", locale);
