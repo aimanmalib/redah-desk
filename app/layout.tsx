@@ -7,6 +7,12 @@ import clock from "../config/clock.json";
 import { mode } from "../src/lib/clock";
 import { defaultLocale, getDictionary, localeCookie, t } from "../src/lib/i18n";
 import "./globals.css";
+import "@fontsource/barlow/500.css";
+import "@fontsource/barlow/600.css";
+import "@fontsource/barlow/700.css";
+import "@fontsource/barlow-condensed/700.css";
+import "@fontsource/barlow-condensed/800.css";
+import "@fontsource-variable/jetbrains-mono";
 
 export const metadata: Metadata = {
   title: t("app.name"),
