@@ -1,0 +1,12 @@
+{
+  "absent_hours": 24,
+  "min_readings": 18,
+  "windows_hours": [24, 72],
+  "peak_hours": 72,
+  "follow_hours": 72,
+  "lead_hours": 1,
+  "after_hours": 24,
+  "fresh_hours": 6,
+  "district_aliases": { "Shah Alam": "Petaling" },
+  "code_url": ""
+}
