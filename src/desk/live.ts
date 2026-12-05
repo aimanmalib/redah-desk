@@ -1,14 +1,19 @@
 import clock from "../../config/clock.json";
 import { eventsFor } from "../compiler/store";
 import { latestApproval } from "../compiler/approvals";
-import { openDb, type Db } from "../db";
+import type { Db } from "../db";
+import { historicalOrders, readBook } from "./book";
+import {
+  databaseCache,
+  deskDb,
+  deskPlaybooks,
+  prepareDeskIndexes,
+} from "./cache";
 import { openEscalations } from "../engine/apply";
-import { latestProposals } from "../engine/audit";
 import { listPlaybooks } from "../engine/child";
-import { originalPromise } from "../engine/history";
 import { mode, now } from "../lib/clock";
 import type { DisruptionRecord, Signal } from "../lib/types";
-import { affectedOrders, orderWithAudit } from "../orders/queries";
+import { affectedOrders } from "../orders/queries";
 import { activeRecordsByDistrict, latestSignals } from "../signals/store";
 import type { DeskSnapshot } from "./_fixtures";
 import type { DeskOrder, District } from "./board";
@@ -18,10 +23,8 @@ import {
   auditRevisions,
   latestBulletin,
   latestRun,
-  orderMessages,
-  recordsById,
 } from "./stored";
-import { readHours, readLatest } from "../replay/files";
+import { deskHours, deskReplaySummaries } from "./replay-files";
 
 function clockAt() {
   return mode() === "recorded"
@@ -29,34 +32,35 @@ function clockAt() {
     : now().toISOString().replace("Z", "+00:00");
 }
 
-function decisionRows(
+export function decisionRows(
   db: Db,
   active: Map<string, DisruptionRecord[]>,
   queued: string[],
   followed?: string,
 ): DeskOrder[] {
-  const proposals = latestProposals(db);
+  const book = readBook(db);
+  const recordsFor = (ids: string[]) =>
+    ids.flatMap((id) => book.records.get(id) ?? []);
   const relevant = new Set(
     affectedOrders(db, [...active.keys()]).map(({ id }) => id),
   );
   queued.forEach((id) => relevant.add(id));
   if (followed) relevant.add(followed);
-  return proposals.flatMap(({ action, rowid, order_id, level }) => {
+  return book.proposals.flatMap(({ action, rowid, order_id, level }) => {
     if (!relevant.has(order_id) && action === "deliver_as_normal") return [];
-    const history = orderWithAudit(db, order_id);
-    if (!history || ["delivered", "failed"].includes(history.order.status))
-      return [];
-    const { order, audit } = history;
-    const messages = orderMessages(db, order_id);
+    const order = book.orders.get(order_id);
+    if (!order || ["delivered", "failed"].includes(order.status)) return [];
+    const audit = book.history.get(order_id) ?? [];
+    const messages = book.messages.get(order_id) ?? [];
     const { entry, statusEntry, changedRowid, replyCausedStatus } =
-      auditRevisions(db, order, audit, messages);
+      auditRevisions(order, audit, messages);
     if (!entry) return [];
     const districtRecords =
       active.get(entry.order_before.address.district) ?? [];
-    const records = recordsById(db, entry.disruption_ids);
+    const records = recordsFor(entry.disruption_ids);
     const statusRecords =
       statusEntry && statusEntry.id !== entry.id
-        ? recordsById(db, statusEntry.disruption_ids)
+        ? recordsFor(statusEntry.disruption_ids)
         : records;
     return [
       {
@@ -77,7 +81,8 @@ function decisionRows(
         jkmEvidence: districtRecords.find(
           ({ evidence }) => evidence?.source === "jkm",
         )?.evidence,
-        previousPromise: originalPromise(db, order),
+        previousPromise:
+          audit[0]?.order_before.promise_date ?? order.promise_date,
         guardReason: entry.guard_result.ok
           ? undefined
           : entry.guard_result.reason,
@@ -161,30 +166,27 @@ export async function readDesk(
   followed?: string,
   playbooks: Awaited<ReturnType<typeof listPlaybooks>> = [],
 ) {
-  const at = clockAt();
-  const active = activeRecordsByDistrict(db, at);
-  const queue = openEscalations(db);
-  const approval = latestApproval(db);
-  const orders = decisionRows(
-    db,
-    active,
-    [
-      ...queue.map(({ order_id }) => order_id),
-      ...(approval?.replanned_order_ids ?? []),
-    ],
-    followed,
-  );
-  const [entries, replay] = await Promise.all([readHours(), readLatest()]);
+  const [entries, replay] = await Promise.all([
+    deskHours(),
+    deskReplaySummaries(),
+  ]);
   const hours = entries.slice(-5);
   const hour = selectedHour(hours, selected);
-  const historicalOrders =
-    hour?.orders.flatMap(({ order_id }) => {
-      const history = orderWithAudit(db, order_id);
-      const order = history?.audit[0]?.order_before ?? history?.order;
-      return order ? [order] : [];
-    }) ?? [];
-  const run = latestRun(db, runId);
-  const bulletin = latestBulletin(db);
+  prepareDeskIndexes(db);
+  const at = clockAt();
+  const core =
+    mode() === "recorded" && !followed
+      ? recordedDeskCore(db)
+      : deskCore(db, at, followed);
+  const { approval, ...view } = core;
+  const { bulletin } = view;
+  const historical = hour
+    ? historicalOrders(
+        db,
+        hour.orders.map(({ order_id }) => order_id),
+      )
+    : [];
+  const compile = readCompiler(db, runId);
   const approvedPlaybook = playbooks.find(
     ({ id, enabled, meta }) =>
       enabled &&
@@ -193,30 +195,13 @@ export async function readDesk(
         meta.disruption_types.includes(type),
       ),
   );
-  const highest = db
-    .prepare<[], { rowid: number }>(
-      "SELECT coalesce(max(rowid), 0) AS rowid FROM audit_entries",
-    )
-    .get()!.rowid;
-  const sources = [
-    ...new Set(
-      [...active.values()].flatMap((entries) =>
-        entries.flatMap(({ evidence }) => (evidence ? [evidence.source] : [])),
-      ),
-    ),
-  ];
   return {
+    ...view,
     at,
-    highest,
-    orders,
-    board: districtRows(active, orders),
-    signals: readSignals(db, at),
-    sources,
-    queue,
     hours,
-    historicalOrders,
+    historicalOrders: historical,
     replay,
-    bulletin,
+    playbooks,
     approval: approval
       ? {
           sourceId:
@@ -226,8 +211,77 @@ export async function readDesk(
           orderIds: approval.replanned_order_ids,
         }
       : null,
-    compile: run ? { run, events: eventsFor(db, run.id) } : null,
+    compile,
   };
+}
+
+function deskCore(db: Db, at: string, followed?: string) {
+  const { queue, approval, bulletin, highest } = readDeskState(db);
+  const active = activeRecordsByDistrict(db, at);
+  const orders = decisionRows(
+    db,
+    active,
+    [
+      ...queue.map(({ order_id }) => order_id),
+      ...(approval?.replanned_order_ids ?? []),
+    ],
+    followed,
+  );
+  const sources = [
+    ...new Set(
+      [...active.values()].flatMap((entries) =>
+        entries.flatMap(({ evidence }) => (evidence ? [evidence.source] : [])),
+      ),
+    ),
+  ];
+  return {
+    highest,
+    orders,
+    board: districtRows(active, orders),
+    signals: mode() === "recorded" ? recordedSignals(db) : readSignals(db, at),
+    sources,
+    queue,
+    bulletin,
+    approval,
+  };
+}
+
+const recordedDeskCore = databaseCache((db) => deskCore(db, clock.demo_now));
+const recordedSignals = databaseCache((db) => readSignals(db, clock.demo_now));
+const readDeskState = databaseCache((db) => {
+  const highest = db
+    .prepare<[], { rowid: number }>(
+      "SELECT coalesce(max(rowid), 0) AS rowid FROM audit_entries",
+    )
+    .get()!.rowid;
+  return {
+    queue: openEscalations(db),
+    approval: latestApproval(db),
+    bulletin: latestBulletin(db),
+    highest,
+  };
+});
+
+const compilerReader = databaseCache((db) => {
+  const runs = new Map<string | undefined, DeskSnapshot["compile"]>();
+  return (id?: string) => {
+    if (!runs.has(id)) {
+      const run = latestRun(db, id);
+      const value = run ? { run, events: eventsFor(db, run.id) } : null;
+      if (value || id === undefined) runs.set(id, value);
+      return value;
+    }
+    return runs.get(id)!;
+  };
+});
+
+function readCompiler(db: Db, id?: string) {
+  return compilerReader(db)(id);
+}
+
+export async function liveCompiler(id?: string) {
+  const playbooks = await deskPlaybooks();
+  return { playbooks, compile: readCompiler(deskDb(), id) };
 }
 
 export async function liveDesk(
@@ -235,14 +289,8 @@ export async function liveDesk(
   selected?: string,
   followed?: string,
 ): Promise<DeskSnapshot> {
-  const db = openDb();
-  try {
-    const playbooks = await listPlaybooks();
-    const snapshot = await readDesk(db, runId, selected, followed, playbooks);
-    return { ...snapshot, playbooks };
-  } finally {
-    db.close();
-  }
+  const playbooks = await deskPlaybooks();
+  return readDesk(deskDb(), runId, selected, followed, playbooks);
 }
 
 export function liveHeadlineData(db: Db, at = clockAt()) {

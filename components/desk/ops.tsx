@@ -4,7 +4,6 @@ import type { DeskSnapshot } from "../../src/desk/_fixtures";
 import {
   boardHeadline,
   deskReport,
-  filterOrders,
   laneNames,
   laneStatuses,
   opsLink,
@@ -19,6 +18,7 @@ import {
   type Translate,
 } from "../../src/desk/format";
 import { noteData } from "../../src/desk/note";
+import { orderPage } from "../../src/desk/table";
 import { deskView, followTarget } from "../../src/desk/view";
 import { Belt } from "../floor/belt";
 import { Lanes } from "../floor/lanes";
@@ -214,7 +214,9 @@ function OpsLanes({
       lanes={floor.lanes}
       highestRevision={view.highest}
       revisions={Object.fromEntries(
-        view.orders.map(({ order, rowid }) => [order.id, rowid]),
+        floor.lanes.flatMap(({ ids }) =>
+          ids.map((id) => [id, byId.get(id)!.rowid]),
+        ),
       )}
       framed={framed}
       viewingHour={view.viewingHour}
@@ -257,6 +259,9 @@ export function Ops({
   t: Translate;
 }) {
   const framed = query.embed === "1";
+  if (query.only === "compiler")
+    return <OpsCompiler snapshot={snapshot} query={query} />;
+  const tableFilters = { ...query, ordersPage: undefined };
   const view = deskView(snapshot, query.at);
   const headline = boardHeadline(view.board, view.orders);
   const audit =
@@ -264,18 +269,6 @@ export function Ops({
       ? snapshot.orders.find(({ order }) => order.id === query.order)
       : undefined;
   const approval = snapshot.approval?.orderIds ?? [];
-  if (query.only === "compiler")
-    return (
-      <main className="desk-shell compiler-only" data-framed={framed}>
-        <Refresh />
-        <Compiler
-          key={JSON.stringify(snapshot.compile?.run ?? query.run)}
-          playbooks={snapshot.playbooks}
-          initial={snapshot.compile}
-          query={query}
-        />
-      </main>
-    );
   return (
     <main
       className="desk-shell"
@@ -326,9 +319,8 @@ export function Ops({
       </div>
       <Replay rows={snapshot.replay} framed={framed} />
       <Orders
-        key={JSON.stringify(query)}
-        rows={filterOrders(view.orders, query, approval)}
-        all={view.orders}
+        key={JSON.stringify(tableFilters)}
+        page={orderPage(view.orders, query, approval)}
         query={query}
         replanned={approval.length}
         watchCount={
@@ -345,6 +337,29 @@ export function Ops({
       {audit && (
         <AuditDrawer row={audit} close={opsLink(query, { audit: undefined })} />
       )}
+    </main>
+  );
+}
+
+export function OpsCompiler({
+  snapshot,
+  query,
+}: {
+  snapshot: Pick<DeskSnapshot, "playbooks" | "compile">;
+  query: DeskQuery;
+}) {
+  return (
+    <main
+      className="desk-shell compiler-only"
+      data-framed={query.embed === "1"}
+    >
+      <Refresh />
+      <Compiler
+        key={JSON.stringify(snapshot.compile?.run ?? query.run)}
+        playbooks={snapshot.playbooks}
+        initial={snapshot.compile}
+        query={query}
+      />
     </main>
   );
 }
