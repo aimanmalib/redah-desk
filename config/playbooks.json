@@ -1,1 +1,18 @@
-[]
+[
+  {
+    "id": "flood",
+    "version": 1,
+    "enabled": true,
+    "priority": 0,
+    "approved_by": null,
+    "approved_at": null
+  },
+  {
+    "id": "storm",
+    "version": 1,
+    "enabled": true,
+    "priority": 0,
+    "approved_by": null,
+    "approved_at": null
+  }
+]

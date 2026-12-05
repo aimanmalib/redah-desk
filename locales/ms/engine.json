@@ -1,0 +1,13 @@
+{
+  "flood_description": "Menahan bungkusan semasa banjir dan menggunakan balasan pembeli untuk merancang penghantaran apabila selamat.",
+  "storm_description": "Menandakan paras waspada semasa ribut dan mengikut peraturan banjir pada paras amaran dan bahaya.",
+  "danger_hold": "Daerah penghantaran pada paras bahaya",
+  "awaiting_buyer": "Menunggu pengesahan lokasi daripada pembeli",
+  "buyer_timeout": "Tempoh untuk pembeli membalas telah tamat",
+  "buyer_still_here": "Pembeli mengesahkan alamat mereka",
+  "buyer_relocated": "Pembeli mengesahkan alamat baharu dalam daerah",
+  "pickup_redirect": "Pembeli boleh mengambil bungkusan di pusat pengambilan dalam daerah",
+  "pickup_unavailable": "Tiada pusat pengambilan ditetapkan dalam daerah",
+  "watch": "Daerah penghantaran pada paras waspada",
+  "release": "Amaran di daerah penghantaran telah tamat"
+}
