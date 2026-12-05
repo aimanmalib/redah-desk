@@ -9,5 +9,9 @@
   "pickup_redirect": "The buyer can collect the parcel at the district pickup point",
   "pickup_unavailable": "No pickup point is configured in the district",
   "watch": "Destination district at watch level",
-  "release": "The district warning has cleared"
+  "release": "The district warning has cleared",
+  "engine.disruption.flood": "flood",
+  "engine.disruption.road_closure": "a road closure",
+  "engine.disruption.storm": "a storm",
+  "engine.disruption.other": "a delivery disruption"
 }

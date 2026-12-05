@@ -1,8 +1,11 @@
 import { randomUUID } from "node:crypto";
+import en from "../../locales/en/engine.json";
+import ms from "../../locales/ms/engine.json";
 import type { Db } from "../db";
 import { statement } from "./statements";
 import type {
   Action,
+  DisruptionType,
   Escalation,
   GuardResult,
   Message,
@@ -116,6 +119,7 @@ interface ApplyInput {
   order: Order;
   previousStatus: OrderStatus;
   proposal: Proposal;
+  disruptionType?: DisruptionType;
   result: GuardResult;
   context: PlaybookContext;
   inputHash: string;
@@ -150,6 +154,7 @@ export function apply(db: Db, input: ApplyInput) {
     order,
     previousStatus,
     proposal,
+    disruptionType = "other",
     result,
     context,
     inputHash,
@@ -175,8 +180,7 @@ export function apply(db: Db, input: ApplyInput) {
     );
   }
   if (messageId && template) {
-    const reason =
-      order.buyer_lang === "ms" ? proposal.reason_ms : proposal.reason_en;
+    const labels = order.buyer_lang === "ms" ? ms : en;
     const place = changes.address?.line ?? context.pickup_point?.name;
     messenger(db, {
       id: messageId,
@@ -191,7 +195,7 @@ export function apply(db: Db, input: ApplyInput) {
         items: order.items_summary,
         district: order.address.district,
         address_line: order.address.line,
-        disruption: reason,
+        disruption: labels[`engine.disruption.${disruptionType}`],
         promise_date: changes.promise_date ?? order.promise_date,
         ...(place && { new_place: place }),
       },
