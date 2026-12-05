@@ -21,5 +21,23 @@
   "met_forecast_url": "https://api.data.gov.my/weather/forecast/",
   "jkm_pps_url": "https://infobencanajkmv2.jkm.gov.my/landing/index.php",
   "poll_interval_minutes": 15,
-  "user_agent": "Redah/0.1 (Malaysia parcel disruption demo)"
+  "user_agent": "Redah/0.1 (Malaysia parcel disruption demo)",
+  "state_names": {
+    "PLS": "PERLIS",
+    "KDH": "KEDAH",
+    "PNG": "PULAU PINANG",
+    "PRK": "PERAK",
+    "SEL": "SELANGOR",
+    "WLH": "WILAYAH PERSEKUTUAN KUALA LUMPUR",
+    "NSN": "NEGERI SEMBILAN",
+    "MLK": "MELAKA",
+    "JHR": "JOHOR",
+    "PHG": "PAHANG",
+    "TRG": "TERENGGANU",
+    "KEL": "KELANTAN",
+    "WLP": "WILAYAH PERSEKUTUAN PUTRAJAYA",
+    "SAB": "SABAH",
+    "SRK": "SARAWAK"
+  },
+  "fetch_timeout_ms": 10000
 }

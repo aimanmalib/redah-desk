@@ -8,5 +8,6 @@
   "pps_expiry_hours": 3,
   "pps_confidence": 0.8,
   "bulletin_min_confidence": 0.7,
-  "conflict_min_confidence": 0.8
+  "conflict_min_confidence": 0.8,
+  "met_confidence": 1
 }
