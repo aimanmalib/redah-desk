@@ -1,6 +1,5 @@
 import { readFileSync } from "node:fs";
 import { afterEach, expect, it, vi } from "vitest";
-import clock from "../../config/clock.json";
 import sources from "../../config/sources.json";
 import { openDb } from "../../src/db";
 import { setNow } from "../../src/lib/clock";
@@ -45,41 +44,6 @@ it("reads recorded sources offline, preserves raw warnings, and repeats without 
       ),
     ).toBe(true);
     expect(panel.jkm).toHaveLength(8);
-  } finally {
-    db.close();
-  }
-});
-
-it("uses relief-centre warnings and gauge danger for the recorded reset", async () => {
-  vi.stubEnv("REDAH_OFFLINE", "1");
-  const db = openDb(":memory:");
-  try {
-    await pollSignals(db);
-    const districts = [...activeRecordsByDistrict(db, clock.demo_now)];
-    const floodsAt = (level: "warning" | "danger") =>
-      districts
-        .filter(
-          ([, records]) =>
-            records.find((r) => r.type === "flood")?.level === level,
-        )
-        .map(([district]) => district)
-        .sort();
-    expect(floodsAt("danger")).toEqual(["Kerian", "Klang"]);
-    expect(floodsAt("warning")).toEqual([
-      "Hilir Perak",
-      "Kampar",
-      "Kuala Selangor",
-      "Larut Matang dan Selama",
-      "Manjung",
-    ]);
-    expect(latestSignals(db, clock.demo_now).jps).toEqual(
-      expect.arrayContaining([
-        expect.objectContaining({
-          district: "Sibu",
-          station_name: "Nanga Lemai B",
-        }),
-      ]),
-    );
   } finally {
     db.close();
   }

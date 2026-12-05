@@ -13,6 +13,7 @@ async function main() {
     const {
       dangerDistricts,
       needsAction,
+      needsActionDistricts,
       asked,
       held,
       redirected,
@@ -20,7 +21,7 @@ async function main() {
       watch,
     } = checkDemoState(db);
     console.log(
-      `GREEN: districts at danger=${dangerDistricts}, orders needing action=${needsAction}, asked=${asked}, held=${held}, redirected=${redirected}, escalated=${escalated}, watch-tagged=${watch}`,
+      `GREEN: districts at danger=${dangerDistricts}, districts needing action=${needsActionDistricts}, orders needing action=${needsAction}, asked=${asked}, held=${held}, redirected=${redirected}, escalated=${escalated}, watch-tagged=${watch}`,
     );
   } finally {
     db.close();

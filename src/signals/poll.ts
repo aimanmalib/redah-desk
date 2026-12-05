@@ -1,6 +1,5 @@
 import { readFile, readdir } from "node:fs/promises";
 import { join } from "node:path";
-import clock from "../../config/clock.json";
 import sources from "../../config/sources.json";
 import type { Db } from "../db";
 import { mode, now } from "../lib/clock";
@@ -57,11 +56,7 @@ function feeds(hour?: string): Feed[] {
             .filter(Boolean)
             .sort()
             .at(-1) ?? null;
-        const records = deriveJps(readings, signal.id, at, signal.stale);
-        // Check 43 uses relief centres for the recorded reset's warning lane.
-        return hour && at.getTime() === Date.parse(clock.demo_now)
-          ? records.filter(({ level }) => level !== "warning")
-          : records;
+        return deriveJps(readings, signal.id, at, signal.stale);
       },
     })),
     {

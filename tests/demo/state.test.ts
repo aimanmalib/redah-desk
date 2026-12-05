@@ -2,6 +2,9 @@ import { expect, it, vi } from "vitest";
 import { openDb } from "../../src/db";
 import { resetDemoData, checkDemoState } from "../../src/compiler/demo-state";
 import { seedOrders } from "../../src/orders/seed";
+import { highestLevel } from "../../src/engine/records";
+import { now } from "../../src/lib/clock";
+import { activeRecordsByDistrict } from "../../src/signals/store";
 
 it("restores the recorded desk and clears session data", async () => {
   const db = openDb(":memory:");
@@ -37,9 +40,33 @@ it("restores the recorded desk and clears session data", async () => {
         )
         .all(),
     ).toEqual([]);
+    const warningDistricts = [...activeRecordsByDistrict(db, now())]
+      .filter(
+        ([, records]) =>
+          highestLevel(records) === "warning" &&
+          records.some(
+            ({ level, type }) => level === "warning" && type === "flood",
+          ),
+      )
+      .map(([district]) => district);
+    expect(warningDistricts).toContain("Sibu");
+    const ordersInDistrict = db
+      .prepare(
+        "SELECT status FROM orders WHERE json_extract(address, '$.district') = ?",
+      )
+      .pluck();
+    let asked = 0;
+    for (const district of warningDistricts) {
+      const statuses = ordersInDistrict.all(district);
+      expect(statuses.length).toBeGreaterThan(0);
+      expect(new Set(statuses)).toEqual(new Set(["awaiting_buyer"]));
+      asked += statuses.length;
+    }
     const baseline = checkDemoState(db);
     expect(baseline).toMatchObject({
       dangerDistricts: 2,
+      needsActionDistricts: 8,
+      asked,
       redirected: 0,
       escalated: 0,
     });
