@@ -17,11 +17,20 @@ type Props = { params: Promise<{ orderId: string }> };
 function chatView(orderId: string, t: Translate): DeskOrder | undefined {
   const db = openDb();
   try {
-    const history = orderWithAudit(db, orderId);
+    const id =
+      orderId === "demo"
+        ? db
+            .prepare<[], { id: string }>(
+              "SELECT id FROM orders WHERE status = 'awaiting_buyer' ORDER BY id LIMIT 1",
+            )
+            .get()?.id
+        : orderId;
+    if (id === undefined) return;
+    const history = orderWithAudit(db, id);
     if (!history) return;
     const { order, audit } = history;
     const latest = audit.at(-1);
-    const messages = threadFor(db, orderId).map((message) => {
+    const messages = threadFor(db, id).map((message) => {
       const text = renderMessage(message);
       const label =
         message.classifier_reason === "model unavailable"
