@@ -1,5 +1,7 @@
 import { randomUUID } from "node:crypto";
 import ms from "../../locales/ms/common.json";
+import engineEn from "../../locales/en/engine.json";
+import engineMs from "../../locales/ms/engine.json";
 import { points } from "../../config/pickup-points.json";
 import type { Db } from "../db";
 import { storeMessage } from "../engine/apply";
@@ -18,6 +20,12 @@ type StoredMessage = Omit<Message, "evacuation_centre" | "template_vars"> & {
   template_vars: string | null;
   disruption_type: DisruptionRecord["type"] | null;
 };
+
+const storedMalayDisruptions = new Set(
+  Object.entries(engineMs)
+    .filter(([key]) => key.startsWith("engine.disruption."))
+    .map(([, label]) => label),
+);
 
 export function threadFor(db: Db, orderId: string): Message[] {
   return db
@@ -54,7 +62,11 @@ export function threadFor(db: Db, orderId: string): Message[] {
       const fields = row.template_vars
         ? (JSON.parse(row.template_vars) as Message["template_vars"])
         : null;
-      if (fields?.disruption && disruption_type) {
+      if (
+        fields?.disruption &&
+        disruption_type &&
+        !storedMalayDisruptions.has(fields.disruption)
+      ) {
         fields.disruption = ms[`type.${disruption_type}`].toLowerCase();
       }
       return {
@@ -104,6 +116,23 @@ function localEngine() {
   return import(/* turbopackIgnore: true */ "../engine/loop");
 }
 
+function confirmationDisruption(
+  db: Db,
+  evidenceIds: string[],
+  locale: Message["locale"],
+): string {
+  const evidence = db
+    .prepare<[string], { type: DisruptionRecord["type"] }>(
+      `SELECT r.type
+       FROM json_each(?) AS evidence
+       JOIN disruption_records r ON r.id = evidence.value
+       ORDER BY evidence.key LIMIT 1`,
+    )
+    .get(JSON.stringify(evidenceIds));
+  const labels = locale === "ms" ? engineMs : engineEn;
+  return labels[`engine.disruption.${evidence?.type ?? "other"}`];
+}
+
 function confirm(db: Db, order: Order, reply: Message, decision: Decision) {
   const { action, proposal } = decision;
   const updated = orderById(db, order.id);
@@ -143,8 +172,13 @@ function confirm(db: Db, order: Order, reply: Message, decision: Decision) {
     template_id: template,
     template_vars: {
       ...templateFields(updated),
-      disruption:
-        reply.locale === "ms" ? proposal.reason_ms : proposal.reason_en,
+      ...(template === "confirm_hold" && {
+        disruption: confirmationDisruption(
+          db,
+          proposal.disruption_ids,
+          reply.locale,
+        ),
+      }),
       ...(place && { new_place: place }),
     },
   });

@@ -171,3 +171,27 @@ it("stores a reply after the question closes without acting on it in chat", asyn
   expect(threadFor(db, order.id).at(-1)).toMatchObject({ intent: "relocated" });
   expect(orderById(db, order.id)?.status).toBe("held");
 });
+
+it.each([
+  ["ms", "banjir"],
+  ["en", "flood"],
+])(
+  "stores the disruption name in the %s hold confirmation",
+  async (locale, disruption) => {
+    db.prepare("UPDATE orders SET buyer_lang = ? WHERE id = ?").run(
+      locale,
+      order.id,
+    );
+    await ask("danger");
+    await handleReply(db, order.id, pps);
+
+    expect(
+      db
+        .prepare(
+          `SELECT locale, json_extract(template_vars, '$.disruption') AS disruption
+       FROM messages WHERE order_id = ? AND template_id = 'confirm_hold'`,
+        )
+        .all(order.id),
+    ).toEqual([{ locale, disruption }]);
+  },
+);
