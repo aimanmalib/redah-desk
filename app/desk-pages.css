@@ -5,6 +5,15 @@
 .seller-page[data-framed="true"] .floor-sheet {
   max-height: 622px;
 }
+.seller-page[data-framed="true"] .seller-preview {
+  height: 622px;
+}
+.seller-preview .seller-orders {
+  flex-shrink: 0;
+}
+.seller-preview > .floor-stamp {
+  margin-top: auto;
+}
 .seller-meta {
   display: flex;
   align-items: center;

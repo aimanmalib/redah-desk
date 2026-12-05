@@ -91,6 +91,59 @@ function SellerRow({
   );
 }
 
+function CitedSignals({ rows, t }: { rows: DeskOrder[]; t: Translate }) {
+  const citations = new Map<string, React.ReactNode>();
+  for (const { records } of rows) {
+    for (const {
+      evidence,
+      level,
+      source_refs,
+      state,
+      district,
+      quote,
+    } of records) {
+      if (!evidence) continue;
+      const key = JSON.stringify([
+        source_refs.toSorted(),
+        evidence.source,
+        evidence.reading_at,
+        evidence.title,
+        evidence.station,
+        evidence.source === "jkm" ? [state, district] : null,
+      ]);
+      if (citations.has(key)) continue;
+      citations.set(
+        key,
+        <li key={key}>
+          <strong>{t(`desk.source.${evidence.source}`)}</strong>{" "}
+          <span className="font-mono">{clockTime(evidence.reading_at)}</span>
+          <br />
+          {evidenceText(evidence, level, t)}{" "}
+          {quote && <span>· {t("seller.verbatim")}</span>}
+        </li>,
+      );
+    }
+  }
+  return (
+    <>
+      <h3>{t("seller.cited")}</h3>
+      <ul className="seller-cited">{Array.from(citations.values())}</ul>
+    </>
+  );
+}
+
+function SellerColumns({ t }: { t: Translate }) {
+  return (
+    <div className="seller-columns" aria-hidden="true">
+      {["order", "destination", "signal", "action", "buyer", "promise"].map(
+        (column) => (
+          <b key={column}>{t(`seller.${column}`)}</b>
+        ),
+      )}
+    </div>
+  );
+}
+
 export function Seller({
   id,
   snapshot,
@@ -110,17 +163,18 @@ export function Seller({
     ({ order, action }) =>
       order.seller_id === id && action !== "deliver_as_normal",
   );
-  const records = Array.from(
-    new Map(
-      rows.flatMap(({ records }) =>
-        records.map((record) => [record.id, record] as const),
-      ),
-    ).values(),
-  );
+  const preview = framed ? rows.slice(0, 2) : rows;
+  const followedRow = framed && rows.find(({ order }) => order.id === followed);
+  if (followedRow && !preview.includes(followedRow)) preview[1] = followedRow;
+  const remaining = rows.length - preview.length;
   return (
     <main className="desk-shell seller-page" data-framed={framed}>
       <Refresh />
-      <Sheet title={t("seller.title")} stamp={t("ops.stamp.evidence")}>
+      <Sheet
+        title={t("seller.title")}
+        stamp={t("ops.stamp.evidence")}
+        className={remaining > 0 ? "seller-preview" : undefined}
+      >
         <div className="seller-meta">
           <p>
             {fill(t("seller.facts"), {
@@ -141,20 +195,9 @@ export function Seller({
         {!rows.length && <p>{t("state.empty")}</p>}
         {rows.length > 0 && (
           <>
-            <div className="seller-columns" aria-hidden="true">
-              {[
-                "order",
-                "destination",
-                "signal",
-                "action",
-                "buyer",
-                "promise",
-              ].map((column) => (
-                <b key={column}>{t(`seller.${column}`)}</b>
-              ))}
-            </div>
+            <SellerColumns t={t} />
             <ul className="seller-orders">
-              {rows.map((row) => (
+              {preview.map((row) => (
                 <SellerRow
                   key={row.order.id}
                   row={row}
@@ -164,23 +207,10 @@ export function Seller({
                 />
               ))}
             </ul>
-            <h3>{t("seller.cited")}</h3>
-            <ul className="seller-cited">
-              {records.map(
-                ({ evidence, level, id, quote }) =>
-                  evidence && (
-                    <li key={id}>
-                      <strong>{t(`desk.source.${evidence.source}`)}</strong>{" "}
-                      <span className="font-mono">
-                        {clockTime(evidence.reading_at)}
-                      </span>
-                      <br />
-                      {evidenceText(evidence, level, t)}{" "}
-                      {quote && <span>· {t("seller.verbatim")}</span>}
-                    </li>
-                  ),
-              )}
-            </ul>
+            {remaining > 0 && (
+              <p>{fill(t("seller.more_orders"), { count: remaining })}</p>
+            )}
+            <CitedSignals rows={rows} t={t} />
             <p className="seller-audit">{t("seller.from_audit")}</p>
           </>
         )}
