@@ -2,6 +2,13 @@ import { isIP } from "node:net";
 import type { PublicConfig } from "./config";
 
 const hourMs = 60 * 60 * 1000;
+const readOnlyPages = new Set([
+  "/built",
+  "/sources",
+  "/exercise",
+  "/evals",
+  "/deck",
+]);
 let callStarts: number[] = [];
 
 export function requestHost(headers: Headers): string {
@@ -61,6 +68,7 @@ export function publicPathAllowed(
 ): boolean {
   const read = method === "GET" || method === "HEAD";
   if (path === "/" || path === "/try") return read || method === "POST";
+  if (readOnlyPages.has(path)) return read;
   if (
     path === "/api/replay/latest" ||
     /^\/api\/call\/sample\/[^/]+$/.test(path)
