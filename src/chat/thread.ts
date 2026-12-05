@@ -139,7 +139,7 @@ function saveClassifiedReply(
         kind: extra?.kind ?? "text",
         audio_path: extra?.audioPath ?? null,
         transcript: extra?.transcript ?? null,
-        classifier_reason: reason ?? null,
+        classifier_reason: reason ?? extra?.reason ?? null,
       };
       storeReply(db, reply);
       const { intent } = classification;
@@ -185,9 +185,10 @@ async function processReply(
 
   if (shouldDecide) {
     // HTTP callers use the separate tsx process so newly compiled playbooks are visible.
-    const decision = db.memory
-      ? await decideOrder(db, orderId)
-      : (await engineInChild(["decide", orderId])).decisions[0];
+    const decision =
+      process.env.NEXT_RUNTIME === "nodejs"
+        ? (await engineInChild(["decide", orderId])).decisions[0]
+        : await decideOrder(db, orderId);
     if (decision && reply.intent !== "unclear") {
       db.transaction(() => confirm(db, original, reply, decision)).immediate();
     }

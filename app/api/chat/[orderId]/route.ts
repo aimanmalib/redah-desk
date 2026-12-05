@@ -17,7 +17,12 @@ export async function GET(_request: Request, { params }: Context) {
   try {
     if (!orderById(db, orderId)) return new Response(null, { status: 404 });
     const messages = threadFor(db, orderId).map((message) => ({
-      ...message,
+      id: message.id,
+      at: message.at,
+      direction: message.direction,
+      locale: message.locale,
+      kind: message.kind,
+      template_id: message.template_id,
       display_text: renderMessage(message),
     }));
     return Response.json({ messages });
