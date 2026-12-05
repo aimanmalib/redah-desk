@@ -1,3 +1,5 @@
+import Link from "next/link";
+import { signalPage } from "../../src/desk/signals";
 import compiler from "../../config/compiler.json";
 import thresholds from "../../config/thresholds.json";
 import type { DeskSnapshot } from "../../src/desk/_fixtures";
@@ -18,15 +20,21 @@ import { EscalationForm } from "./escalation-form";
 export function Signals({
   snapshot,
   t,
+  query,
 }: {
   snapshot: DeskSnapshot;
   t: Translate;
+  query: DeskQuery;
 }) {
+  const framed = query.embed === "1";
+  const { rows, next } = framed
+    ? { rows: snapshot.signals, next: undefined }
+    : signalPage(snapshot.signals, query.signalsPage);
   return (
     <Panel id="signals" title={t("ops.signals")}>
       {!snapshot.signals.length && <p>{t("state.empty")}</p>}
       <ul className="desk-ruled">
-        {snapshot.signals.map((signal) => (
+        {rows.map((signal) => (
           <li key={signal.id}>
             <strong>{t(`desk.source.${signal.source}`)}</strong> ·{" "}
             {t("ops.signals.reading_at")}{" "}
@@ -36,7 +44,13 @@ export function Signals({
             {signal.raw && <p>{signal.raw}</p>}
             {signal.stale && <p>{t("ops.signals.stale")}</p>}
             {snapshot.board
-              .filter(({ evidence }) => evidence?.source === signal.source)
+              .filter(
+                ({ evidence, district, state }) =>
+                  evidence?.source === signal.source &&
+                  (framed ||
+                    (district === signal.district &&
+                      state.toLowerCase() === signal.state?.toLowerCase())),
+              )
               .map(
                 ({ district, level, evidence }) =>
                   evidence && (
@@ -48,6 +62,17 @@ export function Signals({
           </li>
         ))}
       </ul>
+      {next && (
+        <Button asChild variant="outline">
+          <Link
+            href={opsLink(query, { signalsPage: next })}
+            prefetch={false}
+            scroll={false}
+          >
+            {t("ops.table.show_more")}
+          </Link>
+        </Button>
+      )}
     </Panel>
   );
 }
