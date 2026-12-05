@@ -2,16 +2,52 @@ import { connection } from "next/server";
 import { Suspense } from "react";
 import { Chat } from "../../../components/desk/chat";
 import { DeskLoading } from "../../../components/desk/shared";
-import { fixtureOrder } from "../../../src/desk/_fixtures";
+import { renderMessage, threadFor } from "../../../src/chat/thread";
+import { openDb } from "../../../src/db";
+import type { DeskOrder } from "../../../src/desk/board";
+import type { Translate } from "../../../src/desk/format";
+import { orderWithAudit } from "../../../src/orders/queries";
 import { deskLocale } from "../../../src/desk/request";
 
 type Props = { params: Promise<{ orderId: string }> };
+
+function chatView(orderId: string, t: Translate): DeskOrder | undefined {
+  const db = openDb();
+  try {
+    const history = orderWithAudit(db, orderId);
+    if (!history) return;
+    const { order, audit } = history;
+    const latest = audit.at(-1);
+    const messages = threadFor(db, orderId).map((message) => {
+      const text = renderMessage(message);
+      const label =
+        message.classifier_reason === "model unavailable"
+          ? t("chat.rules_only")
+          : "";
+      return { ...message, text: [text, label].filter(Boolean).join(" · ") };
+    });
+    return {
+      order,
+      messages,
+      action: latest?.action_taken ?? "deliver_as_normal",
+      proposal: latest?.proposal ?? null,
+      level: latest?.proposal.level ?? "watch",
+      previousPromise:
+        audit[0]?.order_before.promise_date ?? order.promise_date,
+      at: latest?.at ?? order.created_at,
+      records: [],
+      rowid: 0,
+    };
+  } finally {
+    db.close();
+  }
+}
 
 async function Content({ params }: Props) {
   await connection();
   const { t } = await deskLocale();
   const result = await params
-    .then(({ orderId }) => ({ row: fixtureOrder(orderId) }))
+    .then(({ orderId }) => ({ row: chatView(orderId, t) }))
     .catch(() => null);
   if (!result)
     return (
