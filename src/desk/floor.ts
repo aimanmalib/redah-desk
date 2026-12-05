@@ -50,7 +50,10 @@ export function floorLanes(orders: DeskOrder[], sources: Signal["source"][]) {
       : (newest?.records.find(({ id }) =>
           newest.proposal?.disruption_ids.includes(id),
         )?.type ?? null);
-    return { ids: rows.map(({ order }) => order.id), cause };
+    return {
+      ids: rows.map(({ order }) => order.id),
+      cause: newest?.laneCause === undefined ? cause : newest.laneCause,
+    };
   });
   return {
     lanes,

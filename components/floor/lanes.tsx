@@ -34,6 +34,7 @@ export function Lanes({
   links,
   changed = [],
   revisions = {},
+  highestRevision,
   followed,
   framed,
   viewingHour,
@@ -46,6 +47,7 @@ export function Lanes({
   links: string[];
   changed?: string[];
   revisions?: Record<string, number>;
+  highestRevision?: number;
   followed?: string;
   framed?: boolean;
   viewingHour?: boolean;
@@ -54,7 +56,9 @@ export function Lanes({
   decide?: { href: string; text: string };
 }) {
   const [first] = useState(lanes);
-  const [firstRow] = useState(() => Math.max(0, ...Object.values(revisions)));
+  const [firstRow] = useState(
+    () => highestRevision ?? Math.max(0, ...Object.values(revisions)),
+  );
   const changedIds = new Set([
     ...changed,
     ...Object.keys(revisions).filter(

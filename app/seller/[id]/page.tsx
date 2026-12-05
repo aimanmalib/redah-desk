@@ -2,7 +2,7 @@ import { connection } from "next/server";
 import { Suspense } from "react";
 import { Seller } from "../../../components/desk/seller";
 import { DeskLoading } from "../../../components/desk/shared";
-import { fixtureDesk } from "../../../src/desk/_fixtures";
+import { liveDesk } from "../../../src/desk/live";
 import { deskLocale } from "../../../src/desk/request";
 
 type Props = {
@@ -14,12 +14,18 @@ async function Content({ params, searchParams }: Props) {
   await connection();
   const { locale, t } = await deskLocale();
   const result = await Promise.all([params, searchParams])
-    .then(([{ id }, query]) => ({
-      id,
-      snapshot: fixtureDesk(),
-      framed: query.embed === "1",
-      followed: query.order,
-    }))
+    .then(async ([{ id }, query]) => {
+      const snapshot = await liveDesk(undefined, undefined, query.order);
+      const demoOrder =
+        id === "demo" &&
+        snapshot.orders.find(({ action }) => action !== "deliver_as_normal");
+      return {
+        id: demoOrder ? demoOrder.order.seller_id : id,
+        snapshot,
+        framed: query.embed === "1",
+        followed: query.order,
+      };
+    })
     .catch(() => null);
   if (!result)
     return (

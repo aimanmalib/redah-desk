@@ -6,15 +6,17 @@ import { selectedHour } from "./replay";
 import { readHours } from "../replay/files";
 
 export function latestOrder(rows: DeskOrder[], id?: string) {
-  return (
-    rows.find(({ order }) => order.id === id) ??
-    rows
-      .filter(({ changedOrder }) => changedOrder !== false)
-      .reduce<DeskOrder | undefined>(
-        (latest, row) => (!latest || row.rowid > latest.rowid ? row : latest),
-        undefined,
-      )
-  );
+  if (id) return rows.find(({ order }) => order.id === id);
+  return rows
+    .filter(({ changedOrder }) => changedOrder !== false)
+    .reduce<DeskOrder | undefined>(
+      (latest, row) =>
+        !latest ||
+        (row.changedRowid ?? row.rowid) > (latest.changedRowid ?? latest.rowid)
+          ? row
+          : latest,
+      undefined,
+    );
 }
 
 export function followTarget(snapshot: DeskSnapshot, query: DeskQuery) {
@@ -44,7 +46,10 @@ export function deskView(snapshot: DeskSnapshot, at?: string) {
   for (const order of snapshot.historicalOrders ?? [])
     orders.set(order.id, order);
   const evidence = new Map(
-    hour.districts.map((district) => [district.district, district.evidence]),
+    hour.districts.map((district) => [
+      JSON.stringify([district.state, district.district]),
+      district.evidence,
+    ]),
   );
   return {
     ...snapshot,
@@ -66,7 +71,9 @@ export function deskView(snapshot: DeskSnapshot, at?: string) {
           messages: [],
           at: hour.at,
           previousPromise: order.promise_date,
-          historicalEvidence: evidence.get(order.address.district),
+          historicalEvidence: evidence.get(
+            JSON.stringify([order.address.state, order.address.district]),
+          ),
         },
       ];
     }),

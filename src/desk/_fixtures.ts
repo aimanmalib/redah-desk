@@ -259,6 +259,7 @@ const queue: Escalation[] = orders
   }));
 
 export type DeskSnapshot = {
+  highest?: number;
   at: string;
   orders: DeskOrder[];
   board: District[];
@@ -276,7 +277,7 @@ export type DeskSnapshot = {
     sourceId: string;
   } | null;
   compile: { run: CompileRun; events: CompileEvent[] } | null;
-  approval: { sourceId: string; orderIds: string[] } | null;
+  approval: { sourceId: string | null; orderIds: string[] } | null;
 };
 
 export function fixtureDesk(): DeskSnapshot {

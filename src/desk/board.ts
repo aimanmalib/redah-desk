@@ -18,8 +18,11 @@ export type DeskOrder = {
   rowid: number;
   statusRowid?: number;
   changedOrder?: boolean;
+  changedRowid?: number;
+  laneCause?: DisruptionRecord["type"] | "reply" | null;
   proposal: Proposal | null;
   historicalEvidence?: HourEntry["districts"][number]["evidence"];
+  jkmEvidence?: DisruptionRecord["evidence"];
   records: DisruptionRecord[];
   messages: Message[];
   at: string;

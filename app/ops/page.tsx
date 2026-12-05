@@ -20,7 +20,10 @@ async function Content({ searchParams }: Props) {
           Array.isArray(value) ? value[0] : value,
         ]),
       );
-      return { query, snapshot: await liveDesk(query.run, query.at) };
+      return {
+        query,
+        snapshot: await liveDesk(query.run, query.at, query.order),
+      };
     })
     .catch((error: unknown) => {
       console.error(error);

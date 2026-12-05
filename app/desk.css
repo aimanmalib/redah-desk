@@ -72,6 +72,9 @@ body:has([data-framed="true"]) {
   margin-bottom: 19px;
   scroll-margin-top: 74px;
 }
+[data-framed="true"] .desk-panel {
+  scroll-margin-top: 0;
+}
 .desk-panel h2,
 .floor-sheet h2 {
   margin-bottom: 8px;

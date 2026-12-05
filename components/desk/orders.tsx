@@ -210,11 +210,13 @@ export function AuditDrawer({ row, close }: { row: DeskOrder; close: string }) {
   const { t } = useLocale();
   const [open, setOpen] = useState(true);
   const reply = row.messages.findLast(({ direction }) => direction === "in");
-  const jkm = row.records.find(
-    ({ evidence, district }) =>
-      evidence?.source === "jkm" &&
-      district === (reply?.district ?? row.order.address.district),
-  )?.evidence;
+  const jkm =
+    row.jkmEvidence ??
+    row.records.find(
+      ({ evidence, district }) =>
+        evidence?.source === "jkm" &&
+        district === (reply?.district ?? row.order.address.district),
+    )?.evidence;
   const { proposal } = row;
   return (
     <>
