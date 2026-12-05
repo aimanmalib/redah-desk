@@ -109,7 +109,12 @@ async function publicAddress(root: string) {
     z.object({ url_file: z.string() }),
   );
   if (!config) return undefined;
-  const link = (await readText(root, config.url_file))?.trim();
+  const path = resolve(/* turbopackIgnore: true */ root, config.url_file);
+  if (!inside(root, path)) return undefined;
+  const text = await readFile(/* turbopackIgnore: true */ path, "utf8").catch(
+    () => undefined,
+  );
+  const link = text?.trim();
   return address.safeParse(link).success ? link : undefined;
 }
 

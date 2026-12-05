@@ -1,4 +1,11 @@
-import { mkdtemp, readFile, rm, writeFile, mkdir } from "node:fs/promises";
+import {
+  mkdtemp,
+  readFile,
+  rm,
+  writeFile,
+  mkdir,
+  symlink,
+} from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { expect, test } from "vitest";
@@ -72,7 +79,7 @@ test("English and Malay decks have the same copy keys", () => {
   expect(Object.keys(ms).sort()).toEqual(Object.keys(en).sort());
 });
 
-test("public addresses are trimmed, require HTTP, and stay inside the root", async () => {
+test("public addresses are trimmed, require HTTP, and use a path under the root", async () => {
   const directory = await mkdtemp(join(tmpdir(), "redah-deck-public-"));
   const root = join(directory, "root");
   try {
@@ -89,6 +96,25 @@ test("public addresses are trimmed, require HTTP, and stay inside the root", asy
     await writeFile(join(directory, "url.txt"), url);
     await writeFile(config, JSON.stringify({ url_file: "../url.txt" }));
     expect((await deckFiles(root)).publicUrl).toBeUndefined();
+  } finally {
+    await rm(directory, { recursive: true, force: true });
+  }
+});
+
+test("the public URL file can link to a file outside the root", async () => {
+  const directory = await mkdtemp(join(tmpdir(), "redah-deck-public-"));
+  const root = join(directory, "root");
+  try {
+    await mkdir(join(root, "config"), { recursive: true });
+    const url = "https://example.test";
+    await writeFile(
+      join(root, "config/public.json"),
+      JSON.stringify({ url_file: "url.txt" }),
+    );
+    const target = join(directory, "url.txt");
+    await writeFile(target, `  ${url}\n`);
+    await symlink(target, join(root, "url.txt"));
+    expect((await deckFiles(root)).publicUrl).toBe(url);
   } finally {
     await rm(directory, { recursive: true, force: true });
   }
