@@ -29,27 +29,45 @@ it.each([
     const render = async (publicRequest: boolean) =>
       renderToStaticMarkup(await LandingLinks({ t, publicRequest }));
     try {
-      const withoutLog = await render(false);
-      expect(withoutLog).not.toContain('href="/built"');
-      expect(withoutLog).toContain(`href="/exercise">${exercise}</a>`);
-      expect(withoutLog).toContain(`href="/sources">${sources}</a>`);
-      expect(await render(true)).toBe("");
-
       await mkdir(join(directory, "data"));
+      const log = join(directory, "data", "codex-runs.json");
       await writeFile(
-        join(directory, "data", "codex-runs.json"),
+        log,
         JSON.stringify({ runs: [], totals: { runs: 24, cards: 18 } }),
       );
+      expect(await render(false)).toBe("");
+      expect(await render(true)).toBe("");
+
+      for (const page of [
+        "built",
+        "exercise",
+        "sources",
+        "evals",
+        "deck",
+        "rider",
+      ]) {
+        const pageDirectory = join(directory, "app", page);
+        await mkdir(pageDirectory, { recursive: true });
+        await writeFile(join(pageDirectory, "page.tsx"), "");
+      }
 
       const local = await render(false);
       expect(local).toContain(`href="/built">${built}</a>`);
       expect(local.indexOf('href="/built"')).toBeLessThan(
         local.indexOf('href="/exercise"'),
       );
+      expect(local).toContain('href="/rider"');
       const publicHtml = await render(true);
       expect(publicHtml).toContain(`href="/built">${built}</a>`);
-      expect(publicHtml).not.toContain('href="/exercise"');
-      expect(publicHtml).not.toContain('href="/sources"');
+      expect(publicHtml).toContain(`href="/exercise">${exercise}</a>`);
+      expect(publicHtml).toContain(`href="/sources">${sources}</a>`);
+      expect(publicHtml).toContain('href="/evals"');
+      expect(publicHtml).toContain('href="/deck"');
+      expect(publicHtml).not.toContain('href="/rider"');
+
+      await rm(log);
+      expect(await render(false)).not.toContain('href="/built"');
+      expect(await render(true)).not.toContain('href="/built"');
     } finally {
       cwd.mockRestore();
       await rm(directory, { recursive: true, force: true });
