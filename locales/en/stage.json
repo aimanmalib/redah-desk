@@ -20,7 +20,7 @@
   "stage.beat.person.buyer": "Two replies nobody can act on.",
   "stage.beat.person.rider": "Keeps it at the hub for now.",
   "stage.beat.compile.headline": "A new warning. <b>Codex writes the rule.</b>",
-  "stage.beat.compile.caption": "While we talked, Codex wrote this playbook and its tests, and ran them.",
+  "stage.beat.compile.caption": "Codex wrote this playbook and its tests, and ran them.",
   "stage.beat.approve.headline": "Tests pass. <b>A person approves.</b>",
   "stage.beat.approve.caption": "Our acceptance tests pass, a person approves, and these parcels are replanned.",
   "stage.beat.seller.headline": "Every decision <b>keeps its evidence.</b>",

@@ -37,7 +37,10 @@ export async function replayCompile(
   const run = beginCompile(db, input, root);
   let before: ReturnType<typeof snapshot> | undefined;
   try {
-    run.log.add("replay", `Replayed from the 15:00 run, PR #${rehearsal.pr}`);
+    run.log.add(
+      "replay",
+      `Replayed from the rehearsal run, PR #${rehearsal.pr}`,
+    );
     before = snapshot(root);
     const files = await Promise.all(
       paths.map(async (path) => {

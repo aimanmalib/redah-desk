@@ -86,7 +86,7 @@ it("streams a recorded compile, commits its artifacts and replays its exact file
   });
   expect(replay.status).toBe("green");
   expect(eventsFor(db, replay.id)[0].text).toBe(
-    "Replayed from the 15:00 run, PR #42",
+    "Replayed from the rehearsal run, PR #42",
   );
   expect(readRunCode(replay, null, root)).toEqual(files);
 });

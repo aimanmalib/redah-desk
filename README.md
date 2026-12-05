@@ -8,13 +8,13 @@ It holds the parcel first, then asks the buyer.
 
 - Demo: https://redah.sasateguh.com (a copy on a server: recorded official signals, synthetic orders and sample answers the team wrote; no key needed)
 - Dataset: https://huggingface.co/datasets/sasateguh/flood-signals-my (one month of hourly official flood signals by district, built today by `scripts/export-dataset.ts` from hourly copies of the public pages that a server recorded before and during the event; those copies are not in this repository)
-- On a phone: open `/try` on the demo, answer as the buyer, and watch that parcel move on the desk.
+- On a phone: open `/try` on the demo and play a sample voice note as the buyer, then watch that parcel move on the desk. The hosted copy understands the sample answers only; typed free text needs the live model.
 
 A disruption desk for parcel delivery. Public signals (river gauges, weather warnings, relief centres open, bulletins) come in; per-parcel decisions from
 a fixed action menu go out; buyers get one message in Malay or English that fits their situation; sellers get an appeal pack; and
 when a new kind of disruption appears, the desk writes a new playbook as tested code and asks a human to approve it.
 
-Build direction: 01 Autonomous & Adaptive AI (the desk learns a rule it has never seen, and a person approves it), with 02
+Build direction: 01 Autonomous & Adaptive AI (the desk gets a tested rule for a kind of disruption it had no playbook for, written by Codex from the team's plain-language policy, and a person approves it), with 02
 AI-Native Products & Operations.
 
 Built from scratch on 5 December 2026 at the Sea x OpenAI Regional Codex Hackathon Malaysia (Kuala Lumpur), between 10:00 and
@@ -24,8 +24,8 @@ descriptions, screen text), a design brief (`DESIGN.md`: written text and two la
 before the event in `data/fixtures/` and `data/ref/` (JPS water-level pages, MetMalaysia warnings, a JKM relief-centre page, a
 postcode dataset, a station registry, DOSM district population, a district name table, a public-domain coastline from Natural
 Earth), and sample data the team wrote (one bulletin with its expected normaliser output, buyer replies with their expected
-classifications, and three synthetic voice notes of those replies made with ElevenLabs text to speech; the fake model returns these
-when the network or the model is down). The upgrade cards in cards/ (U1 to U12) were written on the day, after the product ran end to end; the other cards were written before the event.
+classifications, one synthetic pickup point per district (`data/ref/pickup-points.json`), and three synthetic voice notes of those replies made with ElevenLabs text to speech; the fake model returns these
+when the network or the model is down). The upgrade cards in cards/ (U1 to U12) were written on the day, after the product ran end to end; the other cards were written before the event. The build log counts 31 cards: the 30 card files and one run without a card file (S), which filled the Status section.
 
 ## What you see
 
@@ -103,7 +103,7 @@ The model reads a pasted notice and sorts a buyer's reply. It never chooses an a
 
 ## Status
 
-This checkout's `npm run demo-reset` reported GREEN with 165 orders needing action across eight districts. `npm test` passed all 291 tests. Live feeds and model calls were outside these checks.
+This checkout's `npm run demo-reset` reported GREEN with 165 orders needing action across eight districts. `npm test` passed all 312 tests. Live feeds and model calls were outside these checks.
 
 Grades: works offline with recorded data, works live (needs `OPENAI_API_KEY` or network), scripted for the demo, and designed but not built.
 
