@@ -76,7 +76,7 @@
   "ops.map.relief": "PPS dibuka: {count}",
   "ops.map.legend_orders": "Pesanan perlu tindakan",
   "ops.map.legend_relief": "PPS dibuka",
-  "ops.lead": "Amaran banjir tidak bermaksud setiap jalan banjir. Redah bertanya setiap pembeli dahulu, kemudian menahan, mengalih atau menghantar pesanan mereka.",
+  "ops.lead": "Amaran banjir tidak bermaksud setiap jalan banjir. Redah menahan bungkusan dahulu, bertanya pembeli, kemudian mengalih atau menghantar.",
   "ops.time.title": "{date} · pesanan berisiko, ikut jam",
   "ops.time.now": "Sekarang",
   "ops.time.latest": "Terkini",
