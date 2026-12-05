@@ -46,12 +46,12 @@ export function touchedOrders(
 
 export const policies = ["agent", "deliver_anyway", "hold_all"] as const;
 
-export function compareSummaries<
-  Summary extends Omit<
+export function compareSummaries(
+  results: Omit<
     ReplaySummary,
     "avoided_vs_deliver_anyway" | "avoided_vs_hold_all"
-  >,
->(results: Summary[]) {
+  >[],
+): ReplaySummary[] {
   const deliver = results.find(({ policy }) => policy === "deliver_anyway")!;
   const hold = results.find(({ policy }) => policy === "hold_all")!;
   return results.map((result) => ({

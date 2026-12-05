@@ -199,6 +199,8 @@ export type ReplayPolicy = "agent" | "deliver_anyway" | "hold_all";
 export interface ReplaySummary {
   policy: ReplayPolicy;
   failed_attempts: number;
+  delivered: number;
+  held_at_end: number;
   avoided_vs_deliver_anyway: number;
   avoided_vs_hold_all: number;
   resolved_without_human_share: number;
