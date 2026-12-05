@@ -1,0 +1,15 @@
+{
+  "feeds.title": "Suapan rasmi. <b>Apa yang meja baca.</b>",
+  "feeds.lead": "Portal bencana kebangsaan NADMA memaut suapan ini daripada agensi teknikal (dibaca pada 5 Disember 2026). Meja membaca {reads} daripadanya, mengambil {notice} daripada notis yang ditampal, dan belum membaca {not_yet}.",
+  "feeds.group.weather": "Cuaca",
+  "feeds.group.flood": "Banjir dan kemarau",
+  "feeds.group.air": "Pencemaran udara",
+  "feeds.group.roads": "Penutupan jalan",
+  "feeds.group.tides": "Air pasang",
+  "feeds.group.relief": "Pusat pemindahan",
+  "feeds.status.reads": "Meja membacanya",
+  "feeds.status.not_yet": "Belum dibaca",
+  "feeds.status.notice_on": "Daripada notis yang ditampal; playbooknya ditulis Codex dan diluluskan hari ini",
+  "feeds.status.notice_off": "Daripada notis yang ditampal; belum ada playbook",
+  "feeds.note": "Amaran cuaca dibaca melalui perkhidmatan data terbuka data.gov.my. Suapan yang belum dibaca tidak mengubah mana-mana bungkusan."
+}

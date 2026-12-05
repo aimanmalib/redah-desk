@@ -1,0 +1,91 @@
+[
+  {
+    "group": "weather",
+    "agency": "MetMalaysia",
+    "name_ms": "Gempa Bumi/Tsunami",
+    "name_en": "Earthquake and tsunami",
+    "url": "https://www.met.gov.my/data/IWR31004.html",
+    "status": "not_yet"
+  },
+  {
+    "group": "weather",
+    "agency": "MetMalaysia",
+    "name_ms": "Angin Kencang & Laut Bergelora",
+    "name_en": "Strong winds and rough seas",
+    "url": "https://www.met.gov.my/data/AmaranAnginKencangLaut.jpg",
+    "status": "not_yet"
+  },
+  {
+    "group": "weather",
+    "agency": "MetMalaysia",
+    "name_ms": "Ribut Petir",
+    "name_en": "Thunderstorms",
+    "url": "https://www.met.gov.my/data/AmaranRibutPetir.jpg",
+    "status": "reads"
+  },
+  {
+    "group": "weather",
+    "agency": "MetMalaysia",
+    "name_ms": "Hujan Lebat Berterusan",
+    "name_en": "Continuous heavy rain",
+    "url": "https://www.met.gov.my/data/AmaranHujanLebat.jpg",
+    "status": "reads"
+  },
+  {
+    "group": "weather",
+    "agency": "MetMalaysia",
+    "name_ms": "Siklon Tropika",
+    "name_en": "Tropical cyclones",
+    "url": "https://www.met.gov.my/data/IWR30003.html",
+    "status": "not_yet"
+  },
+  {
+    "group": "flood",
+    "agency": "JPS",
+    "name_ms": "Info Banjir",
+    "name_en": "Flood information (river gauges)",
+    "url": "https://publicinfobanjir.water.gov.my/main",
+    "status": "reads"
+  },
+  {
+    "group": "flood",
+    "agency": "JPS",
+    "name_ms": "Info Kemarau",
+    "name_en": "Drought information",
+    "url": "http://infokemarau.water.gov.my/drought_monitor.cfm",
+    "status": "not_yet"
+  },
+  {
+    "group": "air",
+    "agency": "Jabatan Alam Sekitar",
+    "name_ms": "Bacaan Indeks Pencemaran Udara (IPU)",
+    "name_en": "Air pollutant index (haze)",
+    "url": "https://eqms.doe.gov.my/APIMS/main",
+    "status": "not_yet"
+  },
+  {
+    "group": "roads",
+    "agency": "JKR",
+    "name_ms": "Info Jalan",
+    "name_en": "Road closures",
+    "url": "https://bencana.jkr.gov.my/",
+    "status": "notice",
+    "playbook": "road-closure"
+  },
+  {
+    "group": "tides",
+    "agency": "JUPEM",
+    "name_ms": "Fenomena Air Pasang",
+    "name_en": "High tides",
+    "url": "https://mytidenet.jupem.gov.my/#/",
+    "status": "not_yet"
+  },
+  {
+    "group": "relief",
+    "agency": "JKM",
+    "name_ms": "Info Bencana dan Pusat Pemindahan",
+    "name_en": "Disasters and relief centres",
+    "url": "https://infobencanajkmv2.jkm.gov.my/landing/",
+    "status": "reads"
+  }
+]
