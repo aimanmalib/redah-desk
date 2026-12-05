@@ -182,6 +182,7 @@
   "seller.destination": "Destinasi",
   "seller.buyer": "Pembeli",
   "seller.promise": "Tarikh janji",
+  "seller.more_orders": "{count} lagi pesanan terjejas",
   "seller.cited": "Isyarat yang dipetik",
   "seller.from_audit": "Setiap baris datang dari jejak audit: bacaan rasmi dengan masanya, playbook dan versi yang memutuskan, semakan keselamatan, dan kata pembeli.",
   "chat.title": "Mesej tentang pesanan anda",

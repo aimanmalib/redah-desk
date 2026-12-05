@@ -28,3 +28,58 @@ it.each(["en", "ms"] as const)(
     expect(html).not.toMatch(/\d{4}-\d{2}-\d{2}T|pp-/);
   },
 );
+
+it.each(["en", "ms"] as const)(
+  "previews whole order rows and cites a shared warning once in %s",
+  (locale) => {
+    const snapshot = fixtureDesk();
+    const rows = snapshot.orders.filter(
+      ({ order }) => order.seller_id === "demo",
+    );
+    const dictionary = getDictionary(locale);
+    const props = {
+      snapshot: {
+        ...snapshot,
+        orders: rows.map((row, index) => ({
+          ...row,
+          records: [
+            ...row.records,
+            {
+              ...row.records[0],
+              id: `warning-${index}`,
+              source_refs: ["shared-warning"],
+              evidence: {
+                source: "met" as const,
+                reading_at: snapshot.at,
+                title: "Thunderstorms Warning",
+              },
+            },
+          ],
+        })),
+      },
+      id: "demo",
+      locale,
+      t: (key: string) => dictionary[key] ?? key,
+      followed: rows.at(-1)?.order.id,
+    };
+
+    const framed = renderToStaticMarkup(
+      React.createElement(Seller, { ...props, framed: true }),
+    );
+    const full = renderToStaticMarkup(
+      React.createElement(Seller, { ...props, framed: false }),
+    );
+    expect(framed.match(/data-followed=/g)).toHaveLength(2);
+    expect(framed).toContain('data-followed="true"');
+    expect(framed).toContain(
+      dictionary["seller.more_orders"].replace(
+        "{count}",
+        String(rows.length - 2),
+      ),
+    );
+    expect(full.match(/data-followed=/g)).toHaveLength(rows.length);
+    for (const html of [framed, full]) {
+      expect(html.match(/Thunderstorms Warning/g)).toHaveLength(1);
+    }
+  },
+);

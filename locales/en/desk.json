@@ -182,6 +182,7 @@
   "seller.destination": "Destination",
   "seller.buyer": "Buyer",
   "seller.promise": "Promise date",
+  "seller.more_orders": "{count} more affected orders",
   "seller.cited": "Signals cited",
   "seller.from_audit": "Every line comes from the audit trail: the official reading with its time, the playbook and version that decided, the safety check, and what the buyer said.",
   "chat.title": "Messages about your order",
