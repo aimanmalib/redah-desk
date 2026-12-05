@@ -1,6 +1,6 @@
 import Image from "next/image";
 import deskPhoto from "../../docs/screens/desk.png";
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import { Tape } from "../../components/floor/tape";
 import type { deckFacts } from "../../src/deck/facts";
 import { DeckQr } from "./deck-qr";
@@ -50,7 +50,14 @@ function Address({
 }) {
   if (!url) return null;
   return (
-    <p className={`deck-address ${className}`}>
+    <p
+      className={`deck-address ${className}`}
+      style={
+        className === "deck-demo-link"
+          ? ({ "--address-fit": url.length } as CSSProperties)
+          : undefined
+      }
+    >
       {label && `${label} `}
       <a href={url}>{url}</a>
     </p>
