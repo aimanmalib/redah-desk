@@ -1,6 +1,6 @@
 {
   "landing.hero": "Every parcel gets <b>its own decision</b>\nwhile the river rises.",
-  "landing.sub": "Built for a marketplace's delivery desk. Redah reads official flood signals, asks the buyer first, and writes new rules as tested code.",
+  "landing.sub": "Built for a marketplace's delivery desk. Redah reads official flood signals, holds the parcel first, then asks the buyer, and writes new rules as tested code.",
   "landing.stage": "Open the stage",
   "landing.desk": "Open the desk",
   "landing.try": "Try it on your phone: scan and take the call.",
@@ -44,5 +44,8 @@
   "landing.today.type.ribut": "storm",
   "landing.built": "How Codex built this today: {runs} runs on {cards} task cards.",
   "landing.more.exercise": "The recorded flood as a tabletop exercise",
-  "landing.more.sources": "The official feeds the desk reads"
+  "landing.more.sources": "The official feeds the desk reads",
+  "landing.more.evals": "How each model did on the desk's own prompts",
+  "landing.more.deck": "The pitch deck",
+  "landing.more.rider": "The rider's run sheet"
 }
