@@ -2,7 +2,7 @@
 
 It holds the parcel first, then asks the buyer.
 
-![The Redah desk: eight districts under an official warning, and what the desk did with each parcel](docs/screens/desk.png)
+![The Redah desk during the recorded flood: official warnings by district, and what the desk did with each parcel.](docs/screens/desk.png)
 
 ## Open it
 
