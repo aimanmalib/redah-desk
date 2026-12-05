@@ -1,6 +1,11 @@
 import { afterEach, beforeEach, expect, it } from "vitest";
 import promise from "../../config/promise.json";
-import { handleReply, threadFor, timeouts } from "../../src/chat/thread";
+import {
+  handleReply,
+  renderMessage,
+  threadFor,
+  timeouts,
+} from "../../src/chat/thread";
 import { openDb } from "../../src/db";
 import { hourMs } from "../../src/engine/calendar";
 import { decideOrder } from "../../src/engine/loop";
@@ -45,6 +50,21 @@ async function ask(level: "warning" | "danger", hours = 2) {
   await decideOrder(db, order.id);
 }
 
+it("names the flood in the full Malay address question", async () => {
+  await ask("warning");
+  expect(threadFor(db, order.id).map(renderMessage)).toEqual([
+    'Hai Mira, pesanan order (Books) dijadualkan ke Klang. Kawasan itu sedang mengalami banjir. Adakah anda masih di alamat 1 Jalan Baru? Balas "ya" atau beritahu lokasi anda sekarang. (Mesej automatik; lokasi anda hanya digunakan untuk pesanan ini.)',
+  ]);
+});
+
+it("names the flood in a stored Malay promise-date notice", async () => {
+  await ask("warning");
+  db.prepare("UPDATE messages SET template_id = 'new_promise_date'").run();
+  expect(threadFor(db, order.id).map(renderMessage)[0]).toContain(
+    "Hai Mira, pesanan order ditahan di hab kerana banjir.",
+  );
+});
+
 const pps = "Saya dah pindah ke PPS SK Parit Mahang";
 
 it.each([
@@ -68,6 +88,11 @@ it.each([
       evacuation_centre: true,
     });
     expect(messages.at(-1)?.locale).toBe("ms");
+    if (template === "confirm_hold") {
+      expect(messages.map(renderMessage).at(-1)).toContain(
+        "Terima kasih. Pesanan order kekal di hab selagi Klang terjejas oleh banjir; tiada penghantaran ke kawasan itu buat masa ini.",
+      );
+    }
     expect(orderWithAudit(db, order.id)?.audit.at(-1)?.action_taken).toBe(
       action,
     );

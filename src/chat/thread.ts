@@ -1,11 +1,12 @@
 import { randomUUID } from "node:crypto";
+import ms from "../../locales/ms/common.json";
 import { points } from "../../config/pickup-points.json";
 import type { Db } from "../db";
 import { storeMessage } from "../engine/apply";
 import { engineInChild } from "../engine/child";
 import type { decideOrder } from "../engine/loop";
 import { now } from "../lib/clock";
-import type { Message, Order } from "../lib/types";
+import type { DisruptionRecord, Message, Order } from "../lib/types";
 import { orderById } from "../orders/queries";
 import { classifyReply, locationNeedsReview, unclearReply } from "./classifier";
 import { escalateReply } from "./escalation";
@@ -15,22 +16,56 @@ import { renderStoredTemplate, templateFields } from "./templates";
 type StoredMessage = Omit<Message, "evacuation_centre" | "template_vars"> & {
   evacuation_centre: number | null;
   template_vars: string | null;
+  disruption_type: DisruptionRecord["type"] | null;
 };
 
 export function threadFor(db: Db, orderId: string): Message[] {
   return db
     .prepare<[string], StoredMessage>(
-      "SELECT * FROM messages WHERE order_id = ? ORDER BY rowid",
+      `
+      SELECT m.*, (
+        SELECT r.type
+        FROM json_each(a.disruption_ids) AS evidence
+        JOIN disruption_records r ON r.id = evidence.value
+        ORDER BY evidence.key
+        LIMIT 1
+      ) AS disruption_type
+      FROM messages m
+      LEFT JOIN audit_entries a ON m.locale = 'ms' AND a.rowid = (
+        SELECT entry.rowid FROM audit_entries entry
+        WHERE entry.order_id = m.order_id AND (
+          entry.message_id = m.id OR (
+            m.template_id = 'confirm_hold' AND entry.at = m.at
+            AND entry.message_id = (
+              SELECT reply.id FROM messages reply
+              WHERE reply.order_id = m.order_id AND reply.direction = 'in'
+                AND reply.rowid < m.rowid
+              ORDER BY reply.rowid DESC LIMIT 1
+            )
+          )
+        )
+        ORDER BY entry.rowid DESC LIMIT 1
+      )
+      WHERE m.order_id = ? ORDER BY m.rowid
+      `,
     )
     .all(orderId)
-    .map((row) => ({
-      ...row,
-      evacuation_centre:
-        row.evacuation_centre === null ? null : Boolean(row.evacuation_centre),
-      template_vars: row.template_vars
+    .map(({ disruption_type, ...row }) => {
+      const fields = row.template_vars
         ? (JSON.parse(row.template_vars) as Message["template_vars"])
-        : null,
-    }));
+        : null;
+      if (fields?.disruption && disruption_type) {
+        fields.disruption = ms[`type.${disruption_type}`].toLowerCase();
+      }
+      return {
+        ...row,
+        evacuation_centre:
+          row.evacuation_centre === null
+            ? null
+            : Boolean(row.evacuation_centre),
+        template_vars: fields,
+      };
+    });
 }
 
 export function renderMessage(message: Message): string {
