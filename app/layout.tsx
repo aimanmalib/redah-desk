@@ -7,6 +7,10 @@ import clock from "../config/clock.json";
 import { mode } from "../src/lib/clock";
 import { defaultLocale, getDictionary, localeCookie, t } from "../src/lib/i18n";
 import "./globals.css";
+import "./floor.css";
+import "./floor-responsive.css";
+import "./desk.css";
+import "./desk-pages.css";
 import "@fontsource/barlow/500.css";
 import "@fontsource/barlow/600.css";
 import "@fontsource/barlow/700.css";
@@ -26,11 +30,13 @@ async function LocalizedLayout({ children }: { children: ReactNode }) {
     <html lang={locale}>
       <body>
         <LocaleProvider locale={locale} dictionary={getDictionary(locale)}>
-          <Header
-            mode={mode()}
-            demoNow={clock.demo_now}
-            offlineModel={process.env.REDAH_FAKE_MODEL === "1"}
-          />
+          <Suspense>
+            <Header
+              mode={mode()}
+              demoNow={clock.demo_now}
+              offlineModel={process.env.REDAH_FAKE_MODEL === "1"}
+            />
+          </Suspense>
           {children}
         </LocaleProvider>
       </body>

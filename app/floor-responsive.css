@@ -1,0 +1,101 @@
+@media (min-width: 1250px) {
+  .floor-lanes[data-framed="true"] {
+    height: 236px;
+    grid-template-columns: 5fr 5fr 3fr 3fr;
+  }
+  .floor-lanes[data-wide="large"] {
+    --box-width: 18px;
+    --box-height: 15px;
+    --box-gap-x: 4px;
+    --box-gap-y: 5px;
+  }
+  .floor-lanes[data-wide="medium"] {
+    --box-width: 14px;
+    --box-height: 12px;
+    --box-gap-x: 3px;
+    --box-gap-y: 3px;
+  }
+  .floor-lanes[data-wide="small"] {
+    --box-width: 10px;
+    --box-height: 8px;
+    --box-gap-x: 2px;
+    --box-gap-y: 2px;
+  }
+  .floor-lanes[data-framed="true"] .lane-box[data-followed="true"] {
+    outline: 2px solid var(--follow);
+    background: var(--box);
+  }
+}
+@media (max-width: 640px) {
+  .floor-tape {
+    --tape-max: 34px;
+    max-width: calc(100% + var(--desk-margin, 16px));
+    font-size: var(--tape-max);
+  }
+  .floor-clock {
+    padding-left: 0;
+    margin-bottom: 18px;
+  }
+  .belt-gate {
+    left: calc(var(--desk-margin, 16px) + 14px);
+  }
+  .belt-exit {
+    width: 125px;
+    gap: 0;
+    flex-direction: column;
+  }
+  .belt-exit p {
+    text-align: center;
+    font-size: 10.5px;
+  }
+  .belt-parcel {
+    display: none;
+  }
+  .floor-lanes,
+  .floor-lanes[data-framed="true"] {
+    grid-template-columns: 1fr 1fr;
+    height: auto;
+    --box-width: 10px;
+    --box-height: 8px;
+    --box-gap-x: 2px;
+    --box-gap-y: 2px;
+  }
+  .floor-lane {
+    min-height: 145px;
+    padding-inline: 7px;
+  }
+  .floor-lane:nth-child(2) {
+    border-right: 5px solid var(--lane);
+  }
+  .lane-total > span:first-child {
+    font-size: 56px;
+  }
+  .lane-total > span:nth-child(2) {
+    font-size: 17px;
+    min-height: 2.2em;
+  }
+  .note-paper {
+    grid-template-columns: 1fr;
+  }
+  .note-address {
+    border-right: 0;
+    border-bottom: 2px solid var(--foreground);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .floor-tape,
+  .belt-track::before,
+  .belt-parcel,
+  .floor-stamp {
+    animation: none;
+  }
+}
+
+@media (min-width: 641px) and (max-width: 1249px) {
+  [data-framed="true"] .note-log li {
+    padding-block: 0;
+  }
+  [data-framed="true"] .note-log ol {
+    margin-block: 4px;
+  }
+}
