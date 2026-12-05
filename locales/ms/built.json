@@ -1,0 +1,16 @@
+{
+  "built.title": "Dibina hari ini <b>oleh Codex.</b>",
+  "built.lead": "Setiap bar ialah satu larian Codex atas satu kad tugas. Bar pejal lulus gerbang. Bar bergaris luar dipulangkan dan dijalankan semula.",
+  "built.key.passed": "lulus gerbang",
+  "built.key.sent_back": "dipulangkan",
+  "built.key.waited": "menunggu kuota",
+  "built.total.cards": "kad tugas",
+  "built.total.runs": "larian Codex",
+  "built.total.sent_back": "dipulangkan gerbang",
+  "built.total.tests": "ujian",
+  "built.total.tokens": "token",
+  "built.inside": "Di dalam produk",
+  "built.compile": "{started}: Codex SDK menulis playbook dalam {seconds} s, ujian {tests}.",
+  "built.how": "Ketua pasukan menetapkan hala tuju, skop dan demo. Setiap kad melepasi gerbang sebelum digabung. Codex menulis setiap baris kod, termasuk gerbang itu.",
+  "built.none": "Log ditulis pada 15:00 daripada rekod hari itu."
+}

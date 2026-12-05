@@ -1,4 +1,6 @@
 {
+  "stage.beat.built.headline": "Built today. <b>Every line by Codex.</b>",
+  "stage.beat.built.caption": "Every bar is one Codex run; outlined bars were sent back by the gate.",
   "stage.beat.signals.headline": "Flood warning · <b>{orders}</b> parcels at risk",
   "stage.beat.signals.caption": "17 November, recorded: flood warnings spread from two districts to eight.",
   "stage.beat.decision.headline": "Hold it. <b>Ask the buyer first.</b>",

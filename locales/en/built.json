@@ -1,0 +1,16 @@
+{
+  "built.title": "Built today <b>by Codex.</b>",
+  "built.lead": "Every bar is one Codex run on one task card. A solid bar passed the gate. An outlined bar was sent back and ran again.",
+  "built.key.passed": "passed the gate",
+  "built.key.sent_back": "sent back",
+  "built.key.waited": "waited for quota",
+  "built.total.cards": "task cards",
+  "built.total.runs": "Codex runs",
+  "built.total.sent_back": "sent back by the gate",
+  "built.total.tests": "tests",
+  "built.total.tokens": "tokens",
+  "built.inside": "Inside the product",
+  "built.compile": "{started}: the Codex SDK wrote a playbook in {seconds} s, tests {tests}.",
+  "built.how": "The team lead set the direction, the scope and the demo. Every card passed the gate before it was merged. Codex wrote every line of code, including the gate.",
+  "built.none": "The log is written at 15:00 from the day's records."
+}

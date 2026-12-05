@@ -1,0 +1,126 @@
+.built-page {
+  --desk-margin: 32px;
+  padding: 20px var(--desk-margin) 28px;
+  background: var(--floor);
+  color: var(--foreground);
+}
+
+.built-page .floor-tape {
+  animation: none;
+}
+
+.built-framed {
+  padding: 10px 0 12px 44px;
+}
+
+.built-lead {
+  margin: 16px 0;
+  font-size: 16px;
+  line-height: 1.35;
+}
+
+.built-framed .built-lead {
+  margin-top: 0;
+}
+
+.built-chart-scroll {
+  overflow-x: auto;
+}
+
+.built-chart {
+  display: block;
+  width: 100%;
+  min-width: 1200px;
+  height: auto;
+}
+
+.built-grid {
+  stroke: var(--border);
+  fill: none;
+}
+
+.built-hour {
+  fill: var(--muted-foreground);
+  font: 15px var(--font-mono);
+}
+
+.built-card {
+  fill: currentColor;
+  font: 700 15px var(--font-display);
+  text-transform: uppercase;
+}
+
+.built-mark {
+  stroke: currentColor;
+  fill: currentColor;
+}
+
+.built-sent_back {
+  fill: url("#built-hatch");
+}
+
+.built-waited {
+  fill: none;
+  stroke-dasharray: 0.1 2.2;
+  stroke-linecap: round;
+}
+
+.built-key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+  margin: 8px 0 14px;
+  font-size: 15px;
+}
+
+.built-key li {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.built-totals {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 36px;
+  padding: 9px 0 11px;
+  border-block: 1.5px solid var(--border);
+}
+
+.built-totals div {
+  display: flex;
+  flex-direction: column-reverse;
+}
+
+.built-totals dt,
+.built-compiles li,
+.built-how {
+  font-size: 15px;
+  line-height: 1.35;
+}
+
+.built-totals dd {
+  font: 800 40px/1 var(--font-display);
+  font-variant-numeric: tabular-nums;
+}
+
+.built-compiles,
+.built-how {
+  margin-top: 12px;
+}
+
+.built-compiles h2 {
+  margin-bottom: 3px;
+  font: 800 19px/1.15 var(--font-display);
+  text-transform: uppercase;
+}
+
+.built-how {
+  color: var(--muted-foreground);
+}
+
+@media (max-width: 640px) {
+  .built-page {
+    --desk-margin: 16px;
+  }
+}
