@@ -1,5 +1,6 @@
 import { readFileSync } from "node:fs";
 import { afterEach, expect, it, vi } from "vitest";
+import clock from "../../config/clock.json";
 import sources from "../../config/sources.json";
 import { openDb } from "../../src/db";
 import { setNow } from "../../src/lib/clock";
@@ -49,6 +50,41 @@ it("reads recorded sources offline, preserves raw warnings, and repeats without 
   }
 });
 
+it("uses relief-centre warnings and gauge danger for the recorded reset", async () => {
+  vi.stubEnv("REDAH_OFFLINE", "1");
+  const db = openDb(":memory:");
+  try {
+    await pollSignals(db);
+    const districts = [...activeRecordsByDistrict(db, clock.demo_now)];
+    const floodsAt = (level: "warning" | "danger") =>
+      districts
+        .filter(
+          ([, records]) =>
+            records.find((r) => r.type === "flood")?.level === level,
+        )
+        .map(([district]) => district)
+        .sort();
+    expect(floodsAt("danger")).toEqual(["Kerian", "Klang"]);
+    expect(floodsAt("warning")).toEqual([
+      "Hilir Perak",
+      "Kampar",
+      "Kuala Selangor",
+      "Larut Matang dan Selama",
+      "Manjung",
+    ]);
+    expect(latestSignals(db, clock.demo_now).jps).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({
+          district: "Sibu",
+          station_name: "Nanga Lemai B",
+        }),
+      ]),
+    );
+  } finally {
+    db.close();
+  }
+});
+
 it("throttles live requests and falls back to stale gauges after a refresh error", async () => {
   vi.stubEnv("REDAH_OFFLINE", "0");
   setNow(fixtureTime);
@@ -71,6 +107,11 @@ it("throttles live requests and falls back to stale gauges after a refresh error
   const db = openDb(":memory:");
   try {
     await Promise.all([pollSignals(db), pollSignals(db)]);
+    expect(activeRecordsByDistrict(db, fixtureTime).get("Sibu")).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({ type: "flood", level: "warning" }),
+      ]),
+    );
     expect(fetch).toHaveBeenCalledTimes(sources.state_codes.length + 3);
     for (const [, options] of fetch.mock.calls) {
       expect(options.headers).toEqual({ "user-agent": sources.user_agent });

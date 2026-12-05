@@ -12,6 +12,7 @@ import * as flood from "../../src/playbooks/flood";
 import * as storm from "../../src/playbooks/storm";
 import { at, order, proposal, record } from "./fixtures";
 import promise from "../../config/promise.json";
+import thresholds from "../../config/thresholds.json";
 import { addDays } from "../../src/engine/calendar";
 
 let db: ReturnType<typeof openDb>;
@@ -126,6 +127,34 @@ test("holds several orders, records each question and audit, and is idempotent",
   );
   expect((await runLoop(db, dependencies)).replanned).toBe(0);
   expect(count("audit_entries")).toBe(2);
+});
+
+test("uses stronger evidence when flood and storm tie at watch", async () => {
+  const floodWatch = {
+    ...record,
+    level: "watch" as const,
+    confidence: thresholds.jps_old_confidence,
+  };
+  records = [
+    floodWatch,
+    {
+      ...floodWatch,
+      id: "storm",
+      type: "storm",
+      confidence: thresholds.met_confidence,
+    },
+  ];
+
+  expect((await runLoop(db, options())).escalated).toBe(0);
+  expect(orderById(db, order.id)?.status).toBe(order.status);
+  expect(count("messages")).toBe(0);
+  expect(latestProposals(db)[0]).toMatchObject({
+    action: "deliver_as_normal",
+    proposal: {
+      playbook_id: "storm",
+      disruption_ids: ["storm", floodWatch.id],
+    },
+  });
 });
 
 test("a new warning reply redirects once, with confirmation left to chat", async () => {

@@ -1,0 +1,16 @@
+{
+  "policy": "agent",
+  "failed_attempts": 115,
+  "resolved_without_human_share": 0.9777448071216617,
+  "escalations": 30,
+  "messages_sent": 110,
+  "replies_handled": 44,
+  "late_orders": 0,
+  "avg_days_late": 0,
+  "model_calls": 44,
+  "cost_per_10k_orders": 0,
+  "touched_share": 0.674,
+  "coverage": null,
+  "avoided_vs_deliver_anyway": 48,
+  "avoided_vs_hold_all": -47
+}
