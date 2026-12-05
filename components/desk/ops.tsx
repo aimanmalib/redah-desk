@@ -15,6 +15,7 @@ import {
   clockTime,
   deskDate,
   fill,
+  reasonText,
   type Translate,
 } from "../../src/desk/format";
 import { noteData } from "../../src/desk/note";
@@ -23,10 +24,12 @@ import { Belt } from "../floor/belt";
 import { Lanes } from "../floor/lanes";
 import { Note } from "../floor/note";
 import { Tape, type TapePart } from "../floor/tape";
+import { BulletinForm } from "./bulletin";
 import { DistrictBoard, DistrictMap } from "./board";
 import { Hours } from "./hours";
 import { AuditDrawer, Orders } from "./orders";
-import { Bulletin, Compiler, Escalations, Signals } from "./panels";
+import { Bulletin, Escalations, Signals } from "./panels";
+import { Compiler } from "./compiler";
 import { Replay } from "./replay";
 import { DeskFrameReport, Refresh, ScrollToPanel } from "./runtime";
 
@@ -199,7 +202,7 @@ function OpsLanes({
       const text = reason
         ? fill(t("ops.lane.line.escalated"), {
             district: row.order.address.district,
-            reason: t(`intent.${reason}`),
+            reason: reasonText(reason, t),
           })
         : t(`action.${row.action}`);
       return { id, href: opsLink(query, { order: id }), text };
@@ -263,7 +266,12 @@ export function Ops({
     return (
       <main className="desk-shell compiler-only" data-framed={framed}>
         <Refresh />
-        <Compiler snapshot={snapshot} t={t} />
+        <Compiler
+          key={JSON.stringify(snapshot.compile?.run ?? query.run)}
+          playbooks={snapshot.playbooks}
+          initial={snapshot.compile}
+          query={query}
+        />
       </main>
     );
   return (
@@ -301,10 +309,19 @@ export function Ops({
         <Signals snapshot={view} t={t} />
       </div>
       <div className="desk-pair compiler-pair">
-        <Bulletin snapshot={snapshot} t={t} />
-        <Compiler snapshot={snapshot} t={t} />
+        <BulletinForm
+          query={query}
+          playbooks={snapshot.playbooks}
+          initial={snapshot.bulletin}
+        />
+        <Compiler
+          key={JSON.stringify(snapshot.compile?.run ?? query.run)}
+          playbooks={snapshot.playbooks}
+          initial={snapshot.compile}
+          query={query}
+        />
       </div>
-      <Replay rows={snapshot.replay} t={t} />
+      <Replay rows={snapshot.replay} framed={framed} />
       <Orders
         key={JSON.stringify(query)}
         rows={filterOrders(view.orders, query, approval)}

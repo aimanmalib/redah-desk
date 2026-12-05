@@ -267,6 +267,7 @@ export type DeskSnapshot = {
   queue: Escalation[];
   playbooks: RegistryEntry[];
   hours: HourEntry[];
+  historicalOrders?: Order[];
   replay: ReplaySummary[];
   bulletin: {
     text: string;

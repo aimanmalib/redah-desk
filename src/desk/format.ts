@@ -47,3 +47,11 @@ export function evidenceText(
   }
   return evidence.title ?? t(`type.${evidence.type ?? "other"}`);
 }
+
+export function reasonText(reason: string, t: Translate) {
+  for (const key of [`ops.guard.${reason}`, `intent.${reason}`]) {
+    const label = t(key);
+    if (label !== key) return label;
+  }
+  return t("ops.queue.human");
+}

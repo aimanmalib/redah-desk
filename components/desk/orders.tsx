@@ -2,7 +2,13 @@
 
 import { useState } from "react";
 import { opsLink, type DeskOrder, type DeskQuery } from "../../src/desk/board";
-import { clockTime, deskDate, evidenceText, fill } from "../../src/desk/format";
+import {
+  clockTime,
+  deskDate,
+  evidenceText,
+  fill,
+  reasonText,
+} from "../../src/desk/format";
 import { useLocale } from "../locale-provider";
 import { Button } from "../ui/button";
 import { Sheet, SheetContent, SheetTitle } from "../ui/sheet";
@@ -149,6 +155,7 @@ function OrderRow({
 }) {
   const { locale, t } = useLocale();
   const { order, action, proposal, messages } = row;
+  const evidence = row.historicalEvidence ?? row.records[0]?.evidence;
   const reply = messages.findLast(({ direction }) => direction === "in");
   const change = reply?.intent
     ? fill(t("ops.table.change_reply"), {
@@ -156,8 +163,8 @@ function OrderRow({
         action: t(`action.${action}`),
       })
     : fill(t("ops.table.change_playbook"), {
-        playbook: proposal.playbook_id,
-        version: proposal.playbook_version,
+        playbook: proposal?.playbook_id ?? "",
+        version: proposal?.playbook_version ?? "",
         action: t(`action.${action}`),
       });
   return (
@@ -183,11 +190,7 @@ function OrderRow({
       </div>
       <span>{t(`action.${action}`)}</span>
       <span>{t(`status.${order.status}`)}</span>
-      <span>
-        {row.records[0]?.evidence
-          ? evidenceText(row.records[0].evidence, row.level, t)
-          : ""}
-      </span>
+      <span>{evidence ? evidenceText(evidence, row.level, t) : ""}</span>
       <div>
         {row.previousPromise !== order.promise_date && (
           <del className="block">{deskDate(row.previousPromise, locale)}</del>
@@ -263,12 +266,14 @@ export function AuditDrawer({ row, close }: { row: DeskOrder; close: string }) {
           <p>
             {t("ops.audit.playbook")}{" "}
             <strong>
-              {proposal.playbook_id} v{proposal.playbook_version}
+              {proposal?.playbook_id ?? ""} v{proposal?.playbook_version ?? ""}
             </strong>
           </p>
           <p>
             {row.guardReason
-              ? fill(t("ops.note.log.guard_fail"), { reason: row.guardReason })
+              ? fill(t("ops.note.log.guard_fail"), {
+                  reason: reasonText(row.guardReason, t),
+                })
               : t("ops.note.log.guard_pass")}
           </p>
           {row.human && (

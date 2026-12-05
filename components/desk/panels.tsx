@@ -7,13 +7,14 @@ import {
   clockTime,
   evidenceText,
   fill,
+  reasonText,
   type Translate,
 } from "../../src/desk/format";
 import { Sheet } from "../floor/sheet";
-import { Stamp } from "../floor/stamp";
 import { Button } from "../ui/button";
 import { Textarea } from "../ui/textarea";
 import { LevelChip, Panel } from "./shared";
+import { EscalationForm } from "./escalation-form";
 
 export function Signals({
   snapshot,
@@ -33,6 +34,7 @@ export function Signals({
             <span className="font-mono">
               {clockTime(signal.reading_at ?? signal.fetched_at)}
             </span>
+            {signal.raw && <p>{signal.raw}</p>}
             {signal.stale && <p>{t("ops.signals.stale")}</p>}
             {snapshot.board
               .filter(({ evidence }) => evidence?.source === signal.source)
@@ -72,23 +74,8 @@ export function Escalations({
             >
               {item.order_id}
             </a>{" "}
-            · {t(`intent.${item.reason}`)}
-            <details>
-              <summary>{t("ops.queue.resolve")}</summary>
-              <label className="block">
-                {t("ops.queue.note")}
-                <Textarea />
-              </label>
-              <div className="flex flex-wrap gap-2">
-                {["note", "refund", "cancel", "compensate"].map(
-                  (resolution) => (
-                    <Button key={resolution} disabled variant="outline">
-                      {t(`ops.queue.${resolution}`)}
-                    </Button>
-                  ),
-                )}
-              </div>
-            </details>
+            · {reasonText(item.reason, t)}
+            <EscalationForm id={item.id} />
           </li>
         ))}
       </ul>
@@ -183,93 +170,5 @@ export function Bulletin({
       <Button disabled>{t("ops.bulletin.run")}</Button>
       {records}
     </Panel>
-  );
-}
-
-export function Compiler({
-  snapshot,
-  t,
-}: {
-  snapshot: DeskSnapshot;
-  t: Translate;
-}) {
-  const { compile, playbooks } = snapshot;
-  const { run, events } = compile ?? {};
-  const tested =
-    run && run.tests_total !== null && run.tests_total === run.tests_passed;
-  const approved = run?.status === "approved";
-  const timedOut =
-    run && (run.elapsed_ms ?? 0) >= compiler.compile_timeout_s * 1000;
-  return (
-    <div className="desk-compiler">
-      <Panel id="playbooks" title={t("ops.playbooks")}>
-        {!playbooks.length && <p>{t("state.empty")}</p>}
-        <ul className="desk-ruled">
-          {playbooks.map((entry) => (
-            <li key={`${entry.id}/${entry.version}`}>
-              <b>
-                {entry.id} v{entry.version}
-              </b>
-              <Button disabled variant="outline">
-                {t(
-                  entry.enabled
-                    ? "ops.playbooks.disable"
-                    : "ops.playbooks.enable",
-                )}
-              </Button>
-            </li>
-          ))}
-        </ul>
-      </Panel>
-      <Sheet title={t("ops.compile.title")} className="compile-roll">
-        <ol className="compile-events">
-          {events?.length ? (
-            events.map((event) => (
-              <li key={event.sequence}>
-                <span className="font-mono">
-                  {(event.elapsed_ms / 1000).toFixed(1)} s
-                </span>
-                <b>{t(`ops.compile.kind.${event.kind}`)}</b>
-                <span>{event.text}</span>
-              </li>
-            ))
-          ) : (
-            <li className="compile-empty">{t("ops.compile.empty")}</li>
-          )}
-        </ol>
-        <div className="compile-controls">
-          {run && tested && !approved && (
-            <Button disabled>{t("ops.playbooks.approve")}</Button>
-          )}
-          {run && tested && (
-            <Button disabled variant="outline">
-              {t("ops.compile.view_code")}
-            </Button>
-          )}
-          {run && (run.status === "failed" || timedOut) && (
-            <Button variant="outline" disabled={!compiler.rehearsal}>
-              {t("ops.compile.use_rehearsal")}
-            </Button>
-          )}
-          {approved && (
-            <p>
-              {fill(t("ops.compile.replanned"), {
-                orders: run.replanned_count,
-                dates: run.promise_moved_count,
-              })}
-            </p>
-          )}
-          {approved && <Stamp>{t("ops.stamp.approved")}</Stamp>}
-          {tested && !approved && (
-            <Stamp>
-              {fill(t("ops.stamp.tested"), {
-                passed: run.tests_passed ?? 0,
-                total: run.tests_total ?? 0,
-              })}
-            </Stamp>
-          )}
-        </div>
-      </Sheet>
-    </div>
   );
 }

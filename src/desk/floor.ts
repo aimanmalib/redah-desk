@@ -48,7 +48,7 @@ export function floorLanes(orders: DeskOrder[], sources: Signal["source"][]) {
     )
       ? "reply"
       : (newest?.records.find(({ id }) =>
-          newest.proposal.disruption_ids.includes(id),
+          newest.proposal?.disruption_ids.includes(id),
         )?.type ?? null);
     return { ids: rows.map(({ order }) => order.id), cause };
   });

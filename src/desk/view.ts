@@ -1,14 +1,18 @@
-import { fixtureDesk, type DeskSnapshot } from "./_fixtures";
+import type { DeskSnapshot } from "./_fixtures";
+import type { Db } from "../db";
+import { liveHeadlineData } from "./live";
 import { boardHeadline, type DeskOrder, type DeskQuery } from "./board";
-import { clockTime } from "./format";
+import { readHours, selectedHour } from "./replay";
 
 export function latestOrder(rows: DeskOrder[], id?: string) {
   return (
     rows.find(({ order }) => order.id === id) ??
-    rows.reduce<DeskOrder | undefined>(
-      (latest, row) => (!latest || row.rowid > latest.rowid ? row : latest),
-      undefined,
-    )
+    rows
+      .filter(({ changedOrder }) => changedOrder !== false)
+      .reduce<DeskOrder | undefined>(
+        (latest, row) => (!latest || row.rowid > latest.rowid ? row : latest),
+        undefined,
+      )
   );
 }
 
@@ -33,33 +37,55 @@ export function followTarget(snapshot: DeskSnapshot, query: DeskQuery) {
 }
 
 export function deskView(snapshot: DeskSnapshot, at?: string) {
-  const hour = snapshot.hours.find((hour) => clockTime(hour.at) === at);
+  const hour = selectedHour(snapshot.hours, at);
   if (!hour) return { ...snapshot, viewingHour: false };
-  const rows = new Map(snapshot.orders.map((row) => [row.order.id, row]));
+  const orders = new Map(snapshot.orders.map(({ order }) => [order.id, order]));
+  for (const order of snapshot.historicalOrders ?? [])
+    orders.set(order.id, order);
+  const evidence = new Map(
+    hour.districts.map((district) => [district.district, district.evidence]),
+  );
   return {
     ...snapshot,
     at: hour.at,
     board: hour.districts,
     sources: hour.sources,
     viewingHour: true,
-    orders: hour.orders.flatMap((item) => {
-      const row = rows.get(item.order_id);
-      return row
-        ? [
-            {
-              ...row,
-              action: item.action,
-              level: item.level,
-              order: { ...row.order, status: item.status },
-            },
-          ]
-        : [];
+    orders: hour.orders.flatMap((item): DeskOrder[] => {
+      const order = orders.get(item.order_id);
+      if (!order) return [];
+      return [
+        {
+          order: { ...order, status: item.status },
+          action: item.action,
+          level: item.level,
+          rowid: 0,
+          proposal: null,
+          records: [],
+          messages: [],
+          at: hour.at,
+          previousPromise: order.promise_date,
+          historicalEvidence: evidence.get(order.address.district),
+        },
+      ];
     }),
   };
 }
 
-export function deskHeadline(_db: unknown, at?: string) {
-  void _db;
-  const { board, orders } = deskView(fixtureDesk(), at);
+export function deskHeadline(db: Db, at?: string) {
+  const hour = at && selectedHour(readHours(), at);
+  if (hour) {
+    return {
+      ...boardHeadline(hour.districts, []),
+      orders: hour.totals.needs_action,
+      responses: [
+        hour.totals.awaiting_buyer,
+        hour.totals.held,
+        hour.totals.redirected,
+        hour.totals.escalated,
+      ],
+    };
+  }
+  const { board, orders } = liveHeadlineData(db);
   return boardHeadline(board, orders);
 }

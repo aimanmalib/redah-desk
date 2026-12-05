@@ -1,10 +1,17 @@
 import points from "../../config/pickup-points.json";
 import type { NoteData, NoteLine } from "../../components/floor/note";
 import type { DeskOrder } from "./board";
-import { clockTime, evidenceText, fill, type Translate } from "./format";
+import {
+  clockTime,
+  evidenceText,
+  fill,
+  reasonText,
+  type Translate,
+} from "./format";
 
-export function noteData(row: DeskOrder, t: Translate): NoteData {
+export function noteData(row: DeskOrder, t: Translate): NoteData | undefined {
   const { order, records, proposal, messages } = row;
+  if (!proposal) return;
   const lines: NoteLine[] = records.flatMap(({ id, evidence, level }) =>
     evidence
       ? [
@@ -56,7 +63,9 @@ export function noteData(row: DeskOrder, t: Translate): NoteData {
     key: "guard",
     time,
     text: row.guardReason
-      ? fill(t("ops.note.log.guard_fail"), { reason: row.guardReason })
+      ? fill(t("ops.note.log.guard_fail"), {
+          reason: reasonText(row.guardReason, t),
+        })
       : t("ops.note.log.guard_pass"),
   });
   const pickup = points.points.find(({ district, id }) =>

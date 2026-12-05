@@ -2,7 +2,7 @@ import { connection } from "next/server";
 import { Suspense } from "react";
 import { Ops } from "../../components/desk/ops";
 import { DeskLoading } from "../../components/desk/shared";
-import { fixtureDesk } from "../../src/desk/_fixtures";
+import { liveDesk } from "../../src/desk/live";
 import { deskLocale } from "../../src/desk/request";
 
 type Props = {
@@ -13,16 +13,19 @@ async function Content({ searchParams }: Props) {
   await connection();
   const { locale, t } = await deskLocale();
   const result = await searchParams
-    .then((params) => ({
-      query: Object.fromEntries(
+    .then(async (params) => {
+      const query = Object.fromEntries(
         Object.entries(params).map(([key, value]) => [
           key,
           Array.isArray(value) ? value[0] : value,
         ]),
-      ),
-      snapshot: fixtureDesk(),
-    }))
-    .catch(() => null);
+      );
+      return { query, snapshot: await liveDesk(query.run, query.at) };
+    })
+    .catch((error: unknown) => {
+      console.error(error);
+      return null;
+    });
   if (!result)
     return (
       <main className="desk-shell" role="alert">

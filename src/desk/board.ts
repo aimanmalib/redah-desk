@@ -16,7 +16,9 @@ export type DeskOrder = {
   level: NonNullable<Proposal["level"]>;
   rowid: number;
   statusRowid?: number;
-  proposal: Proposal;
+  changedOrder?: boolean;
+  proposal: Proposal | null;
+  historicalEvidence?: HourEntry["districts"][number]["evidence"];
   records: DisruptionRecord[];
   messages: Message[];
   at: string;

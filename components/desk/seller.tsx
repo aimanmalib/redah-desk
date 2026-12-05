@@ -5,6 +5,7 @@ import {
   deskDate,
   evidenceText,
   fill,
+  reasonText,
   type Translate,
 } from "../../src/desk/format";
 import type { Locale } from "../../src/lib/i18n";
@@ -38,11 +39,13 @@ function SellerRow({
       <div>
         <strong>{t(`action.${row.action}`)}</strong>
         <br />
-        {t("ops.audit.playbook")} {row.proposal.playbook_id} v
-        {row.proposal.playbook_version}
+        {t("ops.audit.playbook")} {row.proposal?.playbook_id} v
+        {row.proposal?.playbook_version}
         <br />
         {row.guardReason
-          ? fill(t("ops.note.log.guard_fail"), { reason: row.guardReason })
+          ? fill(t("ops.note.log.guard_fail"), {
+              reason: reasonText(row.guardReason, t),
+            })
           : t("ops.note.log.guard_pass")}
       </div>
       <div>

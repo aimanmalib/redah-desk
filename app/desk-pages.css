@@ -213,3 +213,77 @@
     margin-top: 14px;
   }
 }
+
+.replay-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(230px, 1fr);
+  gap: 20px;
+  align-items: center;
+}
+.replay-proof {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 9px;
+}
+.replay-proof p {
+  background: var(--paper);
+  border: 2px solid var(--foreground);
+}
+.replay-proof strong {
+  font-size: 52px;
+}
+.replay-proof small {
+  display: block;
+  color: var(--ink-3);
+  font-size: 13.5px;
+}
+.replay-plot {
+  width: 100%;
+  max-height: 450px;
+}
+.replay-plot text {
+  fill: var(--foreground);
+  font-size: 14px;
+}
+.replay-plot .replay-grid path {
+  fill: none;
+  stroke: var(--border);
+}
+.replay-plot .replay-grid text {
+  font-family: var(--font-mono);
+  font-size: 12px;
+}
+.replay-axes {
+  fill: none;
+  stroke: var(--lane);
+  stroke-width: 5px;
+}
+.parcel-cardboard {
+  fill: var(--box);
+  stroke: var(--box-edge);
+}
+.parcel-tape {
+  fill: var(--box-tape);
+}
+.parcel-nameplate {
+  fill: var(--follow);
+}
+.replay-plot .parcel-policy {
+  font: 800 19px var(--font-display);
+  text-transform: uppercase;
+}
+.replay-metrics {
+  margin-top: 15px;
+  width: 100%;
+  text-align: left;
+}
+.replay-metrics th,
+.replay-metrics td {
+  padding: 6px;
+  border-bottom: 1px solid var(--border);
+}
+@media (max-width: 640px) {
+  .replay-layout {
+    grid-template-columns: 1fr;
+  }
+}
