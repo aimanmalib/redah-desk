@@ -5,7 +5,8 @@ import { Header } from "../components/header";
 import { LocaleProvider } from "../components/locale-provider";
 import clock from "../config/clock.json";
 import { mode } from "../src/lib/clock";
-import { defaultLocale, getDictionary, localeCookie, t } from "../src/lib/i18n";
+import { defaultLocale, getDictionary, localeCookie } from "../src/lib/i18n";
+import { siteMetadata } from "../src/site/metadata";
 import "./globals.css";
 import "./floor.css";
 import "./floor-responsive.css";
@@ -18,10 +19,7 @@ import "@fontsource/barlow-condensed/700.css";
 import "@fontsource/barlow-condensed/800.css";
 import "@fontsource-variable/jetbrains-mono";
 
-export const metadata: Metadata = {
-  title: t("app.name"),
-  description: t("app.tagline"),
-};
+export const metadata: Metadata = siteMetadata;
 
 async function LocalizedLayout({ children }: { children: ReactNode }) {
   const chosen = (await cookies()).get(localeCookie)?.value;
