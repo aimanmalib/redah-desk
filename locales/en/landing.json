@@ -29,5 +29,17 @@
   "landing.compile.file": "Playbook written",
   "landing.compile.tests": "Tests passed",
   "landing.compile.team": "Team tests passed",
-  "landing.compile.approved": "Enabled by"
+  "landing.compile.approved": "Enabled by",
+  "landing.today.title": "Today",
+  "landing.today.updated": "JKM page, updated {time}",
+  "landing.today.centres": "flood relief centres open",
+  "landing.today.districts": "districts",
+  "landing.today.people": "people in them",
+  "landing.today.source": "Read from the Social Welfare Department's public InfoBencana page.",
+  "landing.today.none": "No flood relief centre is open, as the page reads now.",
+  "landing.today.unreachable": "The JKM page did not answer from this network.",
+  "landing.today.others": "Other disasters on the page today, by districts: {list}.",
+  "landing.today.type.kebakaran": "fire",
+  "landing.today.type.tanah_runtuh": "landslide",
+  "landing.today.type.ribut": "storm"
 }

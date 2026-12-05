@@ -10,6 +10,7 @@ import { readDesk } from "../src/desk/live";
 import { deskLocale } from "../src/desk/request";
 import { CompileRoll, How, LandingFloor } from "./(landing)/details";
 import { Hero, Intro } from "./(landing)/intro";
+import { TodaySkeleton, TodayStrip } from "./(landing)/today";
 import "./(landing)/landing.css";
 
 async function Landing() {
@@ -37,6 +38,9 @@ async function Landing() {
         publicRequest={request.get("x-redah-public") === "1"}
         hasTunnel={existsSync(join(process.cwd(), ".data", "public-url.txt"))}
       />
+      <Suspense fallback={<TodaySkeleton />}>
+        <TodayStrip />
+      </Suspense>
       <LandingFloor t={t} snapshot={snapshot} />
       <div className="landing-details">
         <How t={t} />

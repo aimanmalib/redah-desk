@@ -1,0 +1,3 @@
+{
+  "today": { "enabled": true, "cache_minutes": 15, "timeout_ms": 6000 }
+}
