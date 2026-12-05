@@ -83,6 +83,48 @@ function reviewNote(
   };
 }
 
+function bulletinRecord(
+  signal: Signal,
+  row: z.infer<typeof resultSchema>["records"][number],
+): DisruptionRecord {
+  const { fetched_at: pasted_at, raw: text } = signal;
+  const state = row.state ? stateName(row.state) : null;
+  const district =
+    state && row.district ? matchDistrict(state, row.district) : null;
+  const reason = reviewReason(row, district, text);
+  const expires_at = new Date(row.expires_at).toISOString();
+  const expired = Date.parse(expires_at) <= Date.parse(pasted_at);
+  return {
+    ...row,
+    id: signalId(
+      signal.id,
+      row.type,
+      state,
+      district ?? row.district,
+      row.level,
+      expires_at,
+      row.quote,
+    ),
+    state,
+    district,
+    expires_at,
+    source_refs: [signal.id],
+    starts_at: pasted_at,
+    summary_ms: row.quote,
+    summary_en: row.quote,
+    created_by:
+      process.env.REDAH_FAKE_MODEL === "1" ? "recorded run" : "bulletin-model",
+    status: expired ? "expired" : reason ? "needs_review" : "active",
+    review_reason: reason,
+    evidence: {
+      source: "bulletin",
+      reading_at: pasted_at,
+      type: row.type,
+      expires_at,
+    },
+  };
+}
+
 export async function normaliseBulletin(
   bulletin: Bulletin,
   model: Model = getModel(),
@@ -123,44 +165,7 @@ export async function normaliseBulletin(
     }
     return {
       signal,
-      records: result.records.map((row) => {
-        const state = row.state ? stateName(row.state) : null;
-        const district =
-          state && row.district ? matchDistrict(state, row.district) : null;
-        const reason = reviewReason(row, district, text);
-        const expires_at = new Date(row.expires_at).toISOString();
-        return {
-          ...row,
-          id: signalId(
-            signal.id,
-            row.type,
-            state,
-            district ?? row.district,
-            row.level,
-            expires_at,
-            row.quote,
-          ),
-          state,
-          district,
-          expires_at,
-          source_refs: [signal.id],
-          starts_at: pasted_at,
-          summary_ms: row.quote,
-          summary_en: row.quote,
-          created_by:
-            process.env.REDAH_FAKE_MODEL === "1"
-              ? "recorded run"
-              : "bulletin-model",
-          status: reason ? "needs_review" : "active",
-          review_reason: reason,
-          evidence: {
-            source: "bulletin",
-            reading_at: pasted_at,
-            type: row.type,
-            expires_at,
-          },
-        };
-      }),
+      records: result.records.map((row) => bulletinRecord(signal, row)),
     };
   } catch {
     return {
