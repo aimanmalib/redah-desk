@@ -1,0 +1,161 @@
+body:has(.call-phone) {
+  margin: 0;
+  background: var(--paper);
+}
+
+body:has(.call-phone) > .desk-header {
+  display: none;
+}
+
+.call-phone {
+  box-sizing: border-box;
+  width: min(100%, 390px);
+  margin: 0 auto;
+  background: var(--paper);
+  color: var(--foreground);
+  border: 2px solid var(--foreground);
+  overflow-wrap: anywhere;
+}
+
+.call-phone[data-embed="true"] {
+  width: min(100%, 320px);
+  border: 0;
+}
+
+.call-top {
+  display: flex;
+  align-items: start;
+  gap: 12px;
+  justify-content: space-between;
+  padding: 14px 16px;
+  border-bottom: 2px solid var(--foreground);
+}
+
+.call-top h1 {
+  margin: 0;
+  font-family: "Barlow Condensed", sans-serif;
+  font-size: 24px;
+  font-weight: 800;
+  line-height: 1.1;
+  text-wrap: balance;
+}
+
+.call-top a {
+  flex: none;
+  color: var(--foreground);
+  text-decoration: underline;
+  font-weight: 700;
+}
+
+.call-incoming,
+.call-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.call-incoming {
+  justify-content: center;
+  padding: 36px 12px;
+}
+
+.call-phone [data-slot="button"] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 6px 10px;
+  border: 1px solid var(--foreground);
+  background: var(--paper);
+  color: var(--foreground);
+  font: inherit;
+  text-decoration: none;
+  max-width: 100%;
+  height: auto;
+  white-space: normal;
+  border-radius: 5px;
+  font-weight: 700;
+}
+
+.call-phone [data-slot="button"] svg {
+  width: 16px;
+  height: 16px;
+  flex: none;
+}
+
+.call-phone [data-slot="button"][data-variant="default"] {
+  background: var(--foreground);
+  color: var(--paper);
+}
+
+.call-phone [data-slot="button"]:disabled {
+  opacity: 0.55;
+}
+
+.call-state,
+.call-result,
+.call-live {
+  padding: 14px 16px;
+}
+
+.call-live,
+.call-result {
+  display: grid;
+  gap: 10px;
+  justify-items: start;
+}
+
+.call-timer {
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+}
+
+.call-captions {
+  display: grid;
+  gap: 8px;
+  width: 100%;
+  margin: 0;
+}
+
+.call-captions div {
+  min-height: 52px;
+  padding: 6px 8px;
+  border: 1px solid var(--foreground);
+  border-radius: 5px;
+  background: var(--background);
+}
+
+.call-captions dd,
+.call-result p {
+  margin: 0;
+}
+
+.call-captions dd {
+  max-height: 6em;
+  overflow: auto;
+}
+
+.call-captions dt {
+  color: var(--ink-3);
+  font-weight: 700;
+}
+
+.call-phone .call-talk {
+  width: 100%;
+  min-height: 52px;
+  touch-action: none;
+}
+
+.call-phone .call-talk[data-variant="default"][aria-pressed="true"] {
+  background: var(--destructive);
+  color: var(--paper);
+}
+
+.call-samples {
+  display: grid;
+  gap: 4px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
