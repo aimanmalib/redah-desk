@@ -7,6 +7,7 @@ import type { HourEntry, ReplayPolicy, ReplaySummary } from "../lib/types";
 import { scenarioSchema } from "../orders/scenario";
 import { policies } from "./metrics";
 import { districtSchema, type Scenario } from "./scenario";
+import type { SensitivityResult } from "./sensitivity";
 
 function scenarioName(name: string): string {
   if (!/^[a-z0-9][a-z0-9-]*$/.test(name))
@@ -18,7 +19,7 @@ export function scenarioPath(name: string): string {
   return join(process.cwd(), "data", "scenarios", `${scenarioName(name)}.json`);
 }
 
-export function replayPath(name: string, kind: ReplayPolicy | "hours"): string {
+export function replayPath(name: string, kind: ReplayPolicy | "hours" | "sensitivity"): string {
   return join(process.cwd(), "replay", `${scenarioName(name)}-${kind}.json`);
 }
 
@@ -89,4 +90,10 @@ export async function readLatest(
     ),
   );
   return results.filter((result) => result !== null);
+}
+
+export async function readSensitivity(
+  name = config.scenario,
+): Promise<SensitivityResult[]> {
+  return (await readOptional<SensitivityResult[]>(replayPath(name, "sensitivity"))) ?? [];
 }

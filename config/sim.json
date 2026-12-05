@@ -1,4 +1,5 @@
 {
+  "sensitivity_factors": [0.5, 1.5],
   "scenario": "window-2026-11-17",
   "failure_probability": {
     "danger": 0.7,
