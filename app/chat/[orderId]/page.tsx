@@ -1,5 +1,6 @@
 import { connection } from "next/server";
 import { Suspense } from "react";
+import { VoiceReply } from "../../../components/chat/voice-reply";
 import { Chat } from "../../../components/desk/chat";
 import { DeskLoading } from "../../../components/desk/shared";
 import { renderMessage, threadFor } from "../../../src/chat/thread";
@@ -55,7 +56,13 @@ async function Content({ params }: Props) {
         {t("state.error")}
       </main>
     );
-  return <Chat {...result} t={t} />;
+  return (
+    <Chat
+      {...result}
+      t={t}
+      voice={result.row && <VoiceReply orderId={result.row.order.id} />}
+    />
+  );
 }
 
 export default function Page({ params }: Props) {

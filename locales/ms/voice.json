@@ -1,0 +1,15 @@
+{
+  "voice.record": "Rakam nota suara",
+  "voice.stop": "Hentikan rakaman",
+  "voice.timer": "Masa rakaman",
+  "voice.denied": "Kebenaran mikrofon dimatikan.",
+  "voice.unsupported": "Rakaman mikrofon tidak tersedia dalam pelayar ini.",
+  "voice.sample": "Mainkan contoh nota suara",
+  "voice.sending": "Menghantar nota suara…",
+  "voice.send_error": "Nota suara tidak dapat dihantar. Cuba lagi.",
+  "voice.record_error": "Nota suara tidak dapat dirakam.",
+  "voice.play": "Mainkan nota suara",
+  "voice.length": "Tempoh nota suara",
+  "voice.heard": "Didengar: {transcript}",
+  "voice.unavailable": "Transkripsi tidak tersedia."
+}

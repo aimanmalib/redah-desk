@@ -1,0 +1,9 @@
+{
+  "max_seconds": 30,
+  "max_bytes": 10485760,
+  "audio_extensions": {
+    "audio/webm": "webm",
+    "audio/mp4": "mp4",
+    "audio/mpeg": "mp3"
+  }
+}
