@@ -8,6 +8,10 @@ const readOnlyPages = new Set([
   "/exercise",
   "/evals",
   "/deck",
+  "/icon",
+  "/apple-icon",
+  "/opengraph-image",
+  "/favicon.ico",
 ]);
 let callStarts: number[] = [];
 
