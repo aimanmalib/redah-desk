@@ -1,0 +1,21 @@
+{
+  "exercise.title": "Latihan meja: <b>{date}.</b>",
+  "exercise.lead": "Banjir yang dirakam, dimainkan semula sebagai latihan meja. Setiap perubahan isyarat rasmi ialah satu input; di bawahnya, tindakan meja. Tiada apa pada halaman ini dilaksanakan ke atas bungkusan.",
+  "exercise.inject": "Input",
+  "exercise.cleared": "tidak lagi pada paras amaran",
+  "exercise.response": "Tindakan meja",
+  "exercise.total": "{n} bungkusan perlu tindakan",
+  "exercise.delta_up": "{n} lagi bungkusan perlu tindakan",
+  "exercise.delta_down": "kurang {n} bungkusan perlu tindakan",
+  "exercise.quiet": "Tiada perubahan dari {from} hingga {to}.",
+  "exercise.after": "Selepas latihan",
+  "exercise.sum.districts": "daerah pada paras amaran atau bahaya",
+  "exercise.sum.parcels": "bungkusan perlu tindakan",
+  "exercise.by_source": "Paras ditetapkan oleh: tolok sungai di {gauges} daerah, pusat pemindahan di {centres}, amaran cuaca di {warnings}.",
+  "exercise.discuss": "Untuk dibincangkan",
+  "exercise.q1": "Siapa menjawab pembeli yang tidak membalas?",
+  "exercise.q2": "Hab mana menyimpan bungkusan ini, dan berapa hari?",
+  "exercise.q3": "Notis mana hari ini tiada playbook?",
+  "exercise.sim": "Isyarat rasmi yang dirakam, pesanan sintetik. Latihan lapangan meja ini ialah mod bayang di satu hab: cadangan dipaparkan, manusia memutuskan.",
+  "exercise.none": "Belum ada tetingkap rakaman yang dimainkan semula."
+}

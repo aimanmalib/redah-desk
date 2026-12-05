@@ -1,0 +1,151 @@
+.exercise {
+  --desk-margin: 32px;
+  padding: 24px var(--desk-margin) 40px;
+  min-height: 100vh;
+  background: var(--paper);
+}
+
+.exercise-sheet {
+  max-width: 960px;
+  margin-top: 20px;
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+
+.exercise-lead {
+  max-width: 70ch;
+  margin-bottom: 24px;
+  font-size: 16px;
+}
+
+.exercise-step,
+.exercise-summary {
+  border-top: 1.5px solid var(--border);
+  padding: 14px 0 18px;
+}
+
+.exercise-step h2 {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.exercise h3,
+.exercise-level,
+.exercise-summary h2,
+.exercise-discuss h2 {
+  font: 800 18px/1.15 var(--font-display);
+  text-transform: uppercase;
+}
+
+.exercise h3 {
+  margin: 12px 0 4px;
+}
+
+.exercise-inject {
+  display: grid;
+  grid-template-columns: minmax(6rem, 1fr) minmax(4rem, auto) 3fr;
+  gap: 8px 16px;
+  align-items: baseline;
+  padding: 6px 0;
+  border-top: 1.5px solid var(--border);
+}
+
+.exercise-evidence,
+.exercise-quiet {
+  color: var(--ink-3);
+}
+
+.exercise-evidence {
+  font-size: 14px;
+}
+
+.exercise-response,
+.exercise-summary dl {
+  display: grid;
+  gap: 12px;
+  margin: 8px 0;
+}
+
+.exercise-response {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.exercise-response div,
+.exercise-summary dl div {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+}
+
+.exercise-response dd,
+.exercise-total {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.exercise-quiet {
+  padding: 10px 0;
+}
+
+.exercise-summary {
+  border-bottom: 1.5px solid var(--border);
+}
+
+.exercise-summary dl {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.exercise-summary dd {
+  font: 800 40px/1 var(--font-display);
+  font-variant-numeric: tabular-nums;
+}
+
+.exercise-discuss {
+  margin-top: 16px;
+}
+
+.exercise-discuss ul {
+  list-style: disc;
+  padding-inline-start: 20px;
+  margin-top: 6px;
+}
+
+@media (max-width: 640px) {
+  .exercise {
+    --desk-margin: 16px;
+  }
+
+  .exercise-inject {
+    grid-template-columns: 1fr auto;
+    gap: 2px 12px;
+  }
+
+  .exercise-evidence {
+    grid-column: 1 / -1;
+  }
+
+  .exercise-response {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media print {
+  body:has(.exercise) header,
+  .exercise a {
+    display: none;
+  }
+
+  .exercise {
+    padding: 0;
+    min-height: auto;
+  }
+
+  .exercise .floor-tape {
+    margin-left: 0;
+    animation: none;
+  }
+
+  .exercise-step {
+    break-inside: avoid;
+  }
+}
