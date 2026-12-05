@@ -87,6 +87,7 @@ async function BuiltContent({ searchParams }: Props) {
           <p className="built-lead">{lead}</p>
           <BuiltChart
             runs={log.runs}
+            framed={framed}
             lead={lead}
             keyLabels={{
               passed: t("built.key.passed"),

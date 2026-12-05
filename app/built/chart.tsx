@@ -13,6 +13,7 @@ function hourLabel(minute: number) {
 
 type ChartProps = {
   runs: Run[];
+  framed: boolean;
   lead: string;
   keyLabels: Record<Run["result"], string>;
 };
@@ -40,8 +41,13 @@ function barMarks(
   ));
 }
 
-function Timeline({ runs, lead, keyLabels }: ChartProps) {
-  const { rows, rowHeight, axis, bars } = layoutRuns(runs, plotWidth, 300);
+function Timeline({ runs, framed, lead, keyLabels }: ChartProps) {
+  const laneCount = new Set(runs.map(({ lane }) => lane)).size;
+  const { rows, rowHeight, axis, bars } = layoutRuns(
+    runs,
+    plotWidth,
+    framed ? 352 : Math.max(300, laneCount * 13),
+  );
   const axisY = rows.length * rowHeight;
   return (
     <svg
@@ -86,7 +92,7 @@ function Timeline({ runs, lead, keyLabels }: ChartProps) {
   );
 }
 
-export function BuiltChart({ runs, lead, keyLabels }: ChartProps) {
+export function BuiltChart({ runs, framed, lead, keyLabels }: ChartProps) {
   return (
     <figure className="built-figure">
       <div
@@ -95,7 +101,12 @@ export function BuiltChart({ runs, lead, keyLabels }: ChartProps) {
         role="group"
         aria-label={lead}
       >
-        <Timeline runs={runs} lead={lead} keyLabels={keyLabels} />
+        <Timeline
+          runs={runs}
+          framed={framed}
+          lead={lead}
+          keyLabels={keyLabels}
+        />
       </div>
       <ul className="built-key">
         {results.map((result) => (
