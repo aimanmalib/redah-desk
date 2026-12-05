@@ -6,7 +6,8 @@ import { saveSignal, upsertRecords } from "../../src/signals/store";
 import { readDesk } from "../../src/desk/live";
 import { now } from "../../src/lib/clock";
 
-vi.mock("../../src/replay/files", () => ({
+vi.mock("../../src/replay/files", async (original) => ({
+  ...(await original<typeof import("../../src/replay/files")>()),
   readHours: async () => [],
   readLatest: async () => [{ policy: "agent", late_orders: 8 }],
 }));

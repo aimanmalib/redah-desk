@@ -18,21 +18,22 @@ type RecordRow = Omit<DisruptionRecord, "source_refs" | "evidence"> & {
 
 export function recordsById(db: Db, ids: string[]): DisruptionRecord[] {
   if (ids.length === 0) return [];
-  const query = db.prepare<[string], RecordRow>(
-    "SELECT * FROM disruption_records WHERE id = ?",
+  const rows = db
+    .prepare<[string], RecordRow>(
+      "SELECT * FROM disruption_records WHERE id IN (SELECT value FROM json_each(?))",
+    )
+    .all(JSON.stringify(ids));
+  const records = new Map(
+    rows.map((row) => [
+      row.id,
+      {
+        ...row,
+        source_refs: JSON.parse(row.source_refs),
+        evidence: row.evidence ? JSON.parse(row.evidence) : null,
+      } as DisruptionRecord,
+    ]),
   );
-  return ids.flatMap((id) => {
-    const row = query.get(id);
-    return row
-      ? [
-          {
-            ...row,
-            source_refs: JSON.parse(row.source_refs),
-            evidence: row.evidence ? JSON.parse(row.evidence) : null,
-          },
-        ]
-      : [];
-  });
+  return ids.flatMap((id) => records.get(id) ?? []);
 }
 
 export function latestBulletin(db: Db) {
@@ -113,35 +114,35 @@ type MessageRow = Omit<Message, "template_vars" | "evacuation_centre"> & {
 };
 
 export function orderMessages(db: Db, orderId: string): Message[] {
-  return db
+  return messagesByOrder(db, [orderId]).get(orderId) ?? [];
+}
+
+export function messagesByOrder(db: Db, ids: string[]) {
+  const groups = new Map<string, Message[]>();
+  const rows = db
     .prepare<[string], MessageRow>(
-      "SELECT * FROM messages WHERE order_id = ? ORDER BY julianday(at), rowid",
+      `SELECT * FROM messages WHERE order_id IN (SELECT value FROM json_each(?))
+       ORDER BY order_id, julianday(at), rowid`,
     )
-    .all(orderId)
-    .map((row) => ({
+    .all(JSON.stringify(ids));
+  for (const row of rows) {
+    const messages = groups.get(row.order_id) ?? [];
+    messages.push({
       ...row,
       template_vars: row.template_vars ? JSON.parse(row.template_vars) : null,
       evacuation_centre:
         row.evacuation_centre === null ? null : Boolean(row.evacuation_centre),
-    }));
+    });
+    groups.set(row.order_id, messages);
+  }
+  return groups;
 }
 
 export function auditRevisions(
-  db: Db,
   order: Order,
-  audit: AuditEntry[],
+  ordered: (AuditEntry & { rowid: number })[],
   messages: Message[],
 ) {
-  const revisions = db
-    .prepare<[string], { id: string; rowid: number }>(
-      "SELECT id, rowid FROM audit_entries WHERE order_id = ? ORDER BY rowid",
-    )
-    .all(order.id);
-  const entries = new Map(audit.map((entry) => [entry.id, entry]));
-  const ordered = revisions.flatMap(({ id, rowid }) => {
-    const entry = entries.get(id);
-    return entry ? [{ ...entry, rowid }] : [];
-  });
   let statusIndex = -1;
   let changedRowid = 0;
   for (const [index, entry] of ordered.entries()) {

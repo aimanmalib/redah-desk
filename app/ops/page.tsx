@@ -1,8 +1,8 @@
 import { connection } from "next/server";
 import { Suspense } from "react";
-import { Ops } from "../../components/desk/ops";
+import { Ops, OpsCompiler } from "../../components/desk/ops";
 import { DeskLoading } from "../../components/desk/shared";
-import { liveDesk } from "../../src/desk/live";
+import { liveCompiler, liveDesk } from "../../src/desk/live";
 import { deskLocale } from "../../src/desk/request";
 
 type Props = {
@@ -20,10 +20,18 @@ async function Content({ searchParams }: Props) {
           Array.isArray(value) ? value[0] : value,
         ]),
       );
-      return {
-        query,
-        snapshot: await liveDesk(query.run, query.at, query.order),
-      };
+      if (query.only === "compiler")
+        return (
+          <OpsCompiler query={query} snapshot={await liveCompiler(query.run)} />
+        );
+      return (
+        <Ops
+          query={query}
+          snapshot={await liveDesk(query.run, query.at, query.order)}
+          locale={locale}
+          t={t}
+        />
+      );
     })
     .catch((error: unknown) => {
       console.error(error);
@@ -35,7 +43,7 @@ async function Content({ searchParams }: Props) {
         {t("state.error")}
       </main>
     );
-  return <Ops {...result} locale={locale} t={t} />;
+  return result;
 }
 
 export default function Page({ searchParams }: Props) {

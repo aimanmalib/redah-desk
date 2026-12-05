@@ -1,7 +1,9 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
 import { opsLink, type DeskOrder, type DeskQuery } from "../../src/desk/board";
+import type { OrderPage } from "../../src/desk/table";
 import {
   clockTime,
   deskDate,
@@ -17,15 +19,13 @@ import { LevelChip, Panel } from "./shared";
 const filters = ["state", "district", "action", "status"] as const;
 
 export function Orders({
-  rows,
-  all,
+  page,
   query,
   replanned,
   highest,
   watchCount,
 }: {
-  rows: DeskOrder[];
-  all: DeskOrder[];
+  page: OrderPage;
   query: DeskQuery;
   replanned: number;
   highest: number;
@@ -33,17 +33,20 @@ export function Orders({
 }) {
   const { t } = useLocale();
   const [first] = useState(highest);
-  const [page, setPage] = useState(1);
+  const { rows, options, next, moreOnDesktop } = page;
   return (
     <Panel id="orders" title={t("ops.orders")}>
       <p>{fill(t("ops.table.watch_count"), { count: watchCount })}</p>
-      <OrderFilters all={all} query={query} />
+      <OrderFilters options={options} query={query} />
       {replanned > 0 && (
         <a
           className="desk-button"
           href={opsLink(
             query,
-            { replanned: query.replanned ? undefined : "1" },
+            {
+              replanned: query.replanned ? undefined : "1",
+              ordersPage: undefined,
+            },
             "orders",
           )}
         >
@@ -67,37 +70,42 @@ export function Orders({
       </div>
       {rows.length === 0 && <p>{t("state.empty")}</p>}
       <ul className="order-list">
-        {rows.slice(0, page * 50).map((row, index) => (
+        {rows.map((row) => (
           <OrderRow
-            key={row.order.id}
+            key={row.id}
             row={row}
             query={query}
             changed={row.rowid > first && !query.at}
-            mobileHidden={index >= page * 20}
           />
         ))}
       </ul>
-      {rows.length > page * 20 && (
+      {next && (
         <Button
-          className={rows.length > page * 50 ? "" : "sm:hidden"}
+          asChild
+          className={moreOnDesktop ? "" : "sm:hidden"}
           variant="outline"
-          onClick={() => setPage(page + 1)}
         >
-          {t("ops.table.show_more")}
+          <Link
+            href={opsLink(query, { ordersPage: next })}
+            prefetch={false}
+            scroll={false}
+          >
+            {t("ops.table.show_more")}
+          </Link>
         </Button>
       )}
     </Panel>
   );
 }
 
-function OrderFilters({ all, query }: { all: DeskOrder[]; query: DeskQuery }) {
+function OrderFilters({
+  options,
+  query,
+}: {
+  options: OrderPage["options"];
+  query: DeskQuery;
+}) {
   const { t } = useLocale();
-  const options = {
-    state: all.map(({ order }) => order.address.state),
-    district: all.map(({ order }) => order.address.district),
-    action: all.map(({ action }) => action),
-    status: all.map(({ order }) => order.status),
-  };
   return (
     <form className="order-filters" action="/ops#orders" method="get">
       {Object.entries(query)
@@ -105,6 +113,7 @@ function OrderFilters({ all, query }: { all: DeskOrder[]; query: DeskQuery }) {
           ([key, value]) =>
             value &&
             key !== "watch" &&
+            key !== "ordersPage" &&
             !filters.some((filter) => filter === key),
         )
         .map(([key, value]) => (
@@ -115,15 +124,13 @@ function OrderFilters({ all, query }: { all: DeskOrder[]; query: DeskQuery }) {
           {t(`ops.filter.${key}`)}
           <select name={key} defaultValue={query[key] ?? ""}>
             <option value="">{t("desk.all")}</option>
-            {Array.from(new Set(options[key]))
-              .sort()
-              .map((value) => (
-                <option value={value} key={value}>
-                  {key === "action" || key === "status"
-                    ? t(`${key}.${value}`)
-                    : value}
-                </option>
-              ))}
+            {options[key].map((value) => (
+              <option value={value} key={value}>
+                {key === "action" || key === "status"
+                  ? t(`${key}.${value}`)
+                  : value}
+              </option>
+            ))}
           </select>
         </label>
       ))}
@@ -146,56 +153,52 @@ function OrderRow({
   row,
   changed,
   query,
-  mobileHidden,
 }: {
-  row: DeskOrder;
+  row: OrderPage["rows"][number];
   changed: boolean;
   query: DeskQuery;
-  mobileHidden: boolean;
 }) {
   const { locale, t } = useLocale();
-  const { order, action, proposal, messages } = row;
-  const evidence = row.historicalEvidence ?? row.records[0]?.evidence;
-  const reply = messages.findLast(({ direction }) => direction === "in");
-  const change = reply?.intent
+  const { action, evidence, replyIntent } = row;
+  const change = replyIntent
     ? fill(t("ops.table.change_reply"), {
-        intent: t(`intent.${reply.intent}`),
+        intent: t(`intent.${replyIntent}`),
         action: t(`action.${action}`),
       })
     : fill(t("ops.table.change_playbook"), {
-        playbook: proposal?.playbook_id ?? "",
-        version: proposal?.playbook_version ?? "",
+        playbook: row.playbook ?? "",
+        version: row.version ?? "",
         action: t(`action.${action}`),
       });
   return (
     <li
       className="order-row"
-      data-mobile-hidden={mobileHidden}
+      data-mobile-hidden={row.mobileHidden}
       data-changed={changed}
     >
       <div>
         <a
-          href={opsLink(query, { order: order.id, audit: "1" })}
+          href={opsLink(query, { order: row.id, audit: "1" })}
           className="font-mono font-bold"
         >
-          {order.id}
+          {row.id}
         </a>
-        {order.cod && <small className="block">{t("desk.cod")}</small>}
+        {row.cod && <small className="block">{t("desk.cod")}</small>}
       </div>
       <span>
-        {order.address.district}, {order.address.state}
+        {row.district}, {row.state}
       </span>
       <div>
         <LevelChip level={row.level} t={t} />
       </div>
       <span>{t(`action.${action}`)}</span>
-      <span>{t(`status.${order.status}`)}</span>
+      <span>{t(`status.${row.status}`)}</span>
       <span>{evidence ? evidenceText(evidence, row.level, t) : ""}</span>
       <div>
-        {row.previousPromise !== order.promise_date && (
+        {row.previousPromise !== row.promise && (
           <del className="block">{deskDate(row.previousPromise, locale)}</del>
         )}
-        {deskDate(order.promise_date, locale)}
+        {deskDate(row.promise, locale)}
       </div>
       {changed && (
         <p className="order-changed">
