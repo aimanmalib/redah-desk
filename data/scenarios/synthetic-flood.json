@@ -1,0 +1,169 @@
+{
+  "seed": 42,
+  "timeline": [
+    {
+      "at": "2026-12-05T00:00:00+08:00",
+      "records": [
+        {
+          "id": "synthetic-pasir-mas-1",
+          "type": "flood",
+          "level": "watch",
+          "state": "KELANTAN",
+          "district": "Pasir Mas",
+          "source_refs": [],
+          "confidence": 1,
+          "starts_at": "2026-12-05T00:00:00+08:00",
+          "expires_at": "2026-12-05T12:00:00+08:00",
+          "summary_ms": "Air mula naik di Pasir Mas",
+          "summary_en": "Water begins rising in Pasir Mas",
+          "created_by": "synthetic-scenario"
+        },
+        {
+          "id": "synthetic-besut-1",
+          "type": "flood",
+          "level": "watch",
+          "state": "TERENGGANU",
+          "district": "Besut",
+          "source_refs": [],
+          "confidence": 1,
+          "starts_at": "2026-12-05T00:00:00+08:00",
+          "expires_at": "2026-12-05T12:00:00+08:00",
+          "summary_ms": "Hujan berterusan di Besut",
+          "summary_en": "Persistent rain in Besut",
+          "created_by": "synthetic-scenario"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-05T12:00:00+08:00",
+      "records": [
+        {
+          "id": "synthetic-pasir-mas-2",
+          "type": "flood",
+          "level": "warning",
+          "state": "KELANTAN",
+          "district": "Pasir Mas",
+          "source_refs": [],
+          "confidence": 1,
+          "starts_at": "2026-12-05T12:00:00+08:00",
+          "expires_at": "2026-12-06T00:00:00+08:00",
+          "summary_ms": "Jalan rendah di Pasir Mas mula banjir",
+          "summary_en": "Low-lying roads in Pasir Mas start to flood",
+          "created_by": "synthetic-scenario"
+        },
+        {
+          "id": "synthetic-besut-2",
+          "type": "flood",
+          "level": "warning",
+          "state": "TERENGGANU",
+          "district": "Besut",
+          "source_refs": [],
+          "confidence": 1,
+          "starts_at": "2026-12-05T12:00:00+08:00",
+          "expires_at": "2026-12-06T00:00:00+08:00",
+          "summary_ms": "Air melimpah di Besut",
+          "summary_en": "Water spills over in Besut",
+          "created_by": "synthetic-scenario"
+        },
+        {
+          "id": "synthetic-tumpat-2",
+          "type": "flood",
+          "level": "watch",
+          "state": "KELANTAN",
+          "district": "Tumpat",
+          "source_refs": [],
+          "confidence": 1,
+          "starts_at": "2026-12-05T12:00:00+08:00",
+          "expires_at": "2026-12-06T00:00:00+08:00",
+          "summary_ms": "Air sungai mula naik di Tumpat",
+          "summary_en": "River levels begin rising in Tumpat",
+          "created_by": "synthetic-scenario"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-06T00:00:00+08:00",
+      "records": [
+        {
+          "id": "synthetic-pasir-mas-3",
+          "type": "flood",
+          "level": "danger",
+          "state": "KELANTAN",
+          "district": "Pasir Mas",
+          "source_refs": [],
+          "confidence": 1,
+          "starts_at": "2026-12-06T00:00:00+08:00",
+          "expires_at": "2026-12-06T12:00:00+08:00",
+          "summary_ms": "Air di Pasir Mas melepasi paras bahaya",
+          "summary_en": "Water in Pasir Mas rises above danger level",
+          "created_by": "synthetic-scenario"
+        },
+        {
+          "id": "synthetic-besut-3",
+          "type": "flood",
+          "level": "danger",
+          "state": "TERENGGANU",
+          "district": "Besut",
+          "source_refs": [],
+          "confidence": 1,
+          "starts_at": "2026-12-06T00:00:00+08:00",
+          "expires_at": "2026-12-06T12:00:00+08:00",
+          "summary_ms": "Laluan utama di Besut ditenggelami air",
+          "summary_en": "Main roads in Besut are inundated",
+          "created_by": "synthetic-scenario"
+        },
+        {
+          "id": "synthetic-tumpat-3",
+          "type": "flood",
+          "level": "warning",
+          "state": "KELANTAN",
+          "district": "Tumpat",
+          "source_refs": [],
+          "confidence": 1,
+          "starts_at": "2026-12-06T00:00:00+08:00",
+          "expires_at": "2026-12-06T12:00:00+08:00",
+          "summary_ms": "Kawasan rendah di Tumpat ditenggelami air",
+          "summary_en": "Low-lying areas in Tumpat are flooded",
+          "created_by": "synthetic-scenario"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-06T12:00:00+08:00",
+      "records": [
+        {
+          "id": "synthetic-pasir-mas-4",
+          "type": "flood",
+          "level": "warning",
+          "state": "KELANTAN",
+          "district": "Pasir Mas",
+          "source_refs": [],
+          "confidence": 1,
+          "starts_at": "2026-12-06T12:00:00+08:00",
+          "expires_at": "2026-12-07T00:00:00+08:00",
+          "summary_ms": "Air surut di Pasir Mas, beberapa jalan masih ditutup",
+          "summary_en": "Water recedes in Pasir Mas, with some roads still closed",
+          "created_by": "synthetic-scenario"
+        },
+        {
+          "id": "synthetic-besut-4",
+          "type": "flood",
+          "level": "watch",
+          "state": "TERENGGANU",
+          "district": "Besut",
+          "source_refs": [],
+          "confidence": 1,
+          "starts_at": "2026-12-06T12:00:00+08:00",
+          "expires_at": "2026-12-07T00:00:00+08:00",
+          "summary_ms": "Paras air di Besut terus menurun",
+          "summary_en": "Water levels in Besut continue to fall",
+          "created_by": "synthetic-scenario"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-07T00:00:00+08:00",
+      "records": []
+    }
+  ]
+}
