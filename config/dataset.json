@@ -8,5 +8,5 @@
   "after_hours": 24,
   "fresh_hours": 6,
   "district_aliases": { "Shah Alam": "Petaling" },
-  "code_url": ""
+  "code_url": "https://github.com/aimanmalib/redah-desk"
 }
