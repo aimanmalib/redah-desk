@@ -3,6 +3,38 @@ import { promisify } from "node:util";
 
 const execute = promisify(execFile);
 
+export function commandEnvironment(test = false): Record<string, string> {
+  const inherited = { ...process.env };
+  const fromNext = inherited.NEXT_RUNTIME !== undefined;
+  const env: Record<string, string> = {};
+  for (const [key, value] of Object.entries(inherited)) {
+    if (
+      value === undefined ||
+      key === "NEXT_RUNTIME" ||
+      key.startsWith("__NEXT_") ||
+      key.startsWith("NEXT_PRIVATE_")
+    ) {
+      continue;
+    }
+    // Next sets the listener port and defaults NODE_ENV when it starts.
+    if (
+      fromNext &&
+      (key === "PORT" ||
+        key === "NEXT_DEPLOYMENT_ID" ||
+        key === "NEXT_CPU_PROF_DIR" ||
+        (key === "NODE_ENV" && value !== "test"))
+    ) {
+      continue;
+    }
+    env[key] = value;
+  }
+  if (test) {
+    env.NODE_ENV = "test";
+    env.NO_COLOR = "1";
+  }
+  return env;
+}
+
 export async function command(
   root: string,
   executable: string,
@@ -12,9 +44,8 @@ export async function command(
   try {
     const result = await execute(executable, args, {
       cwd: root,
-      env: options.test
-        ? { ...process.env, NODE_ENV: "test", NO_COLOR: "1" }
-        : process.env,
+      // Next's ambient ProcessEnv requires NODE_ENV, but Node supports omitting it.
+      env: commandEnvironment(options.test) as NodeJS.ProcessEnv,
       signal: options.signal,
       maxBuffer: 8 * 1024 * 1024,
       shell: process.platform === "win32" && executable === "npm",
