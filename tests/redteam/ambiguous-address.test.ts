@@ -42,13 +42,14 @@ it.each([
   async ({ text, ...location }) => {
     setNow(at);
     vi.stubEnv("REDAH_FAKE_MODEL", "0");
-    const classify = vi.fn(async () => ({
-      ...location,
-      intent: "relocated",
-      evacuation_centre: false,
-    }));
     vi.spyOn(model, "getModel").mockReturnValue({
-      classify,
+      async classify(schema) {
+        return schema.parse({
+          ...location,
+          intent: "relocated",
+          evacuation_centre: false,
+        });
+      },
       complete: vi.fn(),
     });
     const db = openDb(":memory:");
