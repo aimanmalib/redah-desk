@@ -1,3 +1,4 @@
+import { malaysiaTimestamp } from "./format";
 import type {
   DisruptionRecord,
   HourEntry,
@@ -70,7 +71,7 @@ export function deskReport(
 ) {
   return {
     type: "redah:desk" as const,
-    at,
+    at: malaysiaTimestamp(at),
     orders: headline.orders,
     districts: headline.districts,
   };

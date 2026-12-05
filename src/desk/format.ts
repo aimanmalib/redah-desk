@@ -55,3 +55,22 @@ export function reasonText(reason: string, t: Translate) {
   }
   return t("ops.queue.human");
 }
+
+export function malaysiaTimestamp(at: string) {
+  const fields = Object.fromEntries(
+    new Intl.DateTimeFormat("sv-SE", {
+      timeZone: "Asia/Kuala_Lumpur",
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit",
+      hour: "2-digit",
+      minute: "2-digit",
+      second: "2-digit",
+      hourCycle: "h23",
+      timeZoneName: "longOffset",
+    })
+      .formatToParts(new Date(at))
+      .map(({ type, value }) => [type, value]),
+  );
+  return `${fields.year}-${fields.month}-${fields.day}T${fields.hour}:${fields.minute}:${fields.second}${fields.timeZoneName.slice(3)}`;
+}

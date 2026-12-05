@@ -88,6 +88,9 @@ describe("operations desk", () => {
       orders: 159,
       districts: 8,
     });
+    expect(deskReport(headline, "2026-11-17T05:14:00.000Z").at).toBe(
+      "2026-11-17T13:14:00+08:00",
+    );
     expect(boardHeadline([], []).responses).toEqual([0, 0, 0, 0]);
   });
 
