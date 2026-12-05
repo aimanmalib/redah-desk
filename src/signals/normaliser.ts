@@ -1,6 +1,8 @@
 import { z } from "zod";
 import models from "../../config/models.json";
 import thresholds from "../../config/thresholds.json";
+import en from "../../locales/en/desk.json";
+import ms from "../../locales/ms/desk.json";
 import { now } from "../lib/clock";
 import { getModel, type Model } from "../lib/model";
 import type { DisruptionRecord, Signal } from "../lib/types";
@@ -57,6 +59,30 @@ async function completeBeforeDeadline(model: Model, prompt: string) {
   }
 }
 
+function reviewNote(
+  signal: Signal,
+  reason: string,
+  summary_ms: string,
+  summary_en: string,
+): DisruptionRecord {
+  return {
+    id: signalId(signal.id, reason),
+    type: "other",
+    level: "watch",
+    state: null,
+    district: null,
+    source_refs: [signal.id],
+    starts_at: signal.fetched_at,
+    expires_at: signal.fetched_at,
+    confidence: 0,
+    summary_ms,
+    summary_en,
+    status: "needs_review",
+    review_reason: reason,
+    created_by: "bulletin-model",
+  };
+}
+
 export async function normaliseBulletin(
   bulletin: Bulletin,
   model: Model = getModel(),
@@ -82,6 +108,19 @@ export async function normaliseBulletin(
   ].join("\n");
   try {
     const result = await completeBeforeDeadline(model, prompt);
+    if (result.records.length === 0) {
+      return {
+        signal,
+        records: [
+          reviewNote(
+            signal,
+            "No district named",
+            ms["ops.bulletin.no_district"],
+            en["ops.bulletin.no_district"],
+          ),
+        ],
+      };
+    }
     return {
       signal,
       records: result.records.map((row) => {
@@ -127,22 +166,12 @@ export async function normaliseBulletin(
     return {
       signal,
       records: [
-        {
-          id: signalId(signal.id, "unavailable"),
-          type: "other",
-          level: "watch",
-          state: null,
-          district: null,
-          source_refs: [signal.id],
-          starts_at: pasted_at,
-          expires_at: pasted_at,
-          confidence: 0,
-          summary_ms: "Perlu semakan: model tidak tersedia",
-          summary_en: "Needs review: model unavailable",
-          status: "needs_review",
-          review_reason: "needs review: model unavailable",
-          created_by: "bulletin-model",
-        },
+        reviewNote(
+          signal,
+          "needs review: model unavailable",
+          "Perlu semakan: model tidak tersedia",
+          "Needs review: model unavailable",
+        ),
       ],
     };
   }
