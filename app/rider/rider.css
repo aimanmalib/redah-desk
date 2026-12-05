@@ -1,0 +1,145 @@
+.rider-shell {
+  width: min(100%, 36rem);
+  margin-inline: auto;
+  padding: 12px;
+  overflow-wrap: anywhere;
+}
+
+.rider-heading {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+}
+
+.rider-heading h1 {
+  font: 800 34px / 0.98 var(--font-display);
+  text-transform: uppercase;
+}
+
+.rider-mode,
+.rider-answer {
+  color: var(--muted-foreground);
+  font-size: 14px;
+}
+
+.rider-mode {
+  margin-block: 5px 12px;
+}
+
+.rider-counts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border: 2px solid var(--foreground);
+  background: var(--lane);
+  margin-bottom: 12px;
+}
+
+.rider-counts > div {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+  padding: 5px 8px;
+}
+
+.rider-counts > div + div {
+  border-inline-start: 1.5px solid var(--foreground);
+}
+
+.rider-counts dt {
+  font: 800 17px / 1 var(--font-display);
+  text-transform: uppercase;
+}
+
+.rider-counts dd {
+  font: 800 44px / 0.95 var(--font-display);
+  font-variant-numeric: tabular-nums;
+}
+
+.rider-parcels,
+.rider-districts {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+}
+
+.rider-districts {
+  margin-top: 12px;
+}
+
+.rider-parcel,
+.rider-districts a {
+  background: var(--paper);
+  border: 1.5px solid var(--border);
+  padding: 8px;
+}
+
+.rider-districts a {
+  display: block;
+  border-color: var(--foreground);
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+.rider-parcel[data-open] {
+  border: 2px solid var(--foreground);
+}
+
+.rider-parcel-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  column-gap: 8px;
+}
+
+.rider-id,
+.rider-evidence {
+  font-family: var(--font-mono);
+}
+
+.rider-parcel[data-open] .rider-id {
+  font-size: 24px;
+}
+
+.rider-changed {
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.rider-plate {
+  margin-block: 4px;
+  padding: 3px 6px 5px;
+  background: var(--paper);
+  color: var(--foreground);
+  border: 2px solid var(--foreground);
+  font: 800 27px / 1 var(--font-display);
+  text-transform: uppercase;
+}
+
+.rider-plate:is([data-instruction="hold"], [data-instruction="wait"]) {
+  background: var(--foreground);
+  color: var(--paper);
+}
+
+.rider-plate:is([data-instruction="pickup"], [data-instruction="address"]) {
+  background: var(--lane);
+}
+
+.rider-plate[data-changed] {
+  background: var(--follow);
+  color: var(--foreground);
+}
+
+.rider-line {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.rider-evidence {
+  display: inline-block;
+  background: var(--muted);
+  padding-inline: 4px;
+  font-size: 12px;
+}
