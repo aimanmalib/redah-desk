@@ -8,10 +8,17 @@ import {
 } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { expect, test } from "vitest";
+import { load } from "cheerio";
+import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import { expect, test, vi } from "vitest";
 import en from "../../locales/en/deck.json";
 import ms from "../../locales/ms/deck.json";
+import { DeckSlides } from "../../app/deck/slides";
 import { deckFiles } from "../../src/deck/facts";
+vi.mock("../../docs/screens/desk.png", () => ({
+  default: { src: "/desk.png", width: 1280, height: 720 },
+}));
 
 test("deck figures agree with the current replay files", async () => {
   const facts = await deckFiles();
@@ -119,3 +126,64 @@ test("the public URL file can link to a file outside the root", async () => {
     await rm(directory, { recursive: true, force: true });
   }
 });
+
+test.each([
+  {
+    copy: en,
+    after: "After the session:",
+    offline: "Scan or open the address, and answer the question of the desk.",
+  },
+  {
+    copy: ms,
+    after: "Selepas sesi:",
+    offline: "Imbas atau buka alamat itu, dan jawab soalan meja.",
+  },
+])(
+  "slide 9 matches the available buyer link in $after",
+  ({ copy, after, offline }) => {
+    const publicUrl = "https://laptop.example.test";
+    const demoUrl = "https://demo.example.test";
+    const repository = "https://repo.example.test";
+    const demoTry = new URL("/try", demoUrl).href;
+
+    for (const link of [publicUrl, undefined]) {
+      const html = renderToStaticMarkup(
+        createElement(DeckSlides, {
+          facts: {
+            replay: {},
+            sensitivity: {},
+            desk: { districts: 0, orders: 0, asked: 0, held: 0 },
+            playbooks: undefined,
+            actions: undefined,
+            runs: undefined,
+            deck: undefined,
+            publicUrl: link,
+            demoUrl,
+            repository,
+          },
+          t: (key) => copy[key as keyof typeof copy],
+        }),
+      );
+      const $ = load(html);
+      const slide = $(".deck-slide").eq(8);
+      const primary = link ? new URL("/try", link).href : demoTry;
+      expect(slide.find(".deck-demo-link a").attr("href")).toBe(primary);
+      expect(slide.find(".deck-demo-link a").text()).toBe(primary);
+      expect(slide.find(".deck-copy > p").text()).toBe(
+        link ? copy["deck.9.a"] : offline,
+      );
+      expect(slide.find(".deck-qr").attr("src")).toBe(
+        link ? "/api/public/qr" : undefined,
+      );
+      expect(
+        slide
+          .find(".deck-links a")
+          .map((_, anchor) => $(anchor).attr("href"))
+          .get(),
+      ).toEqual(link ? [primary, demoTry, repository] : [primary, repository]);
+      const afterSession = slide.find(".deck-demo-link").next();
+      if (link) expect(afterSession.text()).toBe(`${after} ${demoTry}`);
+      else expect(afterSession.text()).toBe(repository);
+    }
+  },
+);
