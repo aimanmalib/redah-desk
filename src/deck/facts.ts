@@ -3,7 +3,8 @@ import { isAbsolute, relative, resolve, sep } from "node:path";
 import { z } from "zod";
 import { loadRuns } from "../built/runs";
 import { openDb } from "../db";
-import { deskHeadline } from "../desk/view";
+import { boardHeadline } from "../desk/board";
+import { liveHeadlineData } from "../desk/live";
 
 const address = z.url({ protocol: /^https?$/ });
 const count = z.int().nonnegative();
@@ -167,11 +168,14 @@ export async function deckFacts() {
   const files = await deckFiles();
   const db = openDb();
   try {
+    const { board, orders: rows } = liveHeadlineData(db);
     const {
-      districts,
       orders,
       responses: [asked, held],
-    } = await deskHeadline(db);
+    } = boardHeadline(board, rows);
+    const districts = board.filter(
+      ({ needs_action }) => needs_action > 0,
+    ).length;
     return { ...files, desk: { districts, orders, asked, held } };
   } finally {
     db.close();

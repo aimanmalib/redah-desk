@@ -7,7 +7,7 @@
   "deck.2.b": "In under three weeks, districts opened flood relief centres {openings} times. A river gauge had warned first in {gauge_warned_first}.",
   "deck.2.c": "Source: flood-signals-my, an open dataset built today by a script Codex wrote, from a month of hourly official readings.",
   "deck.3.title": "The desk reads official signals. <b>Then it acts on each parcel.</b>",
-  "deck.3.districts": "districts under an official warning",
+  "deck.3.districts": "districts need action",
   "deck.3.orders": "parcels at risk",
   "deck.3.asked": "waiting for the buyer's answer",
   "deck.3.held": "held at the hub",
