@@ -1,0 +1,16 @@
+{
+  "policy": "deliver_anyway",
+  "failed_attempts": 163,
+  "resolved_without_human_share": 1,
+  "escalations": 0,
+  "messages_sent": 0,
+  "replies_handled": 0,
+  "late_orders": 0,
+  "avg_days_late": 0,
+  "model_calls": 0,
+  "cost_per_10k_orders": 0,
+  "touched_share": 0.674,
+  "coverage": null,
+  "avoided_vs_deliver_anyway": 0,
+  "avoided_vs_hold_all": -95
+}
