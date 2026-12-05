@@ -42,13 +42,16 @@ function Figure({
 function Address({
   url,
   className = "",
+  label,
 }: {
   url?: string;
   className?: string;
+  label?: string;
 }) {
   if (!url) return null;
   return (
     <p className={`deck-address ${className}`}>
+      {label && `${label} `}
       <a href={url}>{url}</a>
     </p>
   );
@@ -181,6 +184,8 @@ function Replay({ facts, t }: SlideProps) {
 
 function Closing({ facts, t }: SlideProps) {
   const { runs, deck, publicUrl, demoUrl, repository } = facts;
+  const demoTry = demoUrl && new URL("/try", demoUrl).href;
+  const publicTry = publicUrl && new URL("/try", publicUrl).href;
   return (
     <>
       <Slide title={t("deck.7.title")}>
@@ -206,16 +211,22 @@ function Closing({ facts, t }: SlideProps) {
       <Slide title={t("deck.9.title")}>
         <div className="deck-split deck-phone">
           <div className="deck-copy">
-            {publicUrl && <p>{t("deck.9.a")}</p>}
+            {(publicTry || demoTry) && (
+              <p>{t(publicTry ? "deck.9.a" : "deck.9.offline")}</p>
+            )}
             <div className="deck-links">
-              <Address
-                url={demoUrl && new URL("/try", demoUrl).href}
-                className="deck-demo-link"
-              />
+              <Address url={publicTry ?? demoTry} className="deck-demo-link" />
+              {publicTry && (
+                <Address
+                  url={demoTry}
+                  className="deck-after-session"
+                  label={t("deck.9.after")}
+                />
+              )}
               <Address url={repository} className="deck-repository" />
             </div>
           </div>
-          {publicUrl && <DeckQr />}
+          {publicTry && <DeckQr />}
         </div>
       </Slide>
       <Slide title={t("deck.10.title")}>
