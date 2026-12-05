@@ -10,12 +10,14 @@ import { readDesk } from "../src/desk/live";
 import { deskLocale } from "../src/desk/request";
 import { CompileRoll, How, LandingFloor } from "./(landing)/details";
 import { Hero, Intro } from "./(landing)/intro";
+import { LandingLinks } from "./(landing)/links";
 import { TodaySkeleton, TodayStrip } from "./(landing)/today";
 import "./(landing)/landing.css";
 
 async function Landing() {
   await connection();
   const [{ t }, request] = await Promise.all([deskLocale(), headers()]);
+  const publicRequest = request.get("x-redah-public") === "1";
   const db = openDb();
   let snapshot: Awaited<ReturnType<typeof readDesk>>;
   try {
@@ -35,7 +37,7 @@ async function Landing() {
       <Intro
         t={t}
         replay={snapshot.replay}
-        publicRequest={request.get("x-redah-public") === "1"}
+        publicRequest={publicRequest}
         hasTunnel={existsSync(join(process.cwd(), ".data", "public-url.txt"))}
       />
       <Suspense fallback={<TodaySkeleton />}>
@@ -46,6 +48,7 @@ async function Landing() {
         <How t={t} />
         <CompileRoll t={t} compile={snapshot.compile} approver={approver} />
       </div>
+      <LandingLinks t={t} publicRequest={publicRequest} />
     </main>
   );
 }
