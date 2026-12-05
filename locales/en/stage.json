@@ -4,7 +4,7 @@
   "stage.beat.signals.headline": "Flood warning · <b>{orders}</b> parcels at risk",
   "stage.beat.signals.caption": "17 November, recorded: flood warnings spread from two districts to eight.",
   "stage.beat.decision.headline": "Hold it. <b>Ask the buyer first.</b>",
-  "stage.beat.decision.caption": "A flood warning does not mean every street is flooded, so Redah asks first.",
+  "stage.beat.decision.caption": "Not every street is flooded, so Redah holds the parcel and asks the buyer.",
   "stage.beat.decision.buyer": "A question about her parcel.",
   "stage.beat.decision.rider": "One parcel waits for its buyer.",
   "stage.beat.buyer.headline": "She answers <b>by voice.</b>",

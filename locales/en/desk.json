@@ -76,7 +76,7 @@
   "ops.map.relief": "Relief centres open: {count}",
   "ops.map.legend_orders": "Orders needing action",
   "ops.map.legend_relief": "Relief centres open",
-  "ops.lead": "A flood warning does not mean every street is flooded. Redah asks each buyer first, then holds, redirects or delivers their order.",
+  "ops.lead": "A flood warning does not mean every street is flooded. Redah holds the parcel first, asks the buyer, then redirects or delivers.",
   "ops.time.title": "{date} · orders at risk, by hour",
   "ops.time.now": "Now",
   "ops.time.latest": "Latest",
