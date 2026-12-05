@@ -61,9 +61,19 @@ it("allows the public pages, pooled APIs, landing read and assets", () => {
   }
 });
 
-const readOnlyPages = ["/built", "/sources", "/exercise", "/evals", "/deck"];
+const readOnlyPaths = [
+  "/built",
+  "/sources",
+  "/exercise",
+  "/evals",
+  "/deck",
+  "/icon",
+  "/apple-icon",
+  "/opengraph-image",
+  "/favicon.ico",
+];
 
-it.each(readOnlyPages)("allows public GET and HEAD for %s", (path) => {
+it.each(readOnlyPaths)("allows public GET and HEAD for %s", (path) => {
   for (const method of ["GET", "HEAD"]) {
     const response = request(path, { method });
     expect(response.headers.get("x-middleware-request-x-redah-public")).toBe(
@@ -72,7 +82,7 @@ it.each(readOnlyPages)("allows public GET and HEAD for %s", (path) => {
   }
 });
 
-it.each(readOnlyPages)(
+it.each(readOnlyPaths)(
   "blocks public POST to %s with an empty 404",
   async (path) => {
     const response = request(path, { method: "POST" });
