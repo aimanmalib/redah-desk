@@ -1,4 +1,5 @@
 import { z } from "zod";
+import models from "../../config/models.json";
 import thresholds from "../../config/thresholds.json";
 import { now } from "../lib/clock";
 import { getModel, type Model } from "../lib/model";
@@ -44,6 +45,18 @@ function reviewReason(
   return null;
 }
 
+async function completeBeforeDeadline(model: Model, prompt: string) {
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  try {
+    const deadline = new Promise<never>((_, reject) => {
+      timer = setTimeout(reject, models.model_timeout_ms);
+    });
+    return await Promise.race([model.complete(resultSchema, prompt), deadline]);
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
 export async function normaliseBulletin(
   bulletin: Bulletin,
   model: Model = getModel(),
@@ -68,7 +81,7 @@ export async function normaliseBulletin(
     text,
   ].join("\n");
   try {
-    const result = await model.complete(resultSchema, prompt);
+    const result = await completeBeforeDeadline(model, prompt);
     return {
       signal,
       records: result.records.map((row) => {
