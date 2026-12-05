@@ -93,14 +93,20 @@ function propose(
     return (book && ask(book)) ?? release(order, records, owner);
   }
   const ranked = enabled
-    .map((book) => ({
-      book,
-      level: highestLevel(
-        records.filter(({ type }) => book.meta.disruption_types.includes(type)),
-      ),
-    }))
-    .filter(({ level }) => level !== undefined);
-  ranked.sort((a, b) => levelRank(b.level!) - levelRank(a.level!));
+    .flatMap((book) => {
+      const matching = records.filter(({ type }) =>
+        book.meta.disruption_types.includes(type),
+      );
+      const level = highestLevel(matching);
+      if (level === undefined) return [];
+      const confidence = Math.max(
+        ...matching
+          .filter((record) => record.level === level)
+          .map((record) => record.confidence),
+      );
+      return [{ book, rank: levelRank(level), confidence }];
+    })
+    .sort((a, b) => b.rank - a.rank || b.confidence - a.confidence);
   for (const { book } of ranked) {
     const proposal = ask(book);
     if (proposal) return proposal;
