@@ -281,6 +281,7 @@ export function Ops({
       className="desk-shell"
       data-framed={framed}
       data-viewing-hour={view.viewingHour}
+      data-panel={query.panel}
     >
       <Refresh />
       <ScrollToPanel

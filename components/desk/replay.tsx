@@ -14,6 +14,11 @@ export function Replay({
 }) {
   const { t } = useLocale();
   const results = rows;
+  const metric = results.every(
+    (row) => row.late_orders === 0 && row.held_at_end !== undefined,
+  )
+    ? "held_at_end"
+    : "late_orders";
   const agent = results.find(({ policy }) => policy === "agent");
   const deliver = results.find(({ policy }) => policy === "deliver_anyway");
   const hold = results.find(({ policy }) => policy === "hold_all");
@@ -22,7 +27,7 @@ export function Replay({
       {!results.length && <p className="text-ink-3">{t("state.empty")}</p>}
       {results.length > 0 && (
         <div className="replay-layout">
-          <ReplayPlot results={results} />
+          <ReplayPlot results={results} metric={metric} />
           {agent && (
             <div className="replay-proof">
               {deliver && (
@@ -40,18 +45,7 @@ export function Replay({
                 </p>
               )}
               {hold && (
-                <p>
-                  <strong>{hold.late_orders - agent.late_orders}</strong>{" "}
-                  {fill(t("ops.replay.fewer_late"), {
-                    policy: t("ops.replay.policy.hold_all"),
-                  })}
-                  <small>
-                    {fill(t("ops.replay.instead"), {
-                      ours: agent.late_orders,
-                      theirs: hold.late_orders,
-                    })}
-                  </small>
-                </p>
+                <ReplayComparison agent={agent} hold={hold} metric={metric} />
               )}
               <p>
                 {fill(t("ops.replay.no_human_line"), {
@@ -65,6 +59,42 @@ export function Replay({
       )}
       {!framed && !!results.length && <ReplayMetrics results={results} />}
     </Panel>
+  );
+}
+
+type ReplayAxis = "held_at_end" | "late_orders";
+
+function ReplayComparison({
+  agent,
+  hold,
+  metric,
+}: {
+  agent: ReplaySummary;
+  hold: ReplaySummary;
+  metric: ReplayAxis;
+}) {
+  const { t } = useLocale();
+  const ours = agent[metric] ?? 0;
+  const theirs = hold[metric] ?? 0;
+  const held = metric === "held_at_end";
+  const [before, after] = fill(
+    held ? t("ops.replay.fewer_held") : `{n} ${t("ops.replay.fewer_late")}`,
+    { policy: t("ops.replay.policy.hold_all") },
+  ).split("{n}");
+  return (
+    <p>
+      {before}
+      <strong className={before ? "replay-inline-count" : undefined}>
+        {theirs - ours}
+      </strong>
+      {after}
+      <small>
+        {fill(t(held ? "ops.replay.held_instead" : "ops.replay.instead"), {
+          ours,
+          theirs,
+        })}
+      </small>
+    </p>
   );
 }
 
@@ -106,16 +136,23 @@ function ReplayMetrics({ results }: { results: ReplaySummary[] }) {
   );
 }
 
-function ReplayPlot({ results }: { results: ReplaySummary[] }) {
+function ReplayPlot({
+  results,
+  metric,
+}: {
+  results: ReplaySummary[];
+  metric: ReplayAxis;
+}) {
   const { t } = useLocale();
   const maximum = (values: number[]) =>
     Math.ceil(Math.max(1, ...values) / 3) * 3;
-  const late = maximum(results.map((row) => row.late_orders));
+  const across = maximum(results.map((row) => row[metric] ?? 0));
+  const held = metric === "held_at_end";
   const failed = maximum(results.map((row) => row.failed_attempts));
   const fractions = [1 / 3, 2 / 3, 1];
   return (
     <svg
-      viewBox="0 0 570 348"
+      viewBox="0 0 600 360"
       className="replay-plot"
       role="img"
       aria-label={t("ops.replay")}
@@ -123,19 +160,19 @@ function ReplayPlot({ results }: { results: ReplaySummary[] }) {
       <text x="48" y="19">
         {t("ops.replay.failed_attempts")}
       </text>
-      <text x="332" y="338">
-        {t("ops.replay.late")}
+      <text x="233" y="350" textAnchor="middle">
+        {t(held ? "ops.replay.held" : "ops.replay.late")}
       </text>
       {fractions.map((fraction) => (
         <g key={fraction} className="replay-grid">
           <path
             d={`M 48 ${290 - 220 * fraction} H 418 M ${48 + 370 * fraction} 70 V 290`}
           />
-          <text x="40" y={295 - 220 * fraction} textAnchor="end">
+          <text x="29" y={295 - 220 * fraction} textAnchor="end">
             {Math.round(failed * fraction)}
           </text>
-          <text x={48 + 370 * fraction} y="309" textAnchor="middle">
-            {Math.round(late * fraction)}
+          <text x={48 + 370 * fraction} y="325" textAnchor="middle">
+            {Math.round(across * fraction)}
           </text>
         </g>
       ))}
@@ -143,40 +180,69 @@ function ReplayPlot({ results }: { results: ReplaySummary[] }) {
       <text x="62" y="268">
         {t("ops.replay.better")}
       </text>
-      {results.map(({ policy, failed_attempts, late_orders }) => (
-        <g
-          key={policy}
-          className={`replay-parcel replay-${policy}`}
-          transform={`translate(${48 + (370 * late_orders) / late}, ${290 - (220 * failed_attempts) / failed})`}
-        >
-          <rect
-            x="-12"
-            y="-17"
-            width="36"
-            height="30"
-            className="parcel-cardboard"
-          />
-          <rect x="-11" y="-5" width="34" height="5" className="parcel-tape" />
-          {policy === "agent" && (
-            <rect
-              x="29"
-              y="-18"
-              width="62"
-              height="22"
-              className="parcel-nameplate"
-            />
-          )}
-          <text className="parcel-policy" x="32" y="0">
-            {t(`ops.replay.policy.${policy}`)}
-          </text>
-          <text x="32" y="18">
-            {fill(t("ops.replay.point"), {
-              failed: failed_attempts,
-              late: late_orders,
-            })}
-          </text>
-        </g>
+      {results.map((row) => (
+        <ReplayParcel
+          key={row.policy}
+          policy={row.policy}
+          failed={row.failed_attempts}
+          count={row[metric] ?? 0}
+          held={held}
+          x={48 + (370 * (row[metric] ?? 0)) / across}
+          y={290 - (220 * row.failed_attempts) / failed}
+        />
       ))}
     </svg>
+  );
+}
+
+function ReplayParcel({
+  policy,
+  failed,
+  count,
+  held,
+  x,
+  y,
+}: {
+  policy: ReplaySummary["policy"];
+  failed: number;
+  count: number;
+  held: boolean;
+  x: number;
+  y: number;
+}) {
+  const { t } = useLocale();
+  return (
+    <g
+      className={`replay-parcel replay-${policy}`}
+      transform={`translate(${x}, ${y})`}
+    >
+      <rect
+        x="-12"
+        y="-17"
+        width="36"
+        height="30"
+        className="parcel-cardboard"
+      />
+      <rect x="-11" y="-5" width="34" height="5" className="parcel-tape" />
+      {policy === "agent" && (
+        <rect
+          x="29"
+          y="-18"
+          width="62"
+          height="22"
+          className="parcel-nameplate"
+        />
+      )}
+      <text className="parcel-policy" x="32" y="0">
+        {t(`ops.replay.policy.${policy}`)}
+      </text>
+      <text x="32" y="18">
+        {fill(t(held ? "ops.replay.held_point" : "ops.replay.point"), {
+          failed,
+          late: count,
+          held: count,
+        })}
+      </text>
+    </g>
   );
 }
