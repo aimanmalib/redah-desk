@@ -13,7 +13,7 @@ import * as storm from "../../src/playbooks/storm";
 import { at, order, proposal, record } from "./fixtures";
 import promise from "../../config/promise.json";
 import thresholds from "../../config/thresholds.json";
-import { addDays } from "../../src/engine/calendar";
+import { addDays, hourMs } from "../../src/engine/calendar";
 
 let db: ReturnType<typeof openDb>;
 let records: DisruptionRecord[];
@@ -72,11 +72,11 @@ const count = (table: "messages" | "audit_entries") =>
     }
   ).count;
 
-function reply() {
+function reply(time = at, intent = "relocated") {
   db.prepare(
     `INSERT INTO messages (id, order_id, direction, locale, at, intent, place, district, evacuation_centre)
-    VALUES ('reply', ?, 'in', 'ms', ?, 'relocated', 'PPS Klang', 'Klang', 1)`,
-  ).run(order.id, at);
+    VALUES (?, ?, 'in', 'ms', ?, ?, 'PPS Klang', 'Klang', 1)`,
+  ).run(`reply-${time}`, order.id, time, intent);
 }
 
 beforeEach(() => {
@@ -234,6 +234,43 @@ test("an unchanged warning settles the hold when the question times out", async 
   expect(orderById(db, order.id)?.status).toBe("held");
   expect((await runLoop(db, dependencies)).replanned).toBe(0);
   expect(count("messages")).toBe(1);
+});
+
+test.each([0, 1])(
+  "polling ignores a relocation received %i ms after the question deadline",
+  async (offset) => {
+    records = [
+      { ...record, level: "warning", expires_at: "2026-11-19T07:00:00Z" },
+    ];
+    const dependencies = options();
+    await runLoop(db, dependencies);
+    const deadline = Date.parse(at) + promise.buyer_reply_hours * hourMs;
+    setNow(new Date(deadline));
+    await runLoop(db, dependencies);
+    expect(orderById(db, order.id)?.status).toBe("held");
+
+    const late = new Date(deadline + offset);
+    setNow(late);
+    reply(late.toISOString());
+    expect((await runLoop(db, dependencies)).replanned).toBe(0);
+    expect(orderById(db, order.id)?.status).toBe("held");
+    expect(count("audit_entries")).toBe(2);
+    expect(count("messages")).toBe(2);
+  },
+);
+
+test("polling can use a timely danger reply after the deadline despite a late follow-up", async () => {
+  await runLoop(db, options());
+  const deadline = Date.parse(at) + promise.buyer_reply_hours * hourMs;
+  reply(new Date(deadline - 1).toISOString());
+  setNow(new Date(deadline));
+  reply(new Date(deadline).toISOString(), "still_here");
+  records = [
+    { ...record, level: "warning", expires_at: "2026-11-19T07:00:00Z" },
+  ];
+
+  expect((await runLoop(db, options())).replanned).toBe(1);
+  expect(orderById(db, order.id)?.status).toBe("redirected");
 });
 
 test("a renewed record cannot extend a hold beyond the original promise cap", async () => {
