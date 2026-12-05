@@ -112,7 +112,7 @@ deliveries. Every screen's header names the data mode: live or recorded signals,
 
 The team lead set the direction, scope and demo. Codex wrote the product and its verification gate. A supervisor dispatched task cards to parallel Codex sessions in local Git worktrees, ran the gate, and merged green branches.
 
-The [build log](codex-log.md) records **31 cards**, **84 Codex runs**, **53 merge commits**, **291 passing tests** in the latest recorded suite, and **264,000,221 reported tokens** across the day’s eligible local sessions. The lane log recorded 15 runs sent back and 14 numbered retries. The gate log recorded 17 RED results.
+The [build log](codex-log.md) records **31 cards**, **85 Codex runs**, **56 merge commits**, **301 passing tests** in the latest recorded suite, and **6,140,320 tokens** reported by the Codex CLI across lane runs. The lane log recorded 15 runs sent back and 14 numbered retries. The gate log recorded 17 RED results.
 
 Inside Redah, the Codex SDK wrote the first live road-closure playbook from a bulletin. The full suite went green in 97.778 seconds (85/85 tests). The compiler left the playbook disabled for operator approval.
 

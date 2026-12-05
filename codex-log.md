@@ -1,6 +1,6 @@
 # Codex build log
 
-5 December 2026, Malaysia time (UTC+08:00). The snapshot covers records from 10:00 through the lane log captured at 14:25.
+5 December 2026, Malaysia time (UTC+08:00). The snapshot covers records from 10:00 through the lane log captured at 14:31.
 
 The team lead set the direction, scope and demo. A supervisor dispatched cards to local Git worktrees, ran the gate Codex wrote, and merged green branches. The gate checked formatting, types, tests, builds, required files and a clean worktree.
 
@@ -19,10 +19,10 @@ The team lead set the direction, scope and demo. A supervisor dispatched cards t
 | T5 | 10:47 | 14:00 | T5 | Local build laptop |  | `T5` | `b2f8e96` 13:47 | `5f10a63` 10:57<br>`ce9adb7` 11:49<br>`0b10119` 12:04<br>`541be87` 14:04 | 4 | 2 | RED · npm run verify failed. |
 | V | 10:59 | 11:11 | V | Local build laptop |  | `V` | `f889529` 11:08 | `bf679fa` 11:12 | 1 | 0 |  |
 | C | 10:59 | 12:11 | C | Local build laptop |  | `C` | `93121ad` 12:03 | `e578e5a` 11:15<br>`07ed31b` 12:19 | 3 | 0 |  |
-| Q | 10:59 |  | Q | Local build laptop |  | `Q` | `ae1a64e` 14:24 | `407d305` 11:19 | 3 | 0 |  |
+| Q | 10:59 | 14:29 | Q | Local build laptop |  | `Q` | `ae1a64e` 14:24 | `407d305` 11:19<br>`b70d750` 14:31 | 3 | 0 |  |
 | P | 11:04 | 11:29 | P | Local build laptop |  | `P` | `ee6c588` 11:24 | `9ab6828` 11:33 | 2 | 0 |  |
 | H | 11:06 | 13:00 | H | Local build laptop |  | `H` | `61691c6` 12:56 | `0724ad7` 11:17<br>`0f18439` 13:03 | 1 | 0 |  |
-| L | 11:08 | 14:24 | L | Local build laptop |  | `L` | `c81d046` 14:21 | `0931280` 11:22<br>`bd55b9f` 13:34 | 2 | 0 |  |
+| L | 11:08 | 14:24 | L | Local build laptop |  | `L` | `c81d046` 14:21 | `0931280` 11:22<br>`bd55b9f` 13:34<br>`1e4acd7` 14:27 | 2 | 0 |  |
 | T8 | 11:14 | 13:06 | T8 | Local build laptop |  | `T8` | `df6b3ee` 13:03 | `df0548a` 11:23 | 1 | 1 |  |
 | R | 11:22 | 14:03 | R | Local build laptop |  | `R` | `fac3f23` 13:59 | `41d2797` 11:35<br>`c8ecc2c` 14:09 | 10 | 0 |  |
 | U1 | 12:00 | 12:17 | U1 | Local build laptop |  | `U1` | `f5e96f6` 12:13 | `97c0cca` 12:22 | 2 | 1 | RED · npm run verify failed. |
@@ -37,8 +37,8 @@ The team lead set the direction, scope and demo. A supervisor dispatched cards t
 | U10 | 13:37 | 14:17 | U10 | Local build laptop |  | `U10` | `74c8740` 14:13 | `9a5cc3c` 14:03<br>`2677c06` 14:17 | 1 | 0 |  |
 | U11 | 13:37 | 14:01 | U11 | Local build laptop |  | `U11` | `eaa8ff4` 13:58 | `e2b7082` 14:06 | 1 | 2 | RED · npm run verify failed.<br>RED · npm run verify failed. |
 | U12 | 13:37 | 14:18 | U12 | Local build laptop |  | `U12` | `111238b` 14:15 | `a6bf69f` 14:08<br>`a6fdb6e` 14:21 | 1 | 1 | RED · npm run verify failed. |
-| W | 14:23 |  | W | Local build laptop |  | `W` |  |  |  | 0 |  |
-| S | 14:23 |  | S | Local build laptop |  | `S` | `a31aaf6` 14:24 |  | 0 | 1 | RED · Pass an existing card ID to the gate. |
+| W | 14:23 |  | W | Local build laptop |  | `W` | `e4ccdb5` 14:25 |  | 0 | 0 |  |
+| S | 14:23 |  | S | Local build laptop |  | `S` | `a31aaf6` 14:24 | `2a89d04` 14:29 | 0 | 1 | RED · Pass an existing card ID to the gate. |
 
 Start and finish come from the first and last lane attempts. Git supplies commit times and card branch integration times. The merge total excludes merges of main back into a lane. Test files added counts new test paths in the attributed commits, including acceptance files. The suite total below counts individual cases from the latest completed test summary in the gate log.
 
@@ -52,9 +52,9 @@ The chart uses `waited` for two recorded interruptions without a gate verdict (T
 
 | Task cards | Codex runs | Sent back | Merge commits | Tests | Tokens | Retries | RED gate runs | Test files added |
 | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 31 | 84 | 15 | 53 | 291 | 264,000,221 | 14 | 17 | 86 |
+| 31 | 85 | 15 | 56 | 301 | 6,140,320 | 14 | 17 | 86 |
 
-Retries count logged attempts numbered above one. The token total sums the latest cumulative usage reported in each eligible local session, including cached inputs and sessions outside the lane log. The chart carries session token counts matched by worktree and start time.
+Retries count logged attempts numbered above one. Each run’s token count comes from the final Codex CLI usage line in its lane log. The total sums the available CLI counts, and the chart leaves runs without a usage line blank. The earlier figure of 264,000,221 sums cumulative session usage including cached inputs, which count repeated context across turns.
 
 ## Playbook compiler (T6)
 
@@ -69,9 +69,9 @@ Wall-clock starts are from the compiler SDK sessions because SQLite stored the f
 
 ## Models
 
-| Model recorded by Codex | Sessions | Tokens |
+| Model recorded by Codex | Lane runs | Tokens |
 | --- | ---: | ---: |
-| `gpt-6.2-sol` | 93 | 264,000,221 |
+| `gpt-6.2-sol` | 85 | 6,140,320 |
 
 | Runtime role | Configured model |
 | --- | --- |
