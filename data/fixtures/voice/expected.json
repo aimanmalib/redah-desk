@@ -1,0 +1,17 @@
+{
+  "complaint_or_money-ms-1.mp3": {
+    "transcript": "Dah lambat sangat, saya nak refund je.",
+    "reply": "replies/complaint_or_money-ms-1.txt",
+    "sha256": "a99a9a05272a4e8cd9e984d077cececad8dfdc467b66a895fa011b461a764c06"
+  },
+  "relocated-ms-pps.mp3": {
+    "transcript": "Saya dah pindah ke PPS SK Parit Mahang sejak semalam, rumah dah dinaiki air.",
+    "reply": "replies/relocated-ms-pps.txt",
+    "sha256": "e23bebcf65f6692b6a4fe591ffe01c00b51c4cbd8499d8d792fb256565b24e39"
+  },
+  "still_here-ms-1.mp3": {
+    "transcript": "Ya saya masih kat rumah, boleh hantar macam biasa.",
+    "reply": "replies/still_here-ms-1.txt",
+    "sha256": "894bde2cf92dae01523ec306b90ed970db8edcf800bd856112c477b88200fbe8"
+  }
+}

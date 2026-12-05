@@ -1,0 +1,152 @@
+{
+  "note": "Synthetic pickup points written by the team (24 Nov 2026), one per district of the recorded window and of the sample bulletin, so redirect_pickup_point can pass the guard (PRD section 6). Not real businesses.",
+  "points": [
+    {
+      "id": "pp-kerian",
+      "district": "Kerian",
+      "state": "PERAK",
+      "name": "Redah pickup point, Kerian (synthetic)",
+      "synthetic": true
+    },
+    {
+      "id": "pp-larutmatangdanselama",
+      "district": "Larut Matang dan Selama",
+      "state": "PERAK",
+      "name": "Redah pickup point, Larut Matang dan Selama (synthetic)",
+      "synthetic": true
+    },
+    {
+      "id": "pp-manjung",
+      "district": "Manjung",
+      "state": "PERAK",
+      "name": "Redah pickup point, Manjung (synthetic)",
+      "synthetic": true
+    },
+    {
+      "id": "pp-hilirperak",
+      "district": "Hilir Perak",
+      "state": "PERAK",
+      "name": "Redah pickup point, Hilir Perak (synthetic)",
+      "synthetic": true
+    },
+    {
+      "id": "pp-kampar",
+      "district": "Kampar",
+      "state": "PERAK",
+      "name": "Redah pickup point, Kampar (synthetic)",
+      "synthetic": true
+    },
+    {
+      "id": "pp-kualaselangor",
+      "district": "Kuala Selangor",
+      "state": "SELANGOR",
+      "name": "Redah pickup point, Kuala Selangor (synthetic)",
+      "synthetic": true
+    },
+    {
+      "id": "pp-klang",
+      "district": "Klang",
+      "state": "SELANGOR",
+      "name": "Redah pickup point, Klang (synthetic)",
+      "synthetic": true
+    },
+    {
+      "id": "pp-petaling",
+      "district": "Petaling",
+      "state": "SELANGOR",
+      "name": "Redah pickup point, Petaling (synthetic)",
+      "synthetic": true
+    },
+    {
+      "id": "pp-gombak",
+      "district": "Gombak",
+      "state": "SELANGOR",
+      "name": "Redah pickup point, Gombak (synthetic)",
+      "synthetic": true
+    },
+    {
+      "id": "pp-sepang",
+      "district": "Sepang",
+      "state": "SELANGOR",
+      "name": "Redah pickup point, Sepang (synthetic)",
+      "synthetic": true
+    },
+    {
+      "id": "pp-kualalumpur",
+      "district": "Kuala Lumpur",
+      "state": "WILAYAH PERSEKUTUAN KUALA LUMPUR",
+      "name": "Redah pickup point, Kuala Lumpur (synthetic)",
+      "synthetic": true
+    },
+    {
+      "id": "pp-rembau",
+      "district": "Rembau",
+      "state": "NEGERI SEMBILAN",
+      "name": "Redah pickup point, Rembau (synthetic)",
+      "synthetic": true
+    },
+    {
+      "id": "pp-portdickson",
+      "district": "Port Dickson",
+      "state": "NEGERI SEMBILAN",
+      "name": "Redah pickup point, Port Dickson (synthetic)",
+      "synthetic": true
+    },
+    {
+      "id": "pp-alorgajah",
+      "district": "Alor Gajah",
+      "state": "MELAKA",
+      "name": "Redah pickup point, Alor Gajah (synthetic)",
+      "synthetic": true
+    },
+    {
+      "id": "pp-tangkak",
+      "district": "Tangkak",
+      "state": "JOHOR",
+      "name": "Redah pickup point, Tangkak (synthetic)",
+      "synthetic": true
+    },
+    {
+      "id": "pp-batupahat",
+      "district": "Batu Pahat",
+      "state": "JOHOR",
+      "name": "Redah pickup point, Batu Pahat (synthetic)",
+      "synthetic": true
+    },
+    {
+      "id": "pp-jasin",
+      "district": "Jasin",
+      "state": "MELAKA",
+      "name": "Redah pickup point, Jasin (synthetic)",
+      "synthetic": true
+    },
+    {
+      "id": "pp-jeli",
+      "district": "Jeli",
+      "state": "KELANTAN",
+      "name": "Redah pickup point, Jeli (synthetic)",
+      "synthetic": true
+    },
+    {
+      "id": "pp-tanahmerah",
+      "district": "Tanah Merah",
+      "state": "KELANTAN",
+      "name": "Redah pickup point, Tanah Merah (synthetic)",
+      "synthetic": true
+    },
+    {
+      "id": "pp-kualakrai",
+      "district": "Kuala Krai",
+      "state": "KELANTAN",
+      "name": "Redah pickup point, Kuala Krai (synthetic)",
+      "synthetic": true
+    },
+    {
+      "id": "pp-huluperak",
+      "district": "Hulu Perak",
+      "state": "PERAK",
+      "name": "Redah pickup point, Hulu Perak (synthetic)",
+      "synthetic": true
+    }
+  ]
+}

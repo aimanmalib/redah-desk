@@ -1,0 +1,9 @@
+{
+  "orders": 2000,
+  "sellers": 40,
+  "dispatch_days": 3,
+  "promise_min_days": 2,
+  "promise_max_days": 5,
+  "ms_share": 0.7,
+  "in_transit_share": 0.1
+}

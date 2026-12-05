@@ -1,0 +1,288 @@
+
+
+
+<style>
+/* ekon
+.responstable {
+	font-size: 11.4px;
+	margin: 1em 0;
+	width: 100%;
+	background: #FFF;
+	color: #024457;
+	border-radius: 10px;
+	border: 1px solid #167F92;
+	overflow: hidden;
+  margin: 0px;
+  } */
+  #normaltable1 tr {
+	border-top: 1px solid #167F92;
+	border-bottom: 1px solid #167F92;
+  }
+  #normaltable1 tr:nth-child(odd) {
+	background-color: #EAF3F3;
+  }
+  #normaltable1 th {
+	border: 1px solid;
+	color: #FFF;
+  font-size: 14.2px;
+  text-align: center;
+  padding: 5px;
+  }
+#normaltable1 td{
+  text-align: center;
+  font-size: 14px;
+  border: 1px solid #a6a6a6;
+}
+  #normaltable2 tr {
+	border-top: 1px solid #167F92;
+	border-bottom: 1px solid #167F92;
+  }
+  #normaltable2 tr:nth-child(odd) {
+	background-color: #EAF3F3;
+  }
+  #normaltable2 th {
+	border: 1px solid;
+	color: #FFF;
+  font-size: 14.2px;
+  text-align: center;
+  padding: 5px;
+  }
+  #normaltable2 td{
+  text-align: center;
+  font-size: 14px;
+  border: 1px solid #a6a6a6;
+}
+#normal{
+  background-color: #008000;
+  color: black;
+  font-weight: bold;
+}
+#alert{
+  background-color: #ffff00;
+  color: black;
+  font-weight: bold;
+}
+#warning{
+  background-color: #ffa500;
+  color: black;
+  font-weight: bold;
+}
+#danger{
+  background-color: #ff0000;
+  color: white;
+  font-weight: bold;
+}
+#district1{
+	cursor:pointer;
+  color:#4d79ff;
+}
+.box{
+  width: 450px;
+   height: 80px;
+   border: ridge;
+   float: right;
+  padding: 10px;
+  box-shadow: 4px 4px #888888;
+  margin-bottom: 10px;
+}
+.horiz > li {
+  display: inline;
+  padding-right: 20px;
+}
+.legend {
+  vertical-align:top;
+  padding-left:15px;
+  list-style: none;
+  float: right;
+}
+#wl{
+  color: black;
+  text-decoration: underline;
+}
+#wldanger{
+  color: white;
+  text-decoration: underline;
+}
+
+</style>
+
+
+      <div class='custyle' style='overflow: auto;'>
+      <table class='normaltable-fluid' border='1' id='normaltable1'>
+      <thead>
+  		<tr>
+    <tr>
+    <th rowspan = '2' style='background-color: #2d7fc7;'>No.</th><th rowspan = '2' style='background-color: #2d7fc7;'>Station ID</th><th rowspan = '2' style='background-color: #2d7fc7; width: 15%;'>Station Name</th>
+    <th rowspan = '2' style='background-color: #2d7fc7;'>District</th>
+    <th rowspan = '2' style='background-color: #2d7fc7;'>Main Basin</th>
+    <th rowspan = '2' style='background-color: #2d7fc7;'>Sub River Basin</th>
+    <th rowspan = '2' style='background-color: #2d7fc7;'>Last Updated</th>
+    <th rowspan = '2' style='background-color: #2d7fc7;'>Water Level (m)<br>(Graph)</th>
+    <th colspan = '4' class='text-center' style='background-color: #2d7fc7;'>Threshold</th>
+    </tr>
+    <tr>
+    <th style='background-color: #2d7fc7;'>Normal	</th>
+    <th id='alert' style='color:black;'>Alert</th>
+    <th id='warning' style='color:black;'>Warning</th>
+    <th id='danger' style='color:black;'>Danger</th>
+		</tr>
+    </thead>
+    <tbody>
+
+    </tr><tr  class='item'><td data-th='No'>1</td><td data-th='Station ID'></td><td data-th='Station Name'>Sg. Petani di Kg. Bkt Belah (F2)</td><td data-th='District'>Kuala Muda</td><td data-th='Main Basin (mm)'>Sungai Merbok</td><td data-th='Sub River Basin (mm)'>Sg. Merbok</td><td data-th='Last Update'>17/11/2026 10:30</td><td data-th='wl'>
+          <a href='/index.php/wl-graph/?stationid=27327' id='wl' target='_blank'>
+          1.25</a></td><td data-th='Normal'>0.90</td><td data-th='Alert'>1.70</td><td data-th='Warning'>1.90</td><td data-th='Danger'>2.10</td></tr><tr  class='item'><td data-th='No'>2</td><td data-th='Station ID'>0020471WL</td><td data-th='Station Name'>Sg. Janing di Kg. Labi (F2)</td><td data-th='District'>Padang Terap</td><td data-th='Main Basin (mm)'>Sungai Kedah</td><td data-th='Sub River Basin (mm)'>Sg. Janing</td><td data-th='Last Update'>17/11/2026 11:00</td><td data-th='wl'>
+          <a href='/index.php/wl-graph/?stationid=27328' id='wl' target='_blank'>
+          24.60</a></td><td data-th='Normal'>23.00</td><td data-th='Alert'>25.70</td><td data-th='Warning'>26.00</td><td data-th='Danger'>26.30</td></tr><tr  class='item'><td data-th='No'>3</td><td data-th='Station ID'>0020481WL</td><td data-th='Station Name'>Sg. Perik di Kg Perik (F2)</td><td data-th='District'>Padang Terap</td><td data-th='Main Basin (mm)'>Sungai Kedah</td><td data-th='Sub River Basin (mm)'>Sg. Kedah</td><td data-th='Last Update'>17/11/2026 11:00</td><td data-th='wl'>
+          <a href='/index.php/wl-graph/?stationid=27330' id='wl' target='_blank'>
+          11.18</a></td><td data-th='Normal'>12.00</td><td data-th='Alert'>13.00</td><td data-th='Warning'>13.50</td><td data-th='Danger'>14.20</td></tr><tr  class='item'><td data-th='No'>4</td><td data-th='Station ID'>0020401WL</td><td data-th='Station Name'>Sg. Sintok di UUM Sintok (F2)</td><td data-th='District'>Kubang Pasu</td><td data-th='Main Basin (mm)'>Sungai Kedah</td><td data-th='Sub River Basin (mm)'>Sg. Kedah</td><td data-th='Last Update'>17/11/2026 11:00</td><td data-th='wl'>
+          <a href='/index.php/wl-graph/?stationid=27343' id='wl' target='_blank'>
+          41.64</a></td><td data-th='Normal'>42.00</td><td data-th='Alert'>44.00</td><td data-th='Warning'>44.15</td><td data-th='Danger'>44.50</td></tr><tr  class='item'><td data-th='No'>5</td><td data-th='Station ID'></td><td data-th='Station Name'>Sg. Ketil di Felda Teloi Kanan (F2)</td><td data-th='District'>Baling</td><td data-th='Main Basin (mm)'>Sungai Muda</td><td data-th='Sub River Basin (mm)'>Sg. Ketil</td><td data-th='Last Update'>17/11/2026 11:00</td><td data-th='wl'>
+          <a href='/index.php/wl-graph/?stationid=27345' id='wl' target='_blank'>
+          11.56</a></td><td data-th='Normal'>11.00</td><td data-th='Alert'>12.74</td><td data-th='Warning'>13.04</td><td data-th='Danger'>13.34</td></tr><tr  class='item'><td data-th='No'>6</td><td data-th='Station ID'>0050351WL</td><td data-th='Station Name'>Sg. Ketil di Kg. Baru (F2)</td><td data-th='District'>Baling</td><td data-th='Main Basin (mm)'>Sungai Muda</td><td data-th='Sub River Basin (mm)'>Sg. Ketil</td><td data-th='Last Update'>17/11/2026 11:00</td><td data-th='wl'>
+          <a href='/index.php/wl-graph/?stationid=27346' id='wl' target='_blank'>
+          81.16</a></td><td data-th='Normal'>81.50</td><td data-th='Alert'>82.20</td><td data-th='Warning'>82.80</td><td data-th='Danger'>83.20</td></tr><tr  class='item'><td data-th='No'>7</td><td data-th='Station ID'>0050321WL</td><td data-th='Station Name'>Sg. Sedim di Kg. Sedim (F2)</td><td data-th='District'>Baling</td><td data-th='Main Basin (mm)'>Sungai Muda</td><td data-th='Sub River Basin (mm)'>Sg. Muda</td><td data-th='Last Update'>17/11/2026 11:00</td><td data-th='wl'>
+          <a href='/index.php/wl-graph/?stationid=27347' id='wl' target='_blank'>
+          33.92</a></td><td data-th='Normal'>33.50</td><td data-th='Alert'>35.00</td><td data-th='Warning'>35.75</td><td data-th='Danger'>36.50</td></tr><tr  class='item'><td data-th='No'>8</td><td data-th='Station ID'>0050551WL</td><td data-th='Station Name'>Sg. Ketil di Kg. Padang Pulai (F2)</td><td data-th='District'>Baling</td><td data-th='Main Basin (mm)'>Sungai Muda</td><td data-th='Sub River Basin (mm)'>Sg. Ketil</td><td data-th='Last Update'>17/11/2026 11:00</td><td data-th='wl'>
+          <a href='/index.php/wl-graph/?stationid=27348' id='wl' target='_blank'>
+          11.20</a></td><td data-th='Normal'>13.50</td><td data-th='Alert'>15.50</td><td data-th='Warning'>15.80</td><td data-th='Danger'>16.50</td></tr><tr  class='item'><td data-th='No'>9</td><td data-th='Station ID'></td><td data-th='Station Name'>Sg. Padang Terap di Wang Tepus (F2)</td><td data-th='District'>Kubang Pasu</td><td data-th='Main Basin (mm)'>Sungai Kedah</td><td data-th='Sub River Basin (mm)'>Sg. Padang Terap</td><td data-th='Last Update'>17/11/2026 11:00</td><td data-th='wl'>
+          <a href='/index.php/wl-graph/?stationid=27353' id='wl' target='_blank'>
+          8.12</a></td><td data-th='Normal'>8.00</td><td data-th='Alert'>9.50</td><td data-th='Warning'>9.80</td><td data-th='Danger'>10.10</td></tr><tr  class='item'><td data-th='No'>10</td><td data-th='Station ID'></td><td data-th='Station Name'>Sg. Melaka di Padang Matsirat (F2)</td><td data-th='District'>Langkawi</td><td data-th='Main Basin (mm)'>Sungai Melaka (Kedah)</td><td data-th='Sub River Basin (mm)'>Sg. Melaka</td><td data-th='Last Update'>17/11/2026 11:00</td><td data-th='wl'>
+          <a href='/index.php/wl-graph/?stationid=27357' id='wl' target='_blank'>
+          2.88</a></td><td data-th='Normal'>2.90</td><td data-th='Alert'>3.10</td><td data-th='Warning'>3.30</td><td data-th='Danger'>3.50</td></tr><tr  class='item'><td data-th='No'>11</td><td data-th='Station ID'>1900181WL</td><td data-th='Station Name'>Sg. Kuah di Kuah (F2)</td><td data-th='District'>Langkawi</td><td data-th='Main Basin (mm)'>Sungai Kuah</td><td data-th='Sub River Basin (mm)'>Sg. Kuah</td><td data-th='Last Update'>17/11/2026 11:00</td><td data-th='wl'>
+          <a href='/index.php/wl-graph/?stationid=27358' id='wl' target='_blank'>
+          -0.37</a></td><td data-th='Normal'>1.50</td><td data-th='Alert'>2.00</td><td data-th='Warning'>2.20</td><td data-th='Danger'>2.50</td></tr><tr  class='item'><td data-th='No'>12</td><td data-th='Station ID'>0020541WL</td><td data-th='Station Name'>Sg. Laka di Kg. Padang Pasir (F2)</td><td data-th='District'>Kubang Pasu</td><td data-th='Main Basin (mm)'>Sungai Kedah</td><td data-th='Sub River Basin (mm)'>Sg. Kedah</td><td data-th='Last Update'>17/11/2026 11:00</td><td data-th='wl'>
+          <a href='/index.php/wl-graph/?stationid=27359' id='wl' target='_blank'>
+          19.60</a></td><td data-th='Normal'>18.50</td><td data-th='Alert'>21.40</td><td data-th='Warning'>21.70</td><td data-th='Danger'>22.00</td></tr><tr  class='item'><td data-th='No'>13</td><td data-th='Station ID'>0020491WL</td><td data-th='Station Name'>Sg. Sari di Kilang Gula Pdg Terap (F2)</td><td data-th='District'>Padang Terap</td><td data-th='Main Basin (mm)'>Sungai Kedah</td><td data-th='Sub River Basin (mm)'>Sg. Sari</td><td data-th='Last Update'>17/11/2026 11:00</td><td data-th='wl'>
+          <a href='/index.php/wl-graph/?stationid=27361' id='wl' target='_blank'>
+          25.23</a></td><td data-th='Normal'>25.00</td><td data-th='Alert'>27.00</td><td data-th='Warning'>27.50</td><td data-th='Danger'>28.50</td></tr><tr  class='item'><td data-th='No'>14</td><td data-th='Station ID'>0020411WL</td><td data-th='Station Name'>Sg. Ketil di Jambatan Syed Omar (F2)</td><td data-th='District'>Kuala Muda</td><td data-th='Main Basin (mm)'>Sungai Muda</td><td data-th='Sub River Basin (mm)'>Sg. Ketil</td><td data-th='Last Update'>17/11/2026 11:00</td><td data-th='wl'>
+          <a href='/index.php/wl-graph/?stationid=27362' id='wl' target='_blank'>
+          7.47</a></td><td data-th='Normal'>8.00</td><td data-th='Alert'>12.10</td><td data-th='Warning'>12.40</td><td data-th='Danger'>13.10</td></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr><tr  class='item'><td data-th='No'>15</td><td data-th='Station ID'>0090401WL</td><td data-th='Station Name'>Sg. Jarak di Kg. Permatang Durian (F2)</td><td data-th='District'>Kulim</td><td data-th='Main Basin (mm)'>Sungai Perai (Kedah)</td><td data-th='Sub River Basin (mm)'>Sg. Perai</td><td data-th='Last Update'>17/11/2026 11:00</td><td data-th='wl'>
+          <a href='/index.php/wl-graph/?stationid=27719' id='wl' target='_blank'>
+          1.49</a></td><td data-th='Normal'>4.00</td><td data-th='Alert'>5.20</td><td data-th='Warning'>5.50</td><td data-th='Danger'>5.84</td></tr><tr  class='item'><td data-th='No'>16</td><td data-th='Station ID'></td><td data-th='Station Name'>Sg. Kob di Kg. Baru (F2)</td><td data-th='District'>Kulim</td><td data-th='Main Basin (mm)'>Sungai Muda</td><td data-th='Sub River Basin (mm)'>Sg.Muda Kedah Sub-basin</td><td data-th='Last Update'>17/11/2026 11:00</td><td data-th='wl'>
+          <a href='/index.php/wl-graph/?stationid=27720' id='wl' target='_blank'>
+          35.51</a></td><td data-th='Normal'>35.00</td><td data-th='Alert'>36.01</td><td data-th='Warning'>36.31</td><td data-th='Danger'>36.61</td></tr><tr  class='item'><td data-th='No'>17</td><td data-th='Station ID'>0050401WL</td><td data-th='Station Name'>Sg. Wang Pinang (F2)</td><td data-th='District'>Kulim</td><td data-th='Main Basin (mm)'>Sungai Perai (Kedah)</td><td data-th='Sub River Basin (mm)'>Sg. Wang Pinang</td><td data-th='Last Update'>17/11/2026 11:00</td><td data-th='wl'>
+          <a href='/index.php/wl-graph/?stationid=27724' id='wl' target='_blank'>
+          26.24</a></td><td data-th='Normal'>24.00</td><td data-th='Alert'>28.40</td><td data-th='Warning'>28.70</td><td data-th='Danger'>29.00</td></tr><tr  class='item'><td data-th='No'>18</td><td data-th='Station ID'></td><td data-th='Station Name'>TCG Sg. Kuala Muda (F2)</td><td data-th='District'>Kuala Muda</td><td data-th='Main Basin (mm)'>Sungai Muda</td><td data-th='Sub River Basin (mm)'>Sg. Muda</td><td data-th='Last Update'>17/11/2026 11:00</td><td data-th='wl'>
+          <a href='/index.php/wl-graph/?stationid=27728' id='wl' target='_blank'>
+          0.18</a></td><td data-th='Normal'>0.10</td><td data-th='Alert'>1.44</td><td data-th='Warning'>1.74</td><td data-th='Danger'>2.04</td></tr><tr  class='item'><td data-th='No'>19</td><td data-th='Station ID'></td><td data-th='Station Name'>Sg. Merbok di Tanjung Dawai (F2)</td><td data-th='District'>Kuala Muda</td><td data-th='Main Basin (mm)'>Sungai Muda</td><td data-th='Sub River Basin (mm)'>Sg.Muda Kedah Sub-basin</td><td data-th='Last Update'>17/11/2026 11:00</td><td data-th='wl'>
+          <a href='/index.php/wl-graph/?stationid=27729' id='wl' target='_blank'>
+          0.22</a></td><td data-th='Normal'>0.20</td><td data-th='Alert'>1.30</td><td data-th='Warning'>1.60</td><td data-th='Danger'>1.90</td></tr><tr  class='item'><td data-th='No'>20</td><td data-th='Station ID'>0050541WL</td><td data-th='Station Name'>Sg. Muda di Titi Nami (F2)</td><td data-th='District'>Sik</td><td data-th='Main Basin (mm)'>Sungai Muda</td><td data-th='Sub River Basin (mm)'>Sg. Muda</td><td data-th='Last Update'>17/11/2026 11:00</td><td data-th='wl'>
+          <a href='/index.php/wl-graph/?stationid=27737' id='wl' target='_blank'>
+          54.47</a></td><td data-th='Normal'>54.00</td><td data-th='Alert'>56.50</td><td data-th='Warning'>57.00</td><td data-th='Danger'>57.50</td></tr><tr  class='item'><td data-th='No'>21</td><td data-th='Station ID'>1900211WL</td><td data-th='Station Name'>Sg. Melaka di Jambatan Sg. Melaka (F2)</td><td data-th='District'>Langkawi</td><td data-th='Main Basin (mm)'>Sungai Melaka (Kedah)</td><td data-th='Sub River Basin (mm)'>Sg. Melaka</td><td data-th='Last Update'>17/11/2026 11:00</td><td data-th='wl'>
+          <a href='/index.php/wl-graph/?stationid=27761' id='wl' target='_blank'>
+          -0.86</a></td><td data-th='Normal'>-0.40</td><td data-th='Alert'>1.80</td><td data-th='Warning'>2.00</td><td data-th='Danger'>2.30</td></tr></tr><tr  class='item'><td data-th='No'>22</td><td data-th='Station ID'>0020441WL</td><td data-th='Station Name'>Sg. Pendang di Pekan Pendang (F2)</td><td data-th='District'>Pendang</td><td data-th='Main Basin (mm)'>Sungai Kedah</td><td data-th='Sub River Basin (mm)'>Sg. Kedah</td><td data-th='Last Update'>17/11/2026 11:00</td><td data-th='wl'>
+          <a href='/index.php/wl-graph/?stationid=27811' id='wl' target='_blank'>
+          2.27</a></td><td data-th='Normal'>1.80</td><td data-th='Alert'>2.60</td><td data-th='Warning'>3.10</td><td data-th='Danger'>3.30</td></tr><tr  class='item'><td data-th='No'>23</td><td data-th='Station ID'>0050481WL</td><td data-th='Station Name'>Sg. Melaka di Bukit Kemboja (F2)</td><td data-th='District'>Langkawi</td><td data-th='Main Basin (mm)'>Sungai Melaka (Kedah)</td><td data-th='Sub River Basin (mm)'>Sg. Melaka</td><td data-th='Last Update'>17/11/2026 11:00</td><td data-th='wl'>
+          <a href='/index.php/wl-graph/?stationid=27819' id='wl' target='_blank'>
+          6.89</a></td><td data-th='Normal'>6.00</td><td data-th='Alert'>7.86</td><td data-th='Warning'>8.16</td><td data-th='Danger'>8.46</td></tr></tr></tr></tr></tr></tr></tr></tr><tr  class='item'><td data-th='No'>24</td><td data-th='Station ID'>0020611WL</td><td data-th='Station Name'>Sg. Kedah di Ampang Jajar MADA (F2)</td><td data-th='District'>Kota Setar</td><td data-th='Main Basin (mm)'>Sungai Kedah</td><td data-th='Sub River Basin (mm)'>Sg. Kedah</td><td data-th='Last Update'>17/11/2026 11:00</td><td data-th='wl'>
+          <a href='/index.php/wl-graph/?stationid=28137' id='wl' target='_blank'>
+          0.01</a></td><td data-th='Normal'>-0.50</td><td data-th='Alert'>1.70</td><td data-th='Warning'>1.90</td><td data-th='Danger'>2.10</td></tr><tr  class='item'><td data-th='No'>25</td><td data-th='Station ID'>0040071WL</td><td data-th='Station Name'>Sg. Singkir di Kg. Singkir Genting (F2)</td><td data-th='District'>Yan</td><td data-th='Main Basin (mm)'>Sungai Singkir</td><td data-th='Sub River Basin (mm)'>Sg. Singkir</td><td data-th='Last Update'>17/11/2026 11:00</td><td data-th='wl'>
+          <a href='/index.php/wl-graph/?stationid=28155' id='wl' target='_blank'>
+          6.25</a></td><td data-th='Normal'>6.00</td><td data-th='Alert'>7.80</td><td data-th='Warning'>8.10</td><td data-th='Danger'>8.50</td></tr><tr  class='item'><td data-th='No'>26</td><td data-th='Station ID'></td><td data-th='Station Name'>Sg. Nawa di Kg. Pokok Sena Lama (F2)</td><td data-th='District'>Pokok Sena</td><td data-th='Main Basin (mm)'>Sungai Kedah</td><td data-th='Sub River Basin (mm)'>Sg. Nawa</td><td data-th='Last Update'>17/11/2026 11:00</td><td data-th='wl'>
+          <a href='/index.php/wl-graph/?stationid=28309' id='wl' target='_blank'>
+          8.21</a></td><td data-th='Normal'>9.00</td><td data-th='Alert'>10.50</td><td data-th='Warning'>10.70</td><td data-th='Danger'>11.00</td></tr></tr><tr  class='item'><td data-th='No'>27</td><td data-th='Station ID'></td><td data-th='Station Name'>Sg. Tiak at Kg. Tiak (SIDES)</td><td data-th='District'>Baling</td><td data-th='Main Basin (mm)'>Sungai Muda</td><td data-th='Sub River Basin (mm)'>Sg. Kupang</td><td data-th='Last Update'>17/11/2026 10:45</td><td data-th='wl'>
+          <a href='/index.php/wl-graph/?stationid=28505' id='wl' target='_blank'>
+          54.99</a></td><td data-th='Normal'>-</td><td data-th='Alert'>-</td><td data-th='Warning'>-</td><td data-th='Danger'>-</td></tr></tr></tr></tr></tr><tr  class='item'><td data-th='No'>28</td><td data-th='Station ID'>0050381WL</td><td data-th='Station Name'>Sg. Muda di Ladang Victoria (F2)</td><td data-th='District'>Kulim</td><td data-th='Main Basin (mm)'>Sungai Muda</td><td data-th='Sub River Basin (mm)'>Sg. Muda</td><td data-th='Last Update'>17/11/2026 11:00</td><td data-th='wl'>
+          <a href='/index.php/wl-graph/?stationid=28689' id='wl' target='_blank'>
+          3.98</a></td><td data-th='Normal'>3.14</td><td data-th='Alert'>6.00</td><td data-th='Warning'>7.80</td><td data-th='Danger'>7.98</td></tr></tr><tr  class='item'><td data-th='No'>29</td><td data-th='Station ID'>0040081WL</td><td data-th='Station Name'>Sg. Gurun Diversion di Titi Teras (F2)</td><td data-th='District'>Yan</td><td data-th='Main Basin (mm)'>Sungai Udang</td><td data-th='Sub River Basin (mm)'>Sg. Udang (KDH)</td><td data-th='Last Update'>16/11/2026 15:45</td><td data-th='wl'>
+          <a href='/index.php/wl-graph/?stationid=28295' id='wl' target='_blank'>
+          2.77</a></td><td data-th='Normal'>2.55</td><td data-th='Alert'>2.98</td><td data-th='Warning'>3.28</td><td data-th='Danger'>3.58</td></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr><tr  class='item'><td data-th='No'>30</td><td data-th='Station ID'>6204480</td><td data-th='Station Name'>Sg. Bata di Kg. Bata</td><td data-th='District'>Kubang Pasu</td><td data-th='Main Basin (mm)'>Sungai Kedah</td><td data-th='Sub River Basin (mm)'>Sg. Bata</td><td data-th='Last Update'>17/11/2026 10:00</td><td data-th='wl'>
+          <a href='/index.php/wl-graph/?stationid=6204180_' id='wl' target='_blank'>
+          8.17</a></td><td data-th='Normal'>6.50</td><td data-th='Alert'>8.53</td><td data-th='Warning'>8.83</td><td data-th='Danger'>9.14</td></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr><tr  class='item'><td data-th='No'>31</td><td data-th='Station ID'>6204401</td><td data-th='Station Name'>Sg. Padang Terap di Kepala Batas</td><td data-th='District'>Kubang Pasu</td><td data-th='Main Basin (mm)'>Sungai Kedah</td><td data-th='Sub River Basin (mm)'>Sg. Padang Terap</td><td data-th='Last Update'>17/11/2026 10:00</td><td data-th='wl'>
+          <a href='/index.php/wl-graph/?stationid=6204004_' id='wl' target='_blank'>
+          2.47</a></td><td data-th='Normal'>1.50</td><td data-th='Alert'>3.50</td><td data-th='Warning'>3.59</td><td data-th='Danger'>3.80</td></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr><tr  class='item'><td data-th='No'>32</td><td data-th='Station ID'>6106480</td><td data-th='Station Name'>Sg. Naka di Naka</td><td data-th='District'>Padang Terap</td><td data-th='Main Basin (mm)'>Sungai Kedah</td><td data-th='Sub River Basin (mm)'>Sg. Naka</td><td data-th='Last Update'>17/11/2026 10:00</td><td data-th='wl'>
+          <a href='/index.php/wl-graph/?stationid=6106180_' id='wl' target='_blank'>
+          28.10</a></td><td data-th='Normal'>27.00</td><td data-th='Alert'>32.00</td><td data-th='Warning'>32.50</td><td data-th='Danger'>33.00</td></tr></tr></tr></tr></tr><tr  class='item'><td data-th='No'>33</td><td data-th='Station ID'>6205480</td><td data-th='Station Name'>Sg. Padang Terap di Kuala Nerang (F2)</td><td data-th='District'>Padang Terap</td><td data-th='Main Basin (mm)'>Sungai Kedah</td><td data-th='Sub River Basin (mm)'>Sg. Padang Terap</td><td data-th='Last Update'>17/11/2026 11:00</td><td data-th='wl'>
+          <a href='/index.php/wl-graph/?stationid=6205180_' id='wl' target='_blank'>
+          13.01</a></td><td data-th='Normal'>12.00</td><td data-th='Alert'>14.61</td><td data-th='Warning'>14.91</td><td data-th='Danger'>15.21</td></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr><tr  class='item'><td data-th='No'>34</td><td data-th='Station ID'>No Data</td><td data-th='Station Name'>Sg. Anak Bukit di Taman Aman</td><td data-th='District'>Kota Setar</td><td data-th='Main Basin (mm)'>Sungai Kedah</td><td data-th='Sub River Basin (mm)'>Sg. Anak Bukit</td><td data-th='Last Update'>17/11/2026 10:00</td><td data-th='wl'>
+          <a href='/index.php/wl-graph/?stationid=26048' id='wl' target='_blank'>
+          1.11</a></td><td data-th='Normal'>1.50</td><td data-th='Alert'>2.00</td><td data-th='Warning'>2.30</td><td data-th='Danger'>2.60</td></tr></tr><tr  class='item'><td data-th='No'>35</td><td data-th='Station ID'>MADA0120</td><td data-th='Station Name'>Sg. Kedah di Jambatan Lebuhraya</td><td data-th='District'>Kota Setar</td><td data-th='Main Basin (mm)'>Sungai Kedah</td><td data-th='Sub River Basin (mm)'>Sg. Kedah</td><td data-th='Last Update'>17/11/2026 10:00</td><td data-th='wl'>
+          <a href='/index.php/wl-graph/?stationid=26168' id='wl' target='_blank'>
+          1.18</a></td><td data-th='Normal'>1.30</td><td data-th='Alert'>1.50</td><td data-th='Warning'>1.80</td><td data-th='Danger'>2.10</td></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr><tr  class='item'><td data-th='No'>36</td><td data-th='Station ID'>5905480</td><td data-th='Station Name'>Sg. Pendang di Pondok Chegar</td><td data-th='District'>Pendang</td><td data-th='Main Basin (mm)'>Sungai Kedah</td><td data-th='Sub River Basin (mm)'>Sg. Pendang</td><td data-th='Last Update'>17/11/2026 09:00</td><td data-th='wl'>
+          <a href='/index.php/wl-graph/?stationid=5905181_' id='wl' target='_blank'>
+          3.29</a></td><td data-th='Normal'>16.50</td><td data-th='Alert'>19.00</td><td data-th='Warning'>19.30</td><td data-th='Danger'>20.00</td></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr><tr  class='item'><td data-th='No'>37</td><td data-th='Station ID'>5606410</td><td data-th='Station Name'>Sg. Muda di Jambatan Syed Omar</td><td data-th='District'>Kuala Muda</td><td data-th='Main Basin (mm)'>Sungai Muda</td><td data-th='Sub River Basin (mm)'>Sg. Muda</td><td data-th='Last Update'>17/11/2026 10:45</td><td data-th='wl'>
+          <a href='/index.php/wl-graph/?stationid=5606076_' id='wl' target='_blank'>
+          7.85</a></td><td data-th='Normal'>8.00</td><td data-th='Alert'>12.10</td><td data-th='Warning'>12.40</td><td data-th='Danger'>13.10</td></tr></tr></tr><tr  class='item'><td data-th='No'>38</td><td data-th='Station ID'>MADA0134</td><td data-th='Station Name'>Sg. Gurun di Kg. Perupok</td><td data-th='District'>Yan</td><td data-th='Main Basin (mm)'>Sungai Udang</td><td data-th='Sub River Basin (mm)'>Sg. Gurun</td><td data-th='Last Update'>16/11/2026 23:00</td><td data-th='wl'>
+          <a href='/index.php/wl-graph/?stationid=26171' id='wl' target='_blank'>
+          2.44</a></td><td data-th='Normal'>1.20</td><td data-th='Alert'>3.00</td><td data-th='Warning'>3.25</td><td data-th='Danger'>3.50</td></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr><tr  class='item'><td data-th='No'>39</td><td data-th='Station ID'></td><td data-th='Station Name'>Sg. Tanjung Pauh di Terusan Utara MADA di Jitra (F</td><td data-th='District'>Kubang Pasu</td><td data-th='Main Basin (mm)'>Sungai Kedah</td><td data-th='Sub River Basin (mm)'>Sg. Tanjung Pauh</td><td data-th='Last Update'>17/11/2026 11:00</td><td data-th='wl'>
+          <a href='/index.php/wl-graph/?stationid=27274' id='wl' target='_blank'>
+          6.34</a></td><td data-th='Normal'>5.00</td><td data-th='Alert'>6.90</td><td data-th='Warning'>7.20</td><td data-th='Danger'>7.50</td></tr></tr></tr><tr  class='item'><td data-th='No'>40</td><td data-th='Station ID'>0020461WL</td><td data-th='Station Name'>Sg. Badak di Akademi Binaan Malaysia (ABM) (F2)</td><td data-th='District'>Kubang Pasu</td><td data-th='Main Basin (mm)'>Sungai Kedah</td><td data-th='Sub River Basin (mm)'>Sg. Badak</td><td data-th='Last Update'>17/11/2026 11:00</td><td data-th='wl'>
+          <a href='/index.php/wl-graph/?stationid=27299' id='wl' target='_blank'>
+          65.09</a></td><td data-th='Normal'>64.00</td><td data-th='Alert'>65.80</td><td data-th='Warning'>66.00</td><td data-th='Danger'>67.00</td></tr></tr><tr  class='item'><td data-th='No'>41</td><td data-th='Station ID'></td><td data-th='Station Name'>Sg. Pedu di Jambatan Bukit Buloh (F2)</td><td data-th='District'>Padang Terap</td><td data-th='Main Basin (mm)'>Sungai Kedah</td><td data-th='Sub River Basin (mm)'>Sg. Pedu</td><td data-th='Last Update'>17/11/2026 11:00</td><td data-th='wl'>
+          <a href='/index.php/wl-graph/?stationid=27278' id='wl' target='_blank'>
+          17.60</a></td><td data-th='Normal'>16.50</td><td data-th='Alert'>19.70</td><td data-th='Warning'>21.00</td><td data-th='Danger'>21.30</td></tr><tr  class='item'><td data-th='No'>42</td><td data-th='Station ID'></td><td data-th='Station Name'>Sg. Durian Burung di Kota Putra (F2)</td><td data-th='District'>Padang Terap</td><td data-th='Main Basin (mm)'>Sungai Kedah</td><td data-th='Sub River Basin (mm)'>Sg. Durian Burung</td><td data-th='Last Update'>17/11/2026 11:00</td><td data-th='wl'>
+          <a href='/index.php/wl-graph/?stationid=27277' id='wl' target='_blank'>
+          82.14</a></td><td data-th='Normal'>80.00</td><td data-th='Alert'>85.00</td><td data-th='Warning'>89.00</td><td data-th='Danger'>90.00</td></tr></tr><tr  class='item'><td data-th='No'>43</td><td data-th='Station ID'>0020431WL</td><td data-th='Station Name'>Sg. Padang Sanai di Padang Sanai (F2)</td><td data-th='District'>Padang Terap</td><td data-th='Main Basin (mm)'>Sungai Kedah</td><td data-th='Sub River Basin (mm)'>Sg. Padang Sanai</td><td data-th='Last Update'>17/11/2026 11:00</td><td data-th='wl'>
+          <a href='/index.php/wl-graph/?stationid=27306' id='wl' target='_blank'>
+          30.07</a></td><td data-th='Normal'>29.00</td><td data-th='Alert'>32.10</td><td data-th='Warning'>32.40</td><td data-th='Danger'>32.70</td></tr></tr><tr  class='item'><td data-th='No'>44</td><td data-th='Station ID'></td><td data-th='Station Name'>Sg. Kedah di Jambatan Tok Pasai (F2)</td><td data-th='District'>Kota Setar</td><td data-th='Main Basin (mm)'>Sungai Kedah</td><td data-th='Sub River Basin (mm)'>Sg. Kedah</td><td data-th='Last Update'>17/11/2026 11:00</td><td data-th='wl'>
+          <a href='/index.php/wl-graph/?stationid=27272' id='wl' target='_blank'>
+          -0.03</a></td><td data-th='Normal'>-0.50</td><td data-th='Alert'>1.60</td><td data-th='Warning'>1.80</td><td data-th='Danger'>2.00</td></tr></tr><tr  class='item'><td data-th='No'>45</td><td data-th='Station ID'>0020651WL</td><td data-th='Station Name'>Sg. Baru di Kg. Sg. Baru (F2)</td><td data-th='District'>Kota Setar</td><td data-th='Main Basin (mm)'>Sungai Kedah</td><td data-th='Sub River Basin (mm)'>Sg. Kedah</td><td data-th='Last Update'>17/11/2026 11:00</td><td data-th='wl'>
+          <a href='/index.php/wl-graph/?stationid=27280' id='wl' target='_blank'>
+          1.22</a></td><td data-th='Normal'>0.80</td><td data-th='Alert'>1.70</td><td data-th='Warning'>1.80</td><td data-th='Danger'>2.00</td></tr><tr  class='item'><td data-th='No'>46</td><td data-th='Station ID'>0050721WL</td><td data-th='Station Name'>Sg. Muda di Ampang Jajar PLSM D/S (F2)</td><td data-th='District'>Kuala Muda</td><td data-th='Main Basin (mm)'>Sungai Kedah</td><td data-th='Sub River Basin (mm)'>Sg. Kedah</td><td data-th='Last Update'>17/11/2026 11:00</td><td data-th='wl'>
+          <a href='/index.php/wl-graph/?stationid=27296' id='wl' target='_blank'>
+          0.66</a></td><td data-th='Normal'>-0.20</td><td data-th='Alert'>1.90</td><td data-th='Warning'>2.20</td><td data-th='Danger'>2.50</td></tr><tr  class='item'><td data-th='No'>47</td><td data-th='Station ID'>0050811WL</td><td data-th='Station Name'>Sg. Chapar di Sek. Keb. Sri Ampang (F2)</td><td data-th='District'>Sik</td><td data-th='Main Basin (mm)'>Sungai Muda</td><td data-th='Sub River Basin (mm)'>Sg. Muda</td><td data-th='Last Update'>17/11/2026 11:00</td><td data-th='wl'>
+          <a href='/index.php/wl-graph/?stationid=27297' id='wl' target='_blank'>
+          69.88</a></td><td data-th='Normal'>69.00</td><td data-th='Alert'>71.40</td><td data-th='Warning'>71.70</td><td data-th='Danger'>72.00</td></tr><tr  class='item'><td data-th='No'>48</td><td data-th='Station ID'>0020501WL</td><td data-th='Station Name'>Sg. Titi Kerbau di Kubur Panjang (F2)</td><td data-th='District'>Pendang</td><td data-th='Main Basin (mm)'>Sungai Kedah</td><td data-th='Sub River Basin (mm)'>Sg. Titi Kerbau</td><td data-th='Last Update'>17/11/2026 11:00</td><td data-th='wl'>
+          <a href='/index.php/wl-graph/?stationid=27303' id='wl' target='_blank'>
+          2.53</a></td><td data-th='Normal'>2.00</td><td data-th='Alert'>3.40</td><td data-th='Warning'>3.70</td><td data-th='Danger'>4.00</td></tr><tr  class='item'><td data-th='No'>49</td><td data-th='Station ID'></td><td data-th='Station Name'>Sg. Sok di Gulau (F2)</td><td data-th='District'>Sik</td><td data-th='Main Basin (mm)'>Sungai Muda</td><td data-th='Sub River Basin (mm)'>Sg. Sok</td><td data-th='Last Update'>17/11/2026 11:00</td><td data-th='wl'>
+          <a href='/index.php/wl-graph/?stationid=27305' id='wl' target='_blank'>
+          70.89</a></td><td data-th='Normal'>70.00</td><td data-th='Alert'>74.20</td><td data-th='Warning'>74.60</td><td data-th='Danger'>75.00</td></tr><tr  class='item'><td data-th='No'>50</td><td data-th='Station ID'></td><td data-th='Station Name'>Sg. Chepir di Ulu Jerai Namek (F2)</td><td data-th='District'>Sik</td><td data-th='Main Basin (mm)'>Sungai Muda</td><td data-th='Sub River Basin (mm)'>Sg. Chepir</td><td data-th='Last Update'>17/11/2026 11:00</td><td data-th='wl'>
+          <a href='/index.php/wl-graph/?stationid=27283' id='wl' target='_blank'>
+          42.37</a></td><td data-th='Normal'>41.00</td><td data-th='Alert'>43.00</td><td data-th='Warning'>44.00</td><td data-th='Danger'>44.60</td></tr></tr></tr></tr></tr><tr  class='item'><td data-th='No'>51</td><td data-th='Station ID'>0050461WL</td><td data-th='Station Name'>Sg. Ketil Hulu di Tanjung Pari (F2)</td><td data-th='District'>Baling</td><td data-th='Main Basin (mm)'>Sungai Muda</td><td data-th='Sub River Basin (mm)'>Sg. Ketil</td><td data-th='Last Update'>17/11/2026 11:00</td><td data-th='wl'>
+          <a href='/index.php/wl-graph/?stationid=27295' id='wl' target='_blank'>
+          121.73</a></td><td data-th='Normal'>122.00</td><td data-th='Alert'>124.00</td><td data-th='Warning'>125.00</td><td data-th='Danger'>126.00</td></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></table>
+        </table>
+        </div><div id='Modal' class='modal fade text-center'>
+  <div class='modal-dialog'>
+    <div class='modal-content'>
+    </div>
+  </div>
+</div><script>
+$(document).ready( function()
+{
+  //Add this on your call.html page
+    $(".link").click(function()
+    {
+        //if you need the link to be dynamic you can use attributes on the element to set the url
+        var hash = $(this).attr("data-url");
+        console.log("stname = " + hash);
+
+        //set hash on url to whatever it is
+        window.location.hash = hash;
+
+        //Stop event bubbling up DOM
+        event.preventDefault();
+
+        var page = $(this).attr('href');
+        console.log("page = " + page);
+
+        //send a request to the server to retrieve your .html page
+        $.ajax(
+        {
+          method: "GET",
+          url: page,
+          success: function(result)
+          {
+            $(".modal-content").load(result)
+          },
+          error: function(result)
+          {
+            $(".modal-content").html("<div class='error'><span><b> failed to get a response </b></span><p> try again later </p></div>");
+          }
+        });
+    });
+});
+
+//revert url back to previous
+function revertToOriginalURL()
+{
+    var original = window.location.href.substr(0, window.location.href.indexOf('#'));
+    history.replaceState({}, document.title, original);
+}
+
+//when modal is closed revert url back to previous state
+$('.modal').on('hidden.bs.modal', function () {
+    revertToOriginalURL();
+});
+</script>

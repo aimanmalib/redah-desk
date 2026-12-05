@@ -1,0 +1,25 @@
+{
+  "state_codes": [
+    "PLS",
+    "KDH",
+    "PNG",
+    "PRK",
+    "SEL",
+    "WLH",
+    "NSN",
+    "MLK",
+    "JHR",
+    "PHG",
+    "TRG",
+    "KEL",
+    "WLP",
+    "SAB",
+    "SRK"
+  ],
+  "jps_url": "https://publicinfobanjir.water.gov.my/aras-air/data-paras-air/aras-air-data/?state=<CODE>&district=ALL&station=ALL&lang=en",
+  "met_warning_url": "https://api.data.gov.my/weather/warning/",
+  "met_forecast_url": "https://api.data.gov.my/weather/forecast/",
+  "jkm_pps_url": "https://infobencanajkmv2.jkm.gov.my/landing/index.php",
+  "poll_interval_minutes": 15,
+  "user_agent": "Redah/0.1 (Malaysia parcel disruption demo)"
+}

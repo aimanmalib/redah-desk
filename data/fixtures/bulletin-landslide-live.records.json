@@ -1,0 +1,38 @@
+[
+  {
+    "type": "road_closure",
+    "state": "Kelantan",
+    "district": "Jeli",
+    "level": "warning",
+    "confidence": 0.9,
+    "expires_at": "2026-12-07T18:00:00+08:00",
+    "quote": "Goods deliveries and heavy vehicles to the districts of Jeli, Tanah Merah and Kuala Krai (Kelantan) and Hulu Perak (Perak) are expected to be 1 to 2 days late."
+  },
+  {
+    "type": "road_closure",
+    "state": "Kelantan",
+    "district": "Tanah Merah",
+    "level": "warning",
+    "confidence": 0.9,
+    "expires_at": "2026-12-07T18:00:00+08:00",
+    "quote": "Goods deliveries and heavy vehicles to the districts of Jeli, Tanah Merah and Kuala Krai (Kelantan) and Hulu Perak (Perak) are expected to be 1 to 2 days late."
+  },
+  {
+    "type": "road_closure",
+    "state": "Kelantan",
+    "district": "Kuala Krai",
+    "level": "warning",
+    "confidence": 0.9,
+    "expires_at": "2026-12-07T18:00:00+08:00",
+    "quote": "Goods deliveries and heavy vehicles to the districts of Jeli, Tanah Merah and Kuala Krai (Kelantan) and Hulu Perak (Perak) are expected to be 1 to 2 days late."
+  },
+  {
+    "type": "road_closure",
+    "state": "Perak",
+    "district": "Hulu Perak",
+    "level": "warning",
+    "confidence": 0.9,
+    "expires_at": "2026-12-07T18:00:00+08:00",
+    "quote": "Goods deliveries and heavy vehicles to the districts of Jeli, Tanah Merah and Kuala Krai (Kelantan) and Hulu Perak (Perak) are expected to be 1 to 2 days late."
+  }
+]

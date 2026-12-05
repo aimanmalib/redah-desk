@@ -1,0 +1,15 @@
+{
+  "menu": [
+    "deliver_as_normal",
+    "hold_at_hub",
+    "redirect_pickup_point",
+    "redirect_new_address",
+    "escalate"
+  ],
+  "max_actions_per_order_per_day": 3,
+  "redirect_rules": {
+    "same_district": true,
+    "buyer_confirmed_address": true,
+    "configured_pickup_point": true
+  }
+}

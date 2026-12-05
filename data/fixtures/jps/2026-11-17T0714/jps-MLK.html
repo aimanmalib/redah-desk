@@ -1,0 +1,238 @@
+
+
+
+<style>
+/* ekon
+.responstable {
+	font-size: 11.4px;
+	margin: 1em 0;
+	width: 100%;
+	background: #FFF;
+	color: #024457;
+	border-radius: 10px;
+	border: 1px solid #167F92;
+	overflow: hidden;
+  margin: 0px;
+  } */
+  #normaltable1 tr {
+	border-top: 1px solid #167F92;
+	border-bottom: 1px solid #167F92;
+  }
+  #normaltable1 tr:nth-child(odd) {
+	background-color: #EAF3F3;
+  }
+  #normaltable1 th {
+	border: 1px solid;
+	color: #FFF;
+  font-size: 14.2px;
+  text-align: center;
+  padding: 5px;
+  }
+#normaltable1 td{
+  text-align: center;
+  font-size: 14px;
+  border: 1px solid #a6a6a6;
+}
+  #normaltable2 tr {
+	border-top: 1px solid #167F92;
+	border-bottom: 1px solid #167F92;
+  }
+  #normaltable2 tr:nth-child(odd) {
+	background-color: #EAF3F3;
+  }
+  #normaltable2 th {
+	border: 1px solid;
+	color: #FFF;
+  font-size: 14.2px;
+  text-align: center;
+  padding: 5px;
+  }
+  #normaltable2 td{
+  text-align: center;
+  font-size: 14px;
+  border: 1px solid #a6a6a6;
+}
+#normal{
+  background-color: #008000;
+  color: black;
+  font-weight: bold;
+}
+#alert{
+  background-color: #ffff00;
+  color: black;
+  font-weight: bold;
+}
+#warning{
+  background-color: #ffa500;
+  color: black;
+  font-weight: bold;
+}
+#danger{
+  background-color: #ff0000;
+  color: white;
+  font-weight: bold;
+}
+#district1{
+	cursor:pointer;
+  color:#4d79ff;
+}
+.box{
+  width: 450px;
+   height: 80px;
+   border: ridge;
+   float: right;
+  padding: 10px;
+  box-shadow: 4px 4px #888888;
+  margin-bottom: 10px;
+}
+.horiz > li {
+  display: inline;
+  padding-right: 20px;
+}
+.legend {
+  vertical-align:top;
+  padding-left:15px;
+  list-style: none;
+  float: right;
+}
+#wl{
+  color: black;
+  text-decoration: underline;
+}
+#wldanger{
+  color: white;
+  text-decoration: underline;
+}
+
+</style>
+
+
+      <div class='custyle' style='overflow: auto;'>
+      <table class='normaltable-fluid' border='1' id='normaltable1'>
+      <thead>
+  		<tr>
+    <tr>
+    <th rowspan = '2' style='background-color: #2d7fc7;'>No.</th><th rowspan = '2' style='background-color: #2d7fc7;'>Station ID</th><th rowspan = '2' style='background-color: #2d7fc7; width: 15%;'>Station Name</th>
+    <th rowspan = '2' style='background-color: #2d7fc7;'>District</th>
+    <th rowspan = '2' style='background-color: #2d7fc7;'>Main Basin</th>
+    <th rowspan = '2' style='background-color: #2d7fc7;'>Sub River Basin</th>
+    <th rowspan = '2' style='background-color: #2d7fc7;'>Last Updated</th>
+    <th rowspan = '2' style='background-color: #2d7fc7;'>Water Level (m)<br>(Graph)</th>
+    <th colspan = '4' class='text-center' style='background-color: #2d7fc7;'>Threshold</th>
+    </tr>
+    <tr>
+    <th style='background-color: #2d7fc7;'>Normal	</th>
+    <th id='alert' style='color:black;'>Alert</th>
+    <th id='warning' style='color:black;'>Warning</th>
+    <th id='danger' style='color:black;'>Danger</th>
+		</tr>
+    </thead>
+    <tbody>
+
+    </tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr><tr  class='item'><td data-th='No'>1</td><td data-th='Station ID'>0270231WL</td><td data-th='Station Name'>Sg. Siput di Jamb. Sg. Simpang Ampat (F2)</td><td data-th='District'>Alor Gajah</td><td data-th='Main Basin (mm)'>Sungai Linggi (Melaka)</td><td data-th='Sub River Basin (mm)'>Sg. Linggi</td><td data-th='Last Update'>17/11/2026 15:00</td><td data-th='wl'>
+          <a href='/index.php/wl-graph/?stationid=27598' id='wl' target='_blank'>
+          23.61</a></td><td data-th='Normal'>23.00</td><td data-th='Alert'>24.20</td><td data-th='Warning'>24.50</td><td data-th='Danger'>25.00</td></tr></tr></tr></tr></tr></tr></tr></tr><tr  class='item'><td data-th='No'>2</td><td data-th='Station ID'>0290301WL</td><td data-th='Station Name'>Sg. Siput di Kg. Sg. Siput (F2)</td><td data-th='District'>Alor Gajah</td><td data-th='Main Basin (mm)'>Sungai Linggi (Melaka)</td><td data-th='Sub River Basin (mm)'>Sg. Siput</td><td data-th='Last Update'>17/11/2026 15:00</td><td data-th='wl'>
+          <a href='/index.php/wl-graph/?stationid=26207' id='wl' target='_blank'>
+          6.23</a></td><td data-th='Normal'>5.00</td><td data-th='Alert'>7.40</td><td data-th='Warning'>7.65</td><td data-th='Danger'>7.85</td></tr></tr></tr><tr  class='item'><td data-th='No'>3</td><td data-th='Station ID'>0290271WL</td><td data-th='Station Name'>Sg. Batang Tampin di Tanjung Rimau (F2)</td><td data-th='District'>Alor Gajah</td><td data-th='Main Basin (mm)'>Sungai Melaka</td><td data-th='Sub River Basin (mm)'>Sg. Batang Tampin</td><td data-th='Last Update'>17/11/2026 15:00</td><td data-th='wl'>
+          <a href='/index.php/wl-graph/?stationid=26208' id='wl' target='_blank'>
+          25.93</a></td><td data-th='Normal'>25.00</td><td data-th='Alert'>26.30</td><td data-th='Warning'>26.70</td><td data-th='Danger'>27.30</td></tr></tr></tr></tr></tr></tr></tr></tr></tr><tr  class='item'><td data-th='No'>4</td><td data-th='Station ID'>0310341WL</td><td data-th='Station Name'>Sg. Batang Melaka di Jambatan Tebong (F2)</td><td data-th='District'>Alor Gajah</td><td data-th='Main Basin (mm)'>Sungai Melaka</td><td data-th='Sub River Basin (mm)'>Sg. Batang Melaka</td><td data-th='Last Update'>17/11/2026 15:00</td><td data-th='wl'>
+          <a href='/index.php/wl-graph/?stationid=26204' id='wl' target='_blank'>
+          37.16</a></td><td data-th='Normal'>36.00</td><td data-th='Alert'>39.00</td><td data-th='Warning'>40.00</td><td data-th='Danger'>41.00</td></tr></tr></tr></tr></tr></tr></tr><tr  class='item'><td data-th='No'>5</td><td data-th='Station ID'>0290421WL</td><td data-th='Station Name'>Sg. Batang Melaka di Gadek (F2)</td><td data-th='District'>Alor Gajah</td><td data-th='Main Basin (mm)'>Sungai Melaka</td><td data-th='Sub River Basin (mm)'>Sg. Batang Melaka</td><td data-th='Last Update'>17/11/2026 15:00</td><td data-th='wl'>
+          <a href='/index.php/wl-graph/?stationid=26214' id='wl' target='_blank'>
+          19.26</a></td><td data-th='Normal'>19.00</td><td data-th='Alert'>20.20</td><td data-th='Warning'>20.50</td><td data-th='Danger'>20.80</td></tr></tr></tr></tr></tr></tr></tr><tr  class='item'><td data-th='No'>6</td><td data-th='Station ID'>0290211WL</td><td data-th='Station Name'>Sg. Melaka di Melaka Pindah (F2)</td><td data-th='District'>Alor Gajah</td><td data-th='Main Basin (mm)'>Sungai Melaka</td><td data-th='Sub River Basin (mm)'>Sg. Melaka</td><td data-th='Last Update'>17/11/2026 15:00</td><td data-th='wl'>
+          <a href='/index.php/wl-graph/?stationid=27597' id='wl' target='_blank'>
+          11.02</a></td><td data-th='Normal'>10.00</td><td data-th='Alert'>11.30</td><td data-th='Warning'>11.48</td><td data-th='Danger'>11.90</td></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr><tr  class='item'><td data-th='No'>7</td><td data-th='Station ID'>0290141WL</td><td data-th='Station Name'>Sg. Melaka di Pantai Belimbing (F2)</td><td data-th='District'>Alor Gajah</td><td data-th='Main Basin (mm)'>Sungai Melaka</td><td data-th='Sub River Basin (mm)'>Sg. Melaka</td><td data-th='Last Update'>17/11/2026 15:00</td><td data-th='wl'>
+          <a href='/index.php/wl-graph/?stationid=26205' id='wl' target='_blank'>
+          3.30</a></td><td data-th='Normal'>2.30</td><td data-th='Alert'>3.50</td><td data-th='Warning'>4.80</td><td data-th='Danger'>5.20</td></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr><tr  class='item'><td data-th='No'>8</td><td data-th='Station ID'>0310281WL</td><td data-th='Station Name'>Empangan Durian Tunggal (F2)</td><td data-th='District'>Alor Gajah</td><td data-th='Main Basin (mm)'>Sungai Melaka</td><td data-th='Sub River Basin (mm)'>Sg. Durian Tunggal</td><td data-th='Last Update'>17/11/2026 15:00</td><td data-th='wl'>
+          <a href='/index.php/wl-graph/?stationid=26209' id='wl' target='_blank'>
+          28.32</a></td><td data-th='Normal'>27.00</td><td data-th='Alert'>30.00</td><td data-th='Warning'>31.00</td><td data-th='Danger'>33.00</td></tr></tr></tr></tr></tr></tr></tr><tr  class='item'><td data-th='No'>9</td><td data-th='Station ID'>0290161WL</td><td data-th='Station Name'>Sg. Durian Tunggal di Bt. 11 Air Resam (F2)</td><td data-th='District'>Alor Gajah</td><td data-th='Main Basin (mm)'>Sungai Melaka</td><td data-th='Sub River Basin (mm)'>Sg. Durian Tunggal</td><td data-th='Last Update'>17/11/2026 15:00</td><td data-th='wl'>
+          <a href='/index.php/wl-graph/?stationid=26206' id='wl' target='_blank'>
+          5.88</a></td><td data-th='Normal'>5.00</td><td data-th='Alert'>6.50</td><td data-th='Warning'>7.00</td><td data-th='Danger'>7.50</td></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr><tr  class='item'><td data-th='No'>10</td><td data-th='Station ID'>0290221WL</td><td data-th='Station Name'>Pintu Air Durian Tunggal D/S (F2)</td><td data-th='District'>Alor Gajah</td><td data-th='Main Basin (mm)'>Sungai Melaka</td><td data-th='Sub River Basin (mm)'>Sg. Melaka</td><td data-th='Last Update'>17/11/2026 15:00</td><td data-th='wl'>
+          <a href='/index.php/wl-graph/?stationid=27596' id='wl' target='_blank'>
+          1.48</a></td><td data-th='Normal'>3.00</td><td data-th='Alert'>3.70</td><td data-th='Warning'>3.79</td><td data-th='Danger'>4.00</td></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr><tr  class='item'><td data-th='No'>11</td><td data-th='Station ID'>0310241WL</td><td data-th='Station Name'>Sg. Chohong di Chohong (F2)</td><td data-th='District'>Jasin</td><td data-th='Main Basin (mm)'>Sungai Kesang</td><td data-th='Sub River Basin (mm)'>Sg. Chohong</td><td data-th='Last Update'>17/11/2026 15:00</td><td data-th='wl'>
+          <a href='/index.php/wl-graph/?stationid=27592' id='wl' target='_blank'>
+          5.40</a></td><td data-th='Normal'>11.30</td><td data-th='Alert'>12.80</td><td data-th='Warning'>12.98</td><td data-th='Danger'>13.40</td></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr><tr  class='item'><td data-th='No'>12</td><td data-th='Station ID'>0310291WL</td><td data-th='Station Name'>Empangan Jus (F2)</td><td data-th='District'>Jasin</td><td data-th='Main Basin (mm)'>Sungai Melaka</td><td data-th='Sub River Basin (mm)'>Sg. Batang Melaka</td><td data-th='Last Update'>17/11/2026 15:00</td><td data-th='wl'>
+          <a href='/index.php/wl-graph/?stationid=26212' id='wl' target='_blank'>
+          68.09</a></td><td data-th='Normal'>71.00</td><td data-th='Alert'>74.00</td><td data-th='Warning'>75.00</td><td data-th='Danger'>77.00</td></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr><tr  class='item'><td data-th='No'>13</td><td data-th='Station ID'>0310211WL</td><td data-th='Station Name'>Sg. Kesang di Selandar (F2)</td><td data-th='District'>Jasin</td><td data-th='Main Basin (mm)'>Sungai Kesang</td><td data-th='Sub River Basin (mm)'>Sg. Selandar</td><td data-th='Last Update'>17/11/2026 15:00</td><td data-th='wl'>
+          <a href='/index.php/wl-graph/?stationid=26210' id='wl' target='_blank'>
+          43.10</a></td><td data-th='Normal'>42.00</td><td data-th='Alert'>45.00</td><td data-th='Warning'>46.00</td><td data-th='Danger'>48.00</td></tr></tr><tr  class='item'><td data-th='No'>14</td><td data-th='Station ID'>0310251WL</td><td data-th='Station Name'>Sg. Kesang di Rumah Pam Telok Rimba (F2)</td><td data-th='District'>Jasin</td><td data-th='Main Basin (mm)'>Sungai Kesang</td><td data-th='Sub River Basin (mm)'>Sg. Kesang</td><td data-th='Last Update'>17/11/2026 15:00</td><td data-th='wl'>
+          <a href='/index.php/wl-graph/?stationid=27700' id='wl' target='_blank'>
+          4.57</a></td><td data-th='Normal'>2.20</td><td data-th='Alert'>5.00</td><td data-th='Warning'>5.30</td><td data-th='Danger'>5.60</td></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr><tr  class='item'><td data-th='No'>15</td><td data-th='Station ID'>0310321WL</td><td data-th='Station Name'>Pintu Air Kuala Kesang (F2)</td><td data-th='District'>Jasin</td><td data-th='Main Basin (mm)'>Sungai Kesang</td><td data-th='Sub River Basin (mm)'>Sg. Kesang</td><td data-th='Last Update'>17/11/2026 15:00</td><td data-th='wl'>
+          <a href='/index.php/wl-graph/?stationid=26213' id='wl' target='_blank'>
+          2.84</a></td><td data-th='Normal'>1.00</td><td data-th='Alert'>4.00</td><td data-th='Warning'>5.00</td><td data-th='Danger'>7.00</td></tr></tr></tr></tr></tr></tr><tr  class='item'><td data-th='No'>16</td><td data-th='Station ID'>0300081WL</td><td data-th='Station Name'>Sg. Bemban di Bemban (F2)</td><td data-th='District'>Jasin</td><td data-th='Main Basin (mm)'>Sungai Duyong</td><td data-th='Sub River Basin (mm)'>Sg. Bemban</td><td data-th='Last Update'>17/11/2026 15:00</td><td data-th='wl' id='alert'>
+          <a href='/index.php/wl-graph/?stationid=26561' id='wl' target='_blank'>
+          7.49</a></td><td data-th='Normal'>5.00</td><td data-th='Alert'>7.40</td><td data-th='Warning'>7.70</td><td data-th='Danger'>8.00</td></tr></tr></tr></tr></tr><tr  class='item'><td data-th='No'>17</td><td data-th='Station ID'>0300071WL</td><td data-th='Station Name'>Sg. Ayer Panas di Tehel (RHN)</td><td data-th='District'>Jasin</td><td data-th='Main Basin (mm)'>Sungai Duyong</td><td data-th='Sub River Basin (mm)'>Sg. Ayer Panas</td><td data-th='Last Update'>17/11/2026 15:00</td><td data-th='wl'>
+          <a href='/index.php/wl-graph/?stationid=25754' id='wl' target='_blank'>
+          0.84</a></td><td data-th='Normal'>1.00</td><td data-th='Alert'>3.00</td><td data-th='Warning'>4.00</td><td data-th='Danger'>5.00</td></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr><tr  class='item'><td data-th='No'>18</td><td data-th='Station ID'>0290241WL</td><td data-th='Station Name'>Pintu Air Klebang Besar U/S (F2)</td><td data-th='District'>Melaka Tengah</td><td data-th='Main Basin (mm)'>Sungai Melaka</td><td data-th='Sub River Basin (mm)'>Sg. Malim</td><td data-th='Last Update'>17/11/2026 15:00</td><td data-th='wl'>
+          <a href='/index.php/wl-graph/?stationid=27701' id='wl' target='_blank'>
+          0.69</a></td><td data-th='Normal'>0.50</td><td data-th='Alert'>1.40</td><td data-th='Warning'>1.58</td><td data-th='Danger'>2.00</td></tr></tr></tr></tr></tr></tr></tr></tr><tr  class='item'><td data-th='No'>19</td><td data-th='Station ID'>0290351WL</td><td data-th='Station Name'>Pintu Air Klebang Besar D/S (F2)</td><td data-th='District'>Melaka Tengah</td><td data-th='Main Basin (mm)'>Sungai Melaka</td><td data-th='Sub River Basin (mm)'>Sg. Malim</td><td data-th='Last Update'>17/11/2026 15:00</td><td data-th='wl'>
+          <a href='/index.php/wl-graph/?stationid=27702' id='wl' target='_blank'>
+          0.66</a></td><td data-th='Normal'>0.50</td><td data-th='Alert'>1.40</td><td data-th='Warning'>1.58</td><td data-th='Danger'>2.00</td></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr><tr  class='item'><td data-th='No'>20</td><td data-th='Station ID'>0290341WL</td><td data-th='Station Name'>Pintu Air Cheng U/S (F2)</td><td data-th='District'>Melaka Tengah</td><td data-th='Main Basin (mm)'>Sungai Melaka</td><td data-th='Sub River Basin (mm)'>Sg. Melaka</td><td data-th='Last Update'>17/11/2026 15:00</td><td data-th='wl'>
+          <a href='/index.php/wl-graph/?stationid=2222006_' id='wl' target='_blank'>
+          1.21</a></td><td data-th='Normal'>1.70</td><td data-th='Alert'>2.20</td><td data-th='Warning'>2.85</td><td data-th='Danger'>3.50</td></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr><tr  class='item'><td data-th='No'>21</td><td data-th='Station ID'>0290331WL</td><td data-th='Station Name'>Pintu Air Cheng D/S (F2)</td><td data-th='District'>Melaka Tengah</td><td data-th='Main Basin (mm)'>Sungai Melaka</td><td data-th='Sub River Basin (mm)'>Sg. Melaka</td><td data-th='Last Update'>17/11/2026 15:00</td><td data-th='wl'>
+          <a href='/index.php/wl-graph/?stationid=2222007_' id='wl' target='_blank'>
+          1.14</a></td><td data-th='Normal'>1.70</td><td data-th='Alert'>2.20</td><td data-th='Warning'>2.29</td><td data-th='Danger'>3.50</td></tr></tr></tr></tr></tr><tr  class='item'><td data-th='No'>22</td><td data-th='Station ID'>0290491WL</td><td data-th='Station Name'>Sg. Putat di Kg. Sg. Putat (F2)</td><td data-th='District'>Melaka Tengah</td><td data-th='Main Basin (mm)'>Sungai Melaka</td><td data-th='Sub River Basin (mm)'>Sg. Putat</td><td data-th='Last Update'>17/11/2026 15:00</td><td data-th='wl'>
+          <a href='/index.php/wl-graph/?stationid=26173' id='wl' target='_blank'>
+          1.65</a></td><td data-th='Normal'>1.00</td><td data-th='Alert'>3.00</td><td data-th='Warning'>4.00</td><td data-th='Danger'>5.00</td></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr><tr  class='item'><td data-th='No'>23</td><td data-th='Station ID'>0310371WL</td><td data-th='Station Name'>Barrage Sungai Melaka U/S (F2)</td><td data-th='District'>Melaka Tengah</td><td data-th='Main Basin (mm)'>Sungai Kesang</td><td data-th='Sub River Basin (mm)'>Sg. Melaka</td><td data-th='Last Update'>17/11/2026 15:00</td><td data-th='wl'>
+          <a href='/index.php/wl-graph/?stationid=26200' id='wl' target='_blank'>
+          1.18</a></td><td data-th='Normal'>-1.00</td><td data-th='Alert'>3.00</td><td data-th='Warning'>4.00</td><td data-th='Danger'>6.00</td></tr></tr></tr></tr></tr></tr></tr><tr  class='item'><td data-th='No'>24</td><td data-th='Station ID'>0310271WL</td><td data-th='Station Name'>Barrage Sungai Melaka D/S (F2)</td><td data-th='District'>Melaka Tengah</td><td data-th='Main Basin (mm)'>Sungai Melaka</td><td data-th='Sub River Basin (mm)'>Sg. Melaka</td><td data-th='Last Update'>17/11/2026 15:00</td><td data-th='wl'>
+          <a href='/index.php/wl-graph/?stationid=26202' id='wl' target='_blank'>
+          0.32</a></td><td data-th='Normal'>-2.00</td><td data-th='Alert'>1.00</td><td data-th='Warning'>2.00</td><td data-th='Danger'>4.00</td></tr></tr></tr></tr></tr></tr></tr><tr  class='item'><td data-th='No'>25</td><td data-th='Station ID'>0300061WL</td><td data-th='Station Name'>Sg. Duyong di Bukit Katil (RHN)</td><td data-th='District'>Melaka Tengah</td><td data-th='Main Basin (mm)'>Sungai Duyong</td><td data-th='Sub River Basin (mm)'>Sg. Duyong</td><td data-th='Last Update'>17/11/2026 15:00</td><td data-th='wl'>
+          <a href='/index.php/wl-graph/?stationid=27245' id='wl' target='_blank'>
+          1.64</a></td><td data-th='Normal'>-</td><td data-th='Alert'>-</td><td data-th='Warning'>-</td><td data-th='Danger'>-</td></tr></tr><tr  class='item'><td data-th='No'>26</td><td data-th='Station ID'>0300051WL</td><td data-th='Station Name'>Pintu Air Sg. Duyong (F2)</td><td data-th='District'>Melaka Tengah</td><td data-th='Main Basin (mm)'>Sungai Duyong</td><td data-th='Sub River Basin (mm)'>Sg. Duyong</td><td data-th='Last Update'>17/11/2026 15:00</td><td data-th='wl'>
+          <a href='/index.php/wl-graph/?stationid=27705' id='wl' target='_blank'>
+          1.00</a></td><td data-th='Normal'>0.25</td><td data-th='Alert'>1.20</td><td data-th='Warning'>1.38</td><td data-th='Danger'>1.80</td></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></table>
+        </table>
+        </div><div id='Modal' class='modal fade text-center'>
+  <div class='modal-dialog'>
+    <div class='modal-content'>
+    </div>
+  </div>
+</div><script>
+$(document).ready( function()
+{
+  //Add this on your call.html page
+    $(".link").click(function()
+    {
+        //if you need the link to be dynamic you can use attributes on the element to set the url
+        var hash = $(this).attr("data-url");
+        console.log("stname = " + hash);
+
+        //set hash on url to whatever it is
+        window.location.hash = hash;
+
+        //Stop event bubbling up DOM
+        event.preventDefault();
+
+        var page = $(this).attr('href');
+        console.log("page = " + page);
+
+        //send a request to the server to retrieve your .html page
+        $.ajax(
+        {
+          method: "GET",
+          url: page,
+          success: function(result)
+          {
+            $(".modal-content").load(result)
+          },
+          error: function(result)
+          {
+            $(".modal-content").html("<div class='error'><span><b> failed to get a response </b></span><p> try again later </p></div>");
+          }
+        });
+    });
+});
+
+//revert url back to previous
+function revertToOriginalURL()
+{
+    var original = window.location.href.substr(0, window.location.href.indexOf('#'));
+    history.replaceState({}, document.title, original);
+}
+
+//when modal is closed revert url back to previous state
+$('.modal').on('hidden.bs.modal', function () {
+    revertToOriginalURL();
+});
+</script>

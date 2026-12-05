@@ -1,0 +1,836 @@
+{
+ "source": "DOSM population_district.parquet (storage.dosm.gov.my), date 2026-01-01, sex=both age=overall ethnicity=overall",
+ "unit": "thousands",
+ "rows": [
+  {
+   "state": "Johor",
+   "district": "Batu Pahat",
+   "population_thousands": 513.4
+  },
+  {
+   "state": "Johor",
+   "district": "Johor Bahru",
+   "population_thousands": 1827.2
+  },
+  {
+   "state": "Johor",
+   "district": "Kluang",
+   "population_thousands": 336.4
+  },
+  {
+   "state": "Johor",
+   "district": "Kota Tinggi",
+   "population_thousands": 235.9
+  },
+  {
+   "state": "Johor",
+   "district": "Mersing",
+   "population_thousands": 81.7
+  },
+  {
+   "state": "Johor",
+   "district": "Muar",
+   "population_thousands": 325.0
+  },
+  {
+   "state": "Johor",
+   "district": "Pontian",
+   "population_thousands": 177.8
+  },
+  {
+   "state": "Johor",
+   "district": "Segamat",
+   "population_thousands": 203.8
+  },
+  {
+   "state": "Johor",
+   "district": "Kulai",
+   "population_thousands": 354.2
+  },
+  {
+   "state": "Johor",
+   "district": "Tangkak",
+   "population_thousands": 168.9
+  },
+  {
+   "state": "Kedah",
+   "district": "Baling",
+   "population_thousands": 150.0
+  },
+  {
+   "state": "Kedah",
+   "district": "Bandar Baharu",
+   "population_thousands": 45.7
+  },
+  {
+   "state": "Kedah",
+   "district": "Kota Setar",
+   "population_thousands": 384.1
+  },
+  {
+   "state": "Kedah",
+   "district": "Kuala Muda",
+   "population_thousands": 577.9
+  },
+  {
+   "state": "Kedah",
+   "district": "Kubang Pasu",
+   "population_thousands": 255.0
+  },
+  {
+   "state": "Kedah",
+   "district": "Kulim",
+   "population_thousands": 355.5
+  },
+  {
+   "state": "Kedah",
+   "district": "Langkawi",
+   "population_thousands": 101.2
+  },
+  {
+   "state": "Kedah",
+   "district": "Padang Terap",
+   "population_thousands": 68.0
+  },
+  {
+   "state": "Kedah",
+   "district": "Sik",
+   "population_thousands": 70.9
+  },
+  {
+   "state": "Kedah",
+   "district": "Yan",
+   "population_thousands": 75.4
+  },
+  {
+   "state": "Kedah",
+   "district": "Pendang",
+   "population_thousands": 102.3
+  },
+  {
+   "state": "Kedah",
+   "district": "Pokok Sena",
+   "population_thousands": 51.4
+  },
+  {
+   "state": "Kelantan",
+   "district": "Bachok",
+   "population_thousands": 169.4
+  },
+  {
+   "state": "Kelantan",
+   "district": "Kota Bharu",
+   "population_thousands": 595.5
+  },
+  {
+   "state": "Kelantan",
+   "district": "Machang",
+   "population_thousands": 118.6
+  },
+  {
+   "state": "Kelantan",
+   "district": "Pasir Mas",
+   "population_thousands": 245.1
+  },
+  {
+   "state": "Kelantan",
+   "district": "Pasir Puteh",
+   "population_thousands": 146.4
+  },
+  {
+   "state": "Kelantan",
+   "district": "Tanah Merah",
+   "population_thousands": 161.2
+  },
+  {
+   "state": "Kelantan",
+   "district": "Tumpat",
+   "population_thousands": 193.1
+  },
+  {
+   "state": "Kelantan",
+   "district": "Gua Musang",
+   "population_thousands": 112.5
+  },
+  {
+   "state": "Kelantan",
+   "district": "Kuala Krai",
+   "population_thousands": 113.0
+  },
+  {
+   "state": "Kelantan",
+   "district": "Jeli",
+   "population_thousands": 58.5
+  },
+  {
+   "state": "Kelantan",
+   "district": "Kecil Lojing",
+   "population_thousands": 12.0
+  },
+  {
+   "state": "Melaka",
+   "district": "Alor Gajah",
+   "population_thousands": 262.9
+  },
+  {
+   "state": "Melaka",
+   "district": "Jasin",
+   "population_thousands": 158.5
+  },
+  {
+   "state": "Melaka",
+   "district": "Melaka Tengah",
+   "population_thousands": 636.0
+  },
+  {
+   "state": "Negeri Sembilan",
+   "district": "Jelebu",
+   "population_thousands": 48.4
+  },
+  {
+   "state": "Negeri Sembilan",
+   "district": "Kuala Pilah",
+   "population_thousands": 72.5
+  },
+  {
+   "state": "Negeri Sembilan",
+   "district": "Port Dickson",
+   "population_thousands": 135.9
+  },
+  {
+   "state": "Negeri Sembilan",
+   "district": "Rembau",
+   "population_thousands": 49.7
+  },
+  {
+   "state": "Negeri Sembilan",
+   "district": "Seremban",
+   "population_thousands": 720.6
+  },
+  {
+   "state": "Negeri Sembilan",
+   "district": "Tampin",
+   "population_thousands": 91.0
+  },
+  {
+   "state": "Negeri Sembilan",
+   "district": "Jempol",
+   "population_thousands": 130.4
+  },
+  {
+   "state": "Pahang",
+   "district": "Bentong",
+   "population_thousands": 118.7
+  },
+  {
+   "state": "Pahang",
+   "district": "Cameron Highlands",
+   "population_thousands": 44.9
+  },
+  {
+   "state": "Pahang",
+   "district": "Jerantut",
+   "population_thousands": 100.7
+  },
+  {
+   "state": "Pahang",
+   "district": "Kuantan",
+   "population_thousands": 581.4
+  },
+  {
+   "state": "Pahang",
+   "district": "Lipis",
+   "population_thousands": 104.4
+  },
+  {
+   "state": "Pahang",
+   "district": "Pekan",
+   "population_thousands": 130.7
+  },
+  {
+   "state": "Pahang",
+   "district": "Raub",
+   "population_thousands": 99.3
+  },
+  {
+   "state": "Pahang",
+   "district": "Temerloh",
+   "population_thousands": 179.3
+  },
+  {
+   "state": "Pahang",
+   "district": "Rompin",
+   "population_thousands": 104.9
+  },
+  {
+   "state": "Pahang",
+   "district": "Maran",
+   "population_thousands": 120.7
+  },
+  {
+   "state": "Pahang",
+   "district": "Bera",
+   "population_thousands": 101.4
+  },
+  {
+   "state": "Pulau Pinang",
+   "district": "Seberang Perai Tengah",
+   "population_thousands": 446.7
+  },
+  {
+   "state": "Pulau Pinang",
+   "district": "Seberang Perai Utara",
+   "population_thousands": 354.7
+  },
+  {
+   "state": "Pulau Pinang",
+   "district": "Seberang Perai Selatan",
+   "population_thousands": 191.0
+  },
+  {
+   "state": "Pulau Pinang",
+   "district": "Timur Laut",
+   "population_thousands": 565.3
+  },
+  {
+   "state": "Pulau Pinang",
+   "district": "Barat Daya",
+   "population_thousands": 250.6
+  },
+  {
+   "state": "Perak",
+   "district": "Batang Padang",
+   "population_thousands": 127.2
+  },
+  {
+   "state": "Perak",
+   "district": "Manjung",
+   "population_thousands": 257.0
+  },
+  {
+   "state": "Perak",
+   "district": "Kinta",
+   "population_thousands": 931.0
+  },
+  {
+   "state": "Perak",
+   "district": "Kerian",
+   "population_thousands": 170.1
+  },
+  {
+   "state": "Perak",
+   "district": "Kuala Kangsar",
+   "population_thousands": 179.3
+  },
+  {
+   "state": "Perak",
+   "district": "Larut Dan Matang",
+   "population_thousands": 277.9
+  },
+  {
+   "state": "Perak",
+   "district": "Hilir Perak",
+   "population_thousands": 141.5
+  },
+  {
+   "state": "Perak",
+   "district": "Hulu Perak",
+   "population_thousands": 98.4
+  },
+  {
+   "state": "Perak",
+   "district": "Perak Tengah",
+   "population_thousands": 99.6
+  },
+  {
+   "state": "Perak",
+   "district": "Kampar",
+   "population_thousands": 97.7
+  },
+  {
+   "state": "Perak",
+   "district": "Muallim",
+   "population_thousands": 79.9
+  },
+  {
+   "state": "Perak",
+   "district": "Bagan Datuk",
+   "population_thousands": 83.5
+  },
+  {
+   "state": "Perak",
+   "district": "Selama",
+   "population_thousands": 35.0
+  },
+  {
+   "state": "Selangor",
+   "district": "Gombak",
+   "population_thousands": 991.9
+  },
+  {
+   "state": "Selangor",
+   "district": "Klang",
+   "population_thousands": 1191.2
+  },
+  {
+   "state": "Selangor",
+   "district": "Kuala Langat",
+   "population_thousands": 331.6
+  },
+  {
+   "state": "Selangor",
+   "district": "Kuala Selangor",
+   "population_thousands": 305.0
+  },
+  {
+   "state": "Selangor",
+   "district": "Petaling",
+   "population_thousands": 2382.0
+  },
+  {
+   "state": "Selangor",
+   "district": "Sabak Bernam",
+   "population_thousands": 110.9
+  },
+  {
+   "state": "Selangor",
+   "district": "Sepang",
+   "population_thousands": 354.1
+  },
+  {
+   "state": "Selangor",
+   "district": "Ulu Langat",
+   "population_thousands": 1526.4
+  },
+  {
+   "state": "Selangor",
+   "district": "Ulu Selangor",
+   "population_thousands": 261.2
+  },
+  {
+   "state": "Terengganu",
+   "district": "Besut",
+   "population_thousands": 169.4
+  },
+  {
+   "state": "Terengganu",
+   "district": "Dungun",
+   "population_thousands": 171.9
+  },
+  {
+   "state": "Terengganu",
+   "district": "Kemaman",
+   "population_thousands": 238.0
+  },
+  {
+   "state": "Terengganu",
+   "district": "Kuala Terengganu",
+   "population_thousands": 251.3
+  },
+  {
+   "state": "Terengganu",
+   "district": "Marang",
+   "population_thousands": 130.7
+  },
+  {
+   "state": "Terengganu",
+   "district": "Hulu Terengganu",
+   "population_thousands": 75.1
+  },
+  {
+   "state": "Terengganu",
+   "district": "Setiu",
+   "population_thousands": 65.3
+  },
+  {
+   "state": "Terengganu",
+   "district": "Kuala Nerus",
+   "population_thousands": 159.2
+  },
+  {
+   "state": "Sabah",
+   "district": "Tawau",
+   "population_thousands": 418.1
+  },
+  {
+   "state": "Sabah",
+   "district": "Lahad Datu",
+   "population_thousands": 251.1
+  },
+  {
+   "state": "Sabah",
+   "district": "Semporna",
+   "population_thousands": 202.7
+  },
+  {
+   "state": "Sabah",
+   "district": "Sandakan",
+   "population_thousands": 508.3
+  },
+  {
+   "state": "Sabah",
+   "district": "Kinabatangan",
+   "population_thousands": 164.4
+  },
+  {
+   "state": "Sabah",
+   "district": "Beluran",
+   "population_thousands": 90.9
+  },
+  {
+   "state": "Sabah",
+   "district": "Kota Kinabalu",
+   "population_thousands": 556.1
+  },
+  {
+   "state": "Sabah",
+   "district": "Ranau",
+   "population_thousands": 89.6
+  },
+  {
+   "state": "Sabah",
+   "district": "Kota Belud",
+   "population_thousands": 112.0
+  },
+  {
+   "state": "Sabah",
+   "district": "Tuaran",
+   "population_thousands": 143.4
+  },
+  {
+   "state": "Sabah",
+   "district": "Penampang",
+   "population_thousands": 165.5
+  },
+  {
+   "state": "Sabah",
+   "district": "Papar",
+   "population_thousands": 122.5
+  },
+  {
+   "state": "Sabah",
+   "district": "Kudat",
+   "population_thousands": 94.2
+  },
+  {
+   "state": "Sabah",
+   "district": "Kota Marudu",
+   "population_thousands": 75.5
+  },
+  {
+   "state": "Sabah",
+   "district": "Pitas",
+   "population_thousands": 39.2
+  },
+  {
+   "state": "Sabah",
+   "district": "Beaufort",
+   "population_thousands": 56.6
+  },
+  {
+   "state": "Sabah",
+   "district": "Kuala Penyu",
+   "population_thousands": 25.0
+  },
+  {
+   "state": "Sabah",
+   "district": "Sipitang",
+   "population_thousands": 41.0
+  },
+  {
+   "state": "Sabah",
+   "district": "Tenom",
+   "population_thousands": 54.7
+  },
+  {
+   "state": "Sabah",
+   "district": "Nabawan",
+   "population_thousands": 31.4
+  },
+  {
+   "state": "Sabah",
+   "district": "Keningau",
+   "population_thousands": 157.4
+  },
+  {
+   "state": "Sabah",
+   "district": "Tambunan",
+   "population_thousands": 34.0
+  },
+  {
+   "state": "Sabah",
+   "district": "Kunak",
+   "population_thousands": 76.7
+  },
+  {
+   "state": "Sabah",
+   "district": "Tongod",
+   "population_thousands": 42.5
+  },
+  {
+   "state": "Sabah",
+   "district": "Putatan",
+   "population_thousands": 71.0
+  },
+  {
+   "state": "Sabah",
+   "district": "Telupid",
+   "population_thousands": 29.9
+  },
+  {
+   "state": "Sabah",
+   "district": "Kalabakan",
+   "population_thousands": 59.3
+  },
+  {
+   "state": "Sabah",
+   "district": "Membakut",
+   "population_thousands": 53.8
+  },
+  {
+   "state": "Sarawak",
+   "district": "Kuching",
+   "population_thousands": 628.6
+  },
+  {
+   "state": "Sarawak",
+   "district": "Bau",
+   "population_thousands": 54.2
+  },
+  {
+   "state": "Sarawak",
+   "district": "Lundu",
+   "population_thousands": 35.1
+  },
+  {
+   "state": "Sarawak",
+   "district": "Samarahan",
+   "population_thousands": 137.2
+  },
+  {
+   "state": "Sarawak",
+   "district": "Serian",
+   "population_thousands": 56.7
+  },
+  {
+   "state": "Sarawak",
+   "district": "Simunjan",
+   "population_thousands": 12.0
+  },
+  {
+   "state": "Sarawak",
+   "district": "Sri Aman",
+   "population_thousands": 43.1
+  },
+  {
+   "state": "Sarawak",
+   "district": "Lubok Antu",
+   "population_thousands": 24.7
+  },
+  {
+   "state": "Sarawak",
+   "district": "Betong",
+   "population_thousands": 37.6
+  },
+  {
+   "state": "Sarawak",
+   "district": "Saratok",
+   "population_thousands": 23.6
+  },
+  {
+   "state": "Sarawak",
+   "district": "Sarikei",
+   "population_thousands": 45.3
+  },
+  {
+   "state": "Sarawak",
+   "district": "Maradong",
+   "population_thousands": 20.9
+  },
+  {
+   "state": "Sarawak",
+   "district": "Daro",
+   "population_thousands": 20.8
+  },
+  {
+   "state": "Sarawak",
+   "district": "Julau",
+   "population_thousands": 15.9
+  },
+  {
+   "state": "Sarawak",
+   "district": "Sibu",
+   "population_thousands": 257.1
+  },
+  {
+   "state": "Sarawak",
+   "district": "Dalat",
+   "population_thousands": 22.1
+  },
+  {
+   "state": "Sarawak",
+   "district": "Mukah",
+   "population_thousands": 43.0
+  },
+  {
+   "state": "Sarawak",
+   "district": "Kanowit",
+   "population_thousands": 25.6
+  },
+  {
+   "state": "Sarawak",
+   "district": "Bintulu",
+   "population_thousands": 189.3
+  },
+  {
+   "state": "Sarawak",
+   "district": "Tatau",
+   "population_thousands": 32.6
+  },
+  {
+   "state": "Sarawak",
+   "district": "Kapit",
+   "population_thousands": 37.8
+  },
+  {
+   "state": "Sarawak",
+   "district": "Song",
+   "population_thousands": 10.4
+  },
+  {
+   "state": "Sarawak",
+   "district": "Belaga",
+   "population_thousands": 22.7
+  },
+  {
+   "state": "Sarawak",
+   "district": "Miri",
+   "population_thousands": 259.0
+  },
+  {
+   "state": "Sarawak",
+   "district": "Marudi",
+   "population_thousands": 18.9
+  },
+  {
+   "state": "Sarawak",
+   "district": "Limbang",
+   "population_thousands": 46.8
+  },
+  {
+   "state": "Sarawak",
+   "district": "Lawas",
+   "population_thousands": 38.6
+  },
+  {
+   "state": "Sarawak",
+   "district": "Matu",
+   "population_thousands": 16.6
+  },
+  {
+   "state": "Sarawak",
+   "district": "Asajaya",
+   "population_thousands": 35.5
+  },
+  {
+   "state": "Sarawak",
+   "district": "Pakan",
+   "population_thousands": 15.8
+  },
+  {
+   "state": "Sarawak",
+   "district": "Selangau",
+   "population_thousands": 20.8
+  },
+  {
+   "state": "Sarawak",
+   "district": "Tebedu",
+   "population_thousands": 25.6
+  },
+  {
+   "state": "Sarawak",
+   "district": "Pusa",
+   "population_thousands": 20.4
+  },
+  {
+   "state": "Sarawak",
+   "district": "Kabong",
+   "population_thousands": 19.4
+  },
+  {
+   "state": "Sarawak",
+   "district": "Tanjung Manis",
+   "population_thousands": 8.0
+  },
+  {
+   "state": "Sarawak",
+   "district": "Sebauh",
+   "population_thousands": 31.6
+  },
+  {
+   "state": "Sarawak",
+   "district": "Bukit Mabong",
+   "population_thousands": 10.7
+  },
+  {
+   "state": "Sarawak",
+   "district": "Subis",
+   "population_thousands": 55.8
+  },
+  {
+   "state": "Sarawak",
+   "district": "Beluru",
+   "population_thousands": 26.8
+  },
+  {
+   "state": "Sarawak",
+   "district": "Telang Usan",
+   "population_thousands": 17.3
+  },
+  {
+   "state": "Sarawak",
+   "district": "Gedong",
+   "population_thousands": 11.8
+  },
+  {
+   "state": "Sarawak",
+   "district": "Sebuyau",
+   "population_thousands": 12.4
+  },
+  {
+   "state": "Sarawak",
+   "district": "Siburan",
+   "population_thousands": 32.2
+  },
+  {
+   "state": "Sarawak",
+   "district": "Pantu",
+   "population_thousands": 10.7
+  },
+  {
+   "state": "Sarawak",
+   "district": "Lingga",
+   "population_thousands": 8.8
+  },
+  {
+   "state": "Perlis",
+   "district": "Perlis",
+   "population_thousands": 297.3
+  },
+  {
+   "state": "W.P. Kuala Lumpur",
+   "district": "W.P. Kuala Lumpur",
+   "population_thousands": 2082.3
+  },
+  {
+   "state": "W.P. Labuan",
+   "district": "W.P. Labuan",
+   "population_thousands": 101.1
+  },
+  {
+   "state": "W.P. Putrajaya",
+   "district": "W.P. Putrajaya",
+   "population_thousands": 121.4
+  }
+ ]
+}

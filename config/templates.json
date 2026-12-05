@@ -1,0 +1,22 @@
+{
+  "ask_still_here": {
+    "ms": "Hai {buyer_name}, pesanan {order_id} ({items}) dijadualkan ke {district}. Kawasan itu sedang mengalami {disruption}. Adakah anda masih di alamat {address_line}? Balas \"ya\" atau beritahu lokasi anda sekarang. (Mesej automatik; lokasi anda hanya digunakan untuk pesanan ini.)",
+    "en": "Hi {buyer_name}, order {order_id} ({items}) is on its way to {district}. That area is affected by {disruption}. Are you still at {address_line}? Reply \"yes\" or tell us where you are now. (Automated message; your location is used only for this order.)"
+  },
+  "new_promise_date": {
+    "ms": "Hai {buyer_name}, pesanan {order_id} ditahan di hab kerana {disruption}. Tarikh penghantaran baharu: {promise_date}. Tiada tindakan diperlukan.",
+    "en": "Hi {buyer_name}, order {order_id} is held at the hub because of {disruption}. New delivery date: {promise_date}. No action needed."
+  },
+  "confirm_redirect": {
+    "ms": "Terima kasih. Pesanan {order_id} akan dihantar ke {new_place}. Tarikh: {promise_date}.",
+    "en": "Thank you. Order {order_id} will be delivered to {new_place}. Date: {promise_date}."
+  },
+  "confirm_deliver": {
+    "ms": "Terima kasih. Pesanan {order_id} diteruskan seperti biasa.",
+    "en": "Thank you. Order {order_id} continues as planned."
+  },
+  "confirm_hold": {
+    "ms": "Terima kasih. Pesanan {order_id} kekal di hab selagi {district} terjejas oleh {disruption}; tiada penghantaran ke kawasan itu buat masa ini. Tarikh: {promise_date}.",
+    "en": "Thank you. Order {order_id} stays at the hub while {district} is affected by {disruption}; nothing is delivered into that area for now. Date: {promise_date}."
+  }
+}

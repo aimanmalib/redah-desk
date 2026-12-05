@@ -1,0 +1,402 @@
+
+
+
+<style>
+/* ekon
+.responstable {
+	font-size: 11.4px;
+	margin: 1em 0;
+	width: 100%;
+	background: #FFF;
+	color: #024457;
+	border-radius: 10px;
+	border: 1px solid #167F92;
+	overflow: hidden;
+  margin: 0px;
+  } */
+  #normaltable1 tr {
+	border-top: 1px solid #167F92;
+	border-bottom: 1px solid #167F92;
+  }
+  #normaltable1 tr:nth-child(odd) {
+	background-color: #EAF3F3;
+  }
+  #normaltable1 th {
+	border: 1px solid;
+	color: #FFF;
+  font-size: 14.2px;
+  text-align: center;
+  padding: 5px;
+  }
+#normaltable1 td{
+  text-align: center;
+  font-size: 14px;
+  border: 1px solid #a6a6a6;
+}
+  #normaltable2 tr {
+	border-top: 1px solid #167F92;
+	border-bottom: 1px solid #167F92;
+  }
+  #normaltable2 tr:nth-child(odd) {
+	background-color: #EAF3F3;
+  }
+  #normaltable2 th {
+	border: 1px solid;
+	color: #FFF;
+  font-size: 14.2px;
+  text-align: center;
+  padding: 5px;
+  }
+  #normaltable2 td{
+  text-align: center;
+  font-size: 14px;
+  border: 1px solid #a6a6a6;
+}
+#normal{
+  background-color: #008000;
+  color: black;
+  font-weight: bold;
+}
+#alert{
+  background-color: #ffff00;
+  color: black;
+  font-weight: bold;
+}
+#warning{
+  background-color: #ffa500;
+  color: black;
+  font-weight: bold;
+}
+#danger{
+  background-color: #ff0000;
+  color: white;
+  font-weight: bold;
+}
+#district1{
+	cursor:pointer;
+  color:#4d79ff;
+}
+.box{
+  width: 450px;
+   height: 80px;
+   border: ridge;
+   float: right;
+  padding: 10px;
+  box-shadow: 4px 4px #888888;
+  margin-bottom: 10px;
+}
+.horiz > li {
+  display: inline;
+  padding-right: 20px;
+}
+.legend {
+  vertical-align:top;
+  padding-left:15px;
+  list-style: none;
+  float: right;
+}
+#wl{
+  color: black;
+  text-decoration: underline;
+}
+#wldanger{
+  color: white;
+  text-decoration: underline;
+}
+
+</style>
+
+
+      <div class='custyle' style='overflow: auto;'>
+      <table class='normaltable-fluid' border='1' id='normaltable1'>
+      <thead>
+  		<tr>
+    <tr>
+    <th rowspan = '2' style='background-color: #2d7fc7;'>No.</th><th rowspan = '2' style='background-color: #2d7fc7;'>Station ID</th><th rowspan = '2' style='background-color: #2d7fc7; width: 15%;'>Station Name</th>
+    <th rowspan = '2' style='background-color: #2d7fc7;'>District</th>
+    <th rowspan = '2' style='background-color: #2d7fc7;'>Main Basin</th>
+    <th rowspan = '2' style='background-color: #2d7fc7;'>Sub River Basin</th>
+    <th rowspan = '2' style='background-color: #2d7fc7;'>Last Updated</th>
+    <th rowspan = '2' style='background-color: #2d7fc7;'>Water Level (m)<br>(Graph)</th>
+    <th colspan = '4' class='text-center' style='background-color: #2d7fc7;'>Threshold</th>
+    </tr>
+    <tr>
+    <th style='background-color: #2d7fc7;'>Normal	</th>
+    <th id='alert' style='color:black;'>Alert</th>
+    <th id='warning' style='color:black;'>Warning</th>
+    <th id='danger' style='color:black;'>Danger</th>
+		</tr>
+    </thead>
+    <tbody>
+
+    <tr  class='item'><td data-th='No'>1</td><td data-th='Station ID'>2318404</td><td data-th='Station Name'>Permai Jaya</td><td data-th='District'>Sibu</td><td data-th='Main Basin (mm)'>Batang Rajang</td><td data-th='Sub River Basin (mm)'>Sg. Seduan</td><td data-th='Last Update'>17/11/2026 12:45</td><td data-th='wl'>
+          <a href='/index.php/wl-graph/?stationid=18971' id='wl' target='_blank'>
+          2.47</a></td><td data-th='Normal'>2.00</td><td data-th='Alert'>3.10</td><td data-th='Warning'>3.40</td><td data-th='Danger'>3.70</td></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr><tr  class='item'><td data-th='No'>2</td><td data-th='Station ID'>1599401</td><td data-th='Station Name'>Ulu Batang Kayan</td><td data-th='District'>Kuching</td><td data-th='Main Basin (mm)'>Batang Kayan</td><td data-th='Sub River Basin (mm)'>Btg. Kayan</td><td data-th='Last Update'>17/11/2026 12:45</td><td data-th='wl'>
+          <a href='/index.php/wl-graph/?stationid=1599001_' id='wl' target='_blank'>
+          3.58</a></td><td data-th='Normal'>3.00</td><td data-th='Alert'>13.00</td><td data-th='Warning'>14.00</td><td data-th='Danger'>15.00</td></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr><tr  class='item'><td data-th='No'>3</td><td data-th='Station ID'>1102401</td><td data-th='Station Name'>Aman 5 Bridge</td><td data-th='District'>Kuching</td><td data-th='Main Basin (mm)'>Sungai Sarawak</td><td data-th='Sub River Basin (mm)'>Sg. Semadang</td><td data-th='Last Update'>17/11/2026 12:45</td><td data-th='wl'>
+          <a href='/index.php/wl-graph/?stationid=1102002_' id='wl' target='_blank'>
+          31.09</a></td><td data-th='Normal'>31.20</td><td data-th='Alert'>37.40</td><td data-th='Warning'>37.58</td><td data-th='Danger'>38.00</td></tr></tr></tr></tr></tr></tr><tr  class='item'><td data-th='No'>4</td><td data-th='Station ID'>1200401</td><td data-th='Station Name'>Sungai Pedid</td><td data-th='District'>Kuching</td><td data-th='Main Basin (mm)'>Sungai Sarawak</td><td data-th='Sub River Basin (mm)'>Sg. Spora</td><td data-th='Last Update'>17/11/2026 12:45</td><td data-th='wl'>
+          <a href='/index.php/wl-graph/?stationid=1200002_' id='wl' target='_blank'>
+          14.17</a></td><td data-th='Normal'>14.25</td><td data-th='Alert'>20.53</td><td data-th='Warning'>20.71</td><td data-th='Danger'>21.13</td></tr></tr></tr></tr></tr></tr></tr></tr><tr  class='item'><td data-th='No'>5</td><td data-th='Station ID'>1302428</td><td data-th='Station Name'>Kampung Git</td><td data-th='District'>Kuching</td><td data-th='Main Basin (mm)'>Sungai Sarawak</td><td data-th='Sub River Basin (mm)'>Sg. Sarawak Kiri</td><td data-th='Last Update'>17/11/2026 12:45</td><td data-th='wl'>
+          <a href='/index.php/wl-graph/?stationid=1302078_' id='wl' target='_blank'>
+          4.51</a></td><td data-th='Normal'>5.00</td><td data-th='Alert'>12.29</td><td data-th='Warning'>12.79</td><td data-th='Danger'>13.29</td></tr></tr></tr></tr></tr></tr></tr><tr  class='item'><td data-th='No'>6</td><td data-th='Station ID'>1301427</td><td data-th='Station Name'>Buan Bidi</td><td data-th='District'>Kuching</td><td data-th='Main Basin (mm)'>Sungai Sarawak</td><td data-th='Sub River Basin (mm)'>Sg. Sarawak Kanan</td><td data-th='Last Update'>17/11/2026 12:45</td><td data-th='wl'>
+          <a href='/index.php/wl-graph/?stationid=1301002_' id='wl' target='_blank'>
+          11.13</a></td><td data-th='Normal'>11.51</td><td data-th='Alert'>16.47</td><td data-th='Warning'>17.07</td><td data-th='Danger'>18.07</td></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr><tr  class='item'><td data-th='No'>7</td><td data-th='Station ID'>1400401</td><td data-th='Station Name'>Sungai Opar</td><td data-th='District'>Kuching</td><td data-th='Main Basin (mm)'>Sungai Sarawak</td><td data-th='Sub River Basin (mm)'>Sg. Opar</td><td data-th='Last Update'>17/11/2026 12:45</td><td data-th='wl'>
+          <a href='/index.php/wl-graph/?stationid=1400002_' id='wl' target='_blank'>
+          11.64</a></td><td data-th='Normal'>11.80</td><td data-th='Alert'>15.83</td><td data-th='Warning'>16.01</td><td data-th='Danger'>16.43</td></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr><tr  class='item'><td data-th='No'>8</td><td data-th='Station ID'>1401403</td><td data-th='Station Name'>RTB Bau</td><td data-th='District'>Kuching</td><td data-th='Main Basin (mm)'>Sungai Sarawak</td><td data-th='Sub River Basin (mm)'>Sg. Sarawak Kanan</td><td data-th='Last Update'>17/11/2026 12:45</td><td data-th='wl'>
+          <a href='/index.php/wl-graph/?stationid=1401403' id='wl' target='_blank'>
+          8.33</a></td><td data-th='Normal'>8.50</td><td data-th='Alert'>12.46</td><td data-th='Warning'>12.58</td><td data-th='Danger'>12.86</td></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr><tr  class='item'><td data-th='No'>9</td><td data-th='Station ID'>1401401</td><td data-th='Station Name'>Bau Bridge</td><td data-th='District'>Kuching</td><td data-th='Main Basin (mm)'>Sungai Sarawak</td><td data-th='Sub River Basin (mm)'>Sg. Sarawak Kanan</td><td data-th='Last Update'>17/11/2026 12:45</td><td data-th='wl'>
+          <a href='/index.php/wl-graph/?stationid=1401006_' id='wl' target='_blank'>
+          5.20</a></td><td data-th='Normal'>5.10</td><td data-th='Alert'>12.46</td><td data-th='Warning'>12.58</td><td data-th='Danger'>12.86</td></tr></tr></tr></tr></tr></tr></tr></tr></tr><tr  class='item'><td data-th='No'>10</td><td data-th='Station ID'>1401402</td><td data-th='Station Name'>Buso</td><td data-th='District'>Kuching</td><td data-th='Main Basin (mm)'>Sungai Sarawak</td><td data-th='Sub River Basin (mm)'>Sg. Sarawak Kanan</td><td data-th='Last Update'>17/11/2026 12:45</td><td data-th='wl'>
+          <a href='/index.php/wl-graph/?stationid=1401402' id='wl' target='_blank'>
+          1.37</a></td><td data-th='Normal'>1.00</td><td data-th='Alert'>8.00</td><td data-th='Warning'>10.20</td><td data-th='Danger'>10.70</td></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr><tr  class='item'><td data-th='No'>11</td><td data-th='Station ID'>1402419</td><td data-th='Station Name'>Batu Kitang Telemetry</td><td data-th='District'>Kuching</td><td data-th='Main Basin (mm)'>Sungai Sarawak</td><td data-th='Sub River Basin (mm)'>Sg. Sarawak Kiri</td><td data-th='Last Update'>17/11/2026 12:45</td><td data-th='wl'>
+          <a href='/index.php/wl-graph/?stationid=1402048_' id='wl' target='_blank'>
+          2.00</a></td><td data-th='Normal'>1.85</td><td data-th='Alert'>3.00</td><td data-th='Warning'>4.50</td><td data-th='Danger'>5.00</td></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr><tr  class='item'><td data-th='No'>12</td><td data-th='Station ID'>1502404</td><td data-th='Station Name'>Batu Kawa Bridge</td><td data-th='District'>Kuching</td><td data-th='Main Basin (mm)'>Sungai Sarawak</td><td data-th='Sub River Basin (mm)'>Sg. Sarawak</td><td data-th='Last Update'>17/11/2026 12:45</td><td data-th='wl'>
+          <a href='/index.php/wl-graph/?stationid=1502005_' id='wl' target='_blank'>
+          0.87</a></td><td data-th='Normal'>0.68</td><td data-th='Alert'>2.50</td><td data-th='Warning'>3.00</td><td data-th='Danger'>4.20</td></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr><tr  class='item'><td data-th='No'>13</td><td data-th='Station ID'>1502402</td><td data-th='Station Name'>Desa Wira</td><td data-th='District'>Kuching</td><td data-th='Main Basin (mm)'>Sungai Sarawak</td><td data-th='Sub River Basin (mm)'>Sg. Sarawak</td><td data-th='Last Update'>17/11/2026 12:45</td><td data-th='wl'>
+          <a href='/index.php/wl-graph/?stationid=1502402_' id='wl' target='_blank'>
+          0.45</a></td><td data-th='Normal'>0.35</td><td data-th='Alert'>2.50</td><td data-th='Warning'>3.00</td><td data-th='Danger'>3.50</td></tr></tr></tr></tr></tr></tr></tr></tr></tr><tr  class='item'><td data-th='No'>14</td><td data-th='Station ID'>1503434</td><td data-th='Station Name'>Central Park</td><td data-th='District'>Kuching</td><td data-th='Main Basin (mm)'>Sungai Sarawak</td><td data-th='Sub River Basin (mm)'>Sg. Maong</td><td data-th='Last Update'>17/11/2026 12:45</td><td data-th='wl'>
+          <a href='/index.php/wl-graph/?stationid=1503434_' id='wl' target='_blank'>
+          0.31</a></td><td data-th='Normal'>0.20</td><td data-th='Alert'>2.50</td><td data-th='Warning'>3.00</td><td data-th='Danger'>3.50</td></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr><tr  class='item'><td data-th='No'>15</td><td data-th='Station ID'>1502435</td><td data-th='Station Name'>Kuala Maong</td><td data-th='District'>Kuching</td><td data-th='Main Basin (mm)'>Sungai Sarawak</td><td data-th='Sub River Basin (mm)'>Sg. Maong</td><td data-th='Last Update'>17/11/2026 12:45</td><td data-th='wl'>
+          <a href='/index.php/wl-graph/?stationid=1502435_' id='wl' target='_blank'>
+          0.12</a></td><td data-th='Normal'>0.25</td><td data-th='Alert'>2.00</td><td data-th='Warning'>2.40</td><td data-th='Danger'>2.80</td></tr></tr></tr></tr></tr></tr></tr><tr  class='item'><td data-th='No'>16</td><td data-th='Station ID'>1503407</td><td data-th='Station Name'>Satok B</td><td data-th='District'>Kuching</td><td data-th='Main Basin (mm)'>Sungai Sarawak</td><td data-th='Sub River Basin (mm)'>Sg. Sibu</td><td data-th='Last Update'>17/11/2026 12:45</td><td data-th='wl'>
+          <a href='/index.php/wl-graph/?stationid=1503015_' id='wl' target='_blank'>
+          -0.11</a></td><td data-th='Normal'>-0.30</td><td data-th='Alert'>2.40</td><td data-th='Warning'>2.52</td><td data-th='Danger'>2.80</td></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr><tr  class='item'><td data-th='No'>17</td><td data-th='Station ID'>1503406</td><td data-th='Station Name'>Padungan</td><td data-th='District'>Kuching</td><td data-th='Main Basin (mm)'>Sungai Sarawak</td><td data-th='Sub River Basin (mm)'>Sg. Sarawak</td><td data-th='Last Update'>17/11/2026 12:45</td><td data-th='wl'>
+          <a href='/index.php/wl-graph/?stationid=1503014_' id='wl' target='_blank'>
+          0.07</a></td><td data-th='Normal'>0.50</td><td data-th='Alert'>2.60</td><td data-th='Warning'>2.81</td><td data-th='Danger'>3.30</td></tr></tr></tr></tr></tr></tr><tr  class='item'><td data-th='No'>18</td><td data-th='Station ID'>1504403</td><td data-th='Station Name'>Barrage</td><td data-th='District'>Kuching</td><td data-th='Main Basin (mm)'>Sungai Sarawak</td><td data-th='Sub River Basin (mm)'>Sg. Sarawak</td><td data-th='Last Update'>17/11/2026 12:45</td><td data-th='wl'>
+          <a href='/index.php/wl-graph/?stationid=1504001_' id='wl' target='_blank'>
+          -0.31</a></td><td data-th='Normal'>0.06</td><td data-th='Alert'>2.80</td><td data-th='Warning'>2.92</td><td data-th='Danger'>3.20</td></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr><tr  class='item'><td data-th='No'>19</td><td data-th='Station ID'>1502405</td><td data-th='Station Name'>Sungai Tengah</td><td data-th='District'>Kuching</td><td data-th='Main Basin (mm)'>Sungai Sarawak</td><td data-th='Sub River Basin (mm)'>Sg. Tengah</td><td data-th='Last Update'>17/11/2026 12:45</td><td data-th='wl'>
+          <a href='/index.php/wl-graph/?stationid=1502006_' id='wl' target='_blank'>
+          4.55</a></td><td data-th='Normal'>4.35</td><td data-th='Alert'>7.10</td><td data-th='Warning'>7.40</td><td data-th='Danger'>7.70</td></tr><tr  class='item'><td data-th='No'>20</td><td data-th='Station ID'>1502403</td><td data-th='Station Name'>Malihah</td><td data-th='District'>Kuching</td><td data-th='Main Basin (mm)'>Sungai Sarawak</td><td data-th='Sub River Basin (mm)'>Sg. Minjap</td><td data-th='Last Update'>17/11/2026 12:45</td><td data-th='wl'>
+          <a href='/index.php/wl-graph/?stationid=1502004_' id='wl' target='_blank'>
+          2.97</a></td><td data-th='Normal'>2.80</td><td data-th='Alert'>6.80</td><td data-th='Warning'>7.10</td><td data-th='Danger'>7.40</td></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr><tr  class='item'><td data-th='No'>21</td><td data-th='Station ID'>1601401</td><td data-th='Station Name'>Kampung Rayu</td><td data-th='District'>Kuching</td><td data-th='Main Basin (mm)'>Sungai Sarawak</td><td data-th='Sub River Basin (mm)'>Sg. Rayu</td><td data-th='Last Update'>17/11/2026 12:45</td><td data-th='wl'>
+          <a href='/index.php/wl-graph/?stationid=1601001_' id='wl' target='_blank'>
+          2.27</a></td><td data-th='Normal'>2.30</td><td data-th='Alert'>10.30</td><td data-th='Warning'>10.90</td><td data-th='Danger'>11.50</td></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr><tr  class='item'><td data-th='No'>22</td><td data-th='Station ID'>1602402</td><td data-th='Station Name'>Kampung Salak</td><td data-th='District'>Kuching</td><td data-th='Main Basin (mm)'>Sungai Sarawak</td><td data-th='Sub River Basin (mm)'>Btg. Salak</td><td data-th='Last Update'>17/11/2026 12:45</td><td data-th='wl'>
+          <a href='/index.php/wl-graph/?stationid=1602402_' id='wl' target='_blank'>
+          -1.40</a></td><td data-th='Normal'>-0.40</td><td data-th='Alert'>3.40</td><td data-th='Warning'>3.60</td><td data-th='Danger'>3.80</td></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr><tr  class='item'><td data-th='No'>23</td><td data-th='Station ID'>1304439</td><td data-th='Station Name'>Batu Gong</td><td data-th='District'>Serian</td><td data-th='Main Basin (mm)'>Batang Samarahan</td><td data-th='Sub River Basin (mm)'>Sg. Tuang</td><td data-th='Last Update'>17/11/2026 12:45</td><td data-th='wl'>
+          <a href='/index.php/wl-graph/?stationid=1304439_' id='wl' target='_blank'>
+          2.60</a></td><td data-th='Normal'>2.41</td><td data-th='Alert'>4.56</td><td data-th='Warning'>5.90</td><td data-th='Danger'>6.50</td></tr><tr  class='item'><td data-th='No'>24</td><td data-th='Station ID'>1004438</td><td data-th='Station Name'>Krusen</td><td data-th='District'>Serian</td><td data-th='Main Basin (mm)'>Batang Sadong</td><td data-th='Sub River Basin (mm)'>Sg. Batang Kayan</td><td data-th='Last Update'>17/11/2026 12:45</td><td data-th='wl'>
+          <a href='/index.php/wl-graph/?stationid=1004001_' id='wl' target='_blank'>
+          10.94</a></td><td data-th='Normal'>11.93</td><td data-th='Alert'>15.20</td><td data-th='Warning'>16.80</td><td data-th='Danger'>17.40</td></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr><tr  class='item'><td data-th='No'>25</td><td data-th='Station ID'>1105401</td><td data-th='Station Name'>Serian</td><td data-th='District'>Serian</td><td data-th='Main Basin (mm)'>Batang Sadong</td><td data-th='Sub River Basin (mm)'>Sg. Batang Kayan</td><td data-th='Last Update'>17/11/2026 12:45</td><td data-th='wl'>
+          <a href='/index.php/wl-graph/?stationid=1105027_' id='wl' target='_blank'>
+          2.54</a></td><td data-th='Normal'>3.80</td><td data-th='Alert'>8.30</td><td data-th='Warning'>8.60</td><td data-th='Danger'>9.00</td></tr></tr></tr></tr></tr></tr><tr  class='item'><td data-th='No'>26</td><td data-th='Station ID'>101286</td><td data-th='Station Name'>8th Mile</td><td data-th='District'>Samarahan</td><td data-th='Main Basin (mm)'>Batang Samarahan</td><td data-th='Sub River Basin (mm)'>Btg. Samarahan</td><td data-th='Last Update'>17/11/2026 12:45</td><td data-th='wl'>
+          <a href='/index.php/wl-graph/?stationid=26614' id='wl' target='_blank'>
+          5.22</a></td><td data-th='Normal'>5.20</td><td data-th='Alert'>7.04</td><td data-th='Warning'>8.64</td><td data-th='Danger'>9.45</td></tr></tr></tr><tr  class='item'><td data-th='No'>27</td><td data-th='Station ID'>1503408</td><td data-th='Station Name'>Mid Sungai Kuap</td><td data-th='District'>Samarahan</td><td data-th='Main Basin (mm)'>Sungai Sarawak</td><td data-th='Sub River Basin (mm)'>Sg. Kuap</td><td data-th='Last Update'>17/11/2026 12:45</td><td data-th='wl'>
+          <a href='/index.php/wl-graph/?stationid=1503009_' id='wl' target='_blank'>
+          -0.08</a></td><td data-th='Normal'>0.60</td><td data-th='Alert'>3.00</td><td data-th='Warning'>3.30</td><td data-th='Danger'>3.80</td></tr></tr></tr></tr></tr><tr  class='item'><td data-th='No'>28</td><td data-th='Station ID'>1506401</td><td data-th='Station Name'>Asajaya Water Intake</td><td data-th='District'>Samarahan</td><td data-th='Main Basin (mm)'>Batang Samarahan</td><td data-th='Sub River Basin (mm)'>Sg. Moyan</td><td data-th='Last Update'>17/11/2026 12:45</td><td data-th='wl'>
+          <a href='/index.php/wl-graph/?stationid=1506401_' id='wl' target='_blank'>
+          1.38</a></td><td data-th='Normal'>1.65</td><td data-th='Alert'>3.62</td><td data-th='Warning'>4.12</td><td data-th='Danger'>4.72</td></tr></tr></tr></tr></tr></tr><tr  class='item'><td data-th='No'>29</td><td data-th='Station ID'>1206401</td><td data-th='Station Name'>Gedong</td><td data-th='District'>Samarahan</td><td data-th='Main Basin (mm)'>Batang Sadong</td><td data-th='Sub River Basin (mm)'>Btg. Kerang</td><td data-th='Last Update'>17/11/2026 12:45</td><td data-th='wl'>
+          <a href='/index.php/wl-graph/?stationid=1206089_' id='wl' target='_blank'>
+          3.51</a></td><td data-th='Normal'>1.90</td><td data-th='Alert'>4.82</td><td data-th='Warning'>5.90</td><td data-th='Danger'>6.30</td></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr><tr  class='item'><td data-th='No'>30</td><td data-th='Station ID'>1519401</td><td data-th='Station Name'>Bau Sungai</td><td data-th='District'>Sri Aman</td><td data-th='Main Basin (mm)'>Batang Lupar</td><td data-th='Sub River Basin (mm)'>Btg. Sekerang</td><td data-th='Last Update'>17/11/2026 12:45</td><td data-th='wl'>
+          <a href='/index.php/wl-graph/?stationid=1519001_' id='wl' target='_blank'>
+          13.67</a></td><td data-th='Normal'>13.30</td><td data-th='Alert'>16.00</td><td data-th='Warning'>17.00</td><td data-th='Danger'>20.00</td></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr><tr  class='item'><td data-th='No'>31</td><td data-th='Station ID'>1116402</td><td data-th='Station Name'>Engkilili JKR Wharf</td><td data-th='District'>Sri Aman</td><td data-th='Main Basin (mm)'>Batang Lupar</td><td data-th='Sub River Basin (mm)'>Btg. Lupar</td><td data-th='Last Update'>17/11/2026 12:45</td><td data-th='wl'>
+          <a href='/index.php/wl-graph/?stationid=26127' id='wl' target='_blank'>
+          5.42</a></td><td data-th='Normal'>6.00</td><td data-th='Alert'>8.80</td><td data-th='Warning'>9.43</td><td data-th='Danger'>9.79</td></tr></tr></tr><tr  class='item'><td data-th='No'>32</td><td data-th='Station ID'>1214403</td><td data-th='Station Name'>Sri Aman Telemetry</td><td data-th='District'>Sri Aman</td><td data-th='Main Basin (mm)'>Batang Lupar</td><td data-th='Sub River Basin (mm)'>Btg. Lupar</td><td data-th='Last Update'>17/11/2026 12:45</td><td data-th='wl'>
+          <a href='/index.php/wl-graph/?stationid=1214003_' id='wl' target='_blank'>
+          2.52</a></td><td data-th='Normal'>3.00</td><td data-th='Alert'>4.90</td><td data-th='Warning'>5.20</td><td data-th='Danger'>5.50</td></tr></tr></tr></tr><tr  class='item'><td data-th='No'>33</td><td data-th='Station ID'>1111401</td><td data-th='Station Name'>Pantu</td><td data-th='District'>Sri Aman</td><td data-th='Main Basin (mm)'>Batang Lupar</td><td data-th='Sub River Basin (mm)'>Btg. Seterap</td><td data-th='Last Update'>17/11/2026 12:45</td><td data-th='wl'>
+          <a href='/index.php/wl-graph/?stationid=1111008_' id='wl' target='_blank'>
+          4.13</a></td><td data-th='Normal'>1.80</td><td data-th='Alert'>4.90</td><td data-th='Warning'>5.58</td><td data-th='Danger'>6.30</td></tr></tr></tr></tr></tr></tr></tr><tr  class='item'><td data-th='No'>34</td><td data-th='Station ID'>1415401</td><td data-th='Station Name'>Nanga Lubau</td><td data-th='District'>Betong</td><td data-th='Main Basin (mm)'>Batang Saribas</td><td data-th='Sub River Basin (mm)'>Btg. Layar</td><td data-th='Last Update'>17/11/2026 12:45</td><td data-th='wl'>
+          <a href='/index.php/wl-graph/?stationid=1415001_' id='wl' target='_blank'>
+          1.40</a></td><td data-th='Normal'>1.25</td><td data-th='Alert'>9.32</td><td data-th='Warning'>10.32</td><td data-th='Danger'>10.92</td></tr></tr></tr><tr  class='item'><td data-th='No'>35</td><td data-th='Station ID'>1515401</td><td data-th='Station Name'>Nanga Samu</td><td data-th='District'>Betong</td><td data-th='Main Basin (mm)'>Batang Saribas</td><td data-th='Sub River Basin (mm)'>Btg. Paku</td><td data-th='Last Update'>17/11/2026 12:45</td><td data-th='wl'>
+          <a href='/index.php/wl-graph/?stationid=1515401_' id='wl' target='_blank'>
+          3.53</a></td><td data-th='Normal'>4.20</td><td data-th='Alert'>7.49</td><td data-th='Warning'>8.09</td><td data-th='Danger'>9.79</td></tr></tr></tr></tr></tr></tr><tr  class='item'><td data-th='No'>36</td><td data-th='Station ID'>1415404</td><td data-th='Station Name'>Betong</td><td data-th='District'>Betong</td><td data-th='Main Basin (mm)'>Batang Saribas</td><td data-th='Sub River Basin (mm)'>Btg. Layar</td><td data-th='Last Update'>17/11/2026 12:45</td><td data-th='wl'>
+          <a href='/index.php/wl-graph/?stationid=1415004_' id='wl' target='_blank'>
+          2.42</a></td><td data-th='Normal'>2.80</td><td data-th='Alert'>4.86</td><td data-th='Warning'>5.16</td><td data-th='Danger'>5.76</td></tr></tr></tr></tr></tr><tr  class='item'><td data-th='No'>37</td><td data-th='Station ID'>1714401</td><td data-th='Station Name'>Kaki Wong</td><td data-th='District'>Betong</td><td data-th='Main Basin (mm)'>Batang Krian</td><td data-th='Sub River Basin (mm)'>Btg. Krian</td><td data-th='Last Update'>17/11/2026 12:45</td><td data-th='wl'>
+          <a href='/index.php/wl-graph/?stationid=26128' id='wl' target='_blank'>
+          -0.67</a></td><td data-th='Normal'>-0.84</td><td data-th='Alert'>5.13</td><td data-th='Warning'>5.73</td><td data-th='Danger'>6.33</td></tr></tr><tr  class='item'><td data-th='No'>38</td><td data-th='Station ID'>1812401</td><td data-th='Station Name'>Roban</td><td data-th='District'>Betong</td><td data-th='Main Basin (mm)'>Batang Krian</td><td data-th='Sub River Basin (mm)'>Sg. Sebelak</td><td data-th='Last Update'>17/11/2026 12:45</td><td data-th='wl'>
+          <a href='/index.php/wl-graph/?stationid=1812001_' id='wl' target='_blank'>
+          3.02</a></td><td data-th='Normal'>2.77</td><td data-th='Alert'>4.60</td><td data-th='Warning'>5.00</td><td data-th='Danger'>5.20</td></tr></tr></tr></tr></tr></tr><tr  class='item'><td data-th='No'>39</td><td data-th='Station ID'>2939401</td><td data-th='Station Name'>Sambop B</td><td data-th='District'>Kapit</td><td data-th='Main Basin (mm)'>Batang Rajang</td><td data-th='Sub River Basin (mm)'>Btg. Belaga</td><td data-th='Last Update'>17/11/2026 12:45</td><td data-th='wl'>
+          <a href='/index.php/wl-graph/?stationid=2939002_' id='wl' target='_blank'>
+          9.69</a></td><td data-th='Normal'>6.00</td><td data-th='Alert'>15.86</td><td data-th='Warning'>16.85</td><td data-th='Danger'>19.12</td></tr></tr></tr></tr></tr></tr></tr></tr><tr  class='item'><td data-th='No'>40</td><td data-th='Station ID'>2737402</td><td data-th='Station Name'>Giam Pasang B</td><td data-th='District'>Kapit</td><td data-th='Main Basin (mm)'>Batang Rajang</td><td data-th='Sub River Basin (mm)'>Btg. Belaga</td><td data-th='Last Update'>17/11/2026 12:45</td><td data-th='wl'>
+          <a href='/index.php/wl-graph/?stationid=2737002_' id='wl' target='_blank'>
+          3.67</a></td><td data-th='Normal'>3.00</td><td data-th='Alert'>5.00</td><td data-th='Warning'>5.50</td><td data-th='Danger'>6.00</td></tr><tr  class='item'><td data-th='No'>41</td><td data-th='Station ID'>2737413</td><td data-th='Station Name'>Belaga</td><td data-th='District'>Kapit</td><td data-th='Main Basin (mm)'>Batang Rajang</td><td data-th='Sub River Basin (mm)'>Btg. Belaga</td><td data-th='Last Update'>17/11/2026 12:45</td><td data-th='wl'>
+          <a href='/index.php/wl-graph/?stationid=2737103_' id='wl' target='_blank'>
+          43.96</a></td><td data-th='Normal'>41.06</td><td data-th='Alert'>47.30</td><td data-th='Warning'>50.90</td><td data-th='Danger'>52.00</td></tr></tr></tr></tr><tr  class='item'><td data-th='No'>42</td><td data-th='Station ID'>2333401</td><td data-th='Station Name'>Punan Bah B</td><td data-th='District'>Kapit</td><td data-th='Main Basin (mm)'>Batang Rajang</td><td data-th='Sub River Basin (mm)'>Btg. Belaga</td><td data-th='Last Update'>17/11/2026 12:45</td><td data-th='wl'>
+          <a href='/index.php/wl-graph/?stationid=2333002_' id='wl' target='_blank'>
+          7.19</a></td><td data-th='Normal'>5.37</td><td data-th='Alert'>9.00</td><td data-th='Warning'>10.00</td><td data-th='Danger'>11.00</td></tr></tr></tr></tr></tr></tr></tr></tr></tr><tr  class='item'><td data-th='No'>43</td><td data-th='Station ID'>1836401</td><td data-th='Station Name'>Nanga Entawau</td><td data-th='District'>Kapit</td><td data-th='Main Basin (mm)'>Batang Rajang</td><td data-th='Sub River Basin (mm)'>Btg. Baleh</td><td data-th='Last Update'>17/11/2026 12:45</td><td data-th='wl'>
+          <a href='/index.php/wl-graph/?stationid=1836042_' id='wl' target='_blank'>
+          8.43</a></td><td data-th='Normal'>6.20</td><td data-th='Alert'>11.30</td><td data-th='Warning'>12.30</td><td data-th='Danger'>12.80</td></tr></tr></tr><tr  class='item'><td data-th='No'>44</td><td data-th='Station ID'>1834401</td><td data-th='Station Name'>Gaat B</td><td data-th='District'>Kapit</td><td data-th='Main Basin (mm)'>Batang Rajang</td><td data-th='Sub River Basin (mm)'>Btg. Baleh</td><td data-th='Last Update'>17/11/2026 12:45</td><td data-th='wl'>
+          <a href='/index.php/wl-graph/?stationid=1834002_' id='wl' target='_blank'>
+          33.59</a></td><td data-th='Normal'>32.00</td><td data-th='Alert'>42.50</td><td data-th='Warning'>44.50</td><td data-th='Danger'>46.50</td></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr><tr  class='item'><td data-th='No'>45</td><td data-th='Station ID'>2029403</td><td data-th='Station Name'>Kapit Town</td><td data-th='District'>Kapit</td><td data-th='Main Basin (mm)'>Batang Rajang</td><td data-th='Sub River Basin (mm)'>Btg. Rajang</td><td data-th='Last Update'>17/11/2026 12:45</td><td data-th='wl' id='alert'>
+          <a href='/index.php/wl-graph/?stationid=2029003_' id='wl' target='_blank'>
+          12.96</a></td><td data-th='Normal'>10.00</td><td data-th='Alert'>11.90</td><td data-th='Warning'>14.55</td><td data-th='Danger'>15.30</td></tr></tr></tr><tr  class='item'><td data-th='No'>46</td><td data-th='Station ID'>2026401</td><td data-th='Station Name'>Nanga Sebatu</td><td data-th='District'>Kapit</td><td data-th='Main Basin (mm)'>Batang Rajang</td><td data-th='Sub River Basin (mm)'>Btg. Rajang</td><td data-th='Last Update'>17/11/2026 12:45</td><td data-th='wl' id='alert'>
+          <a href='/index.php/wl-graph/?stationid=2026001_' id='wl' target='_blank'>
+          13.36</a></td><td data-th='Normal'>5.00</td><td data-th='Alert'>11.00</td><td data-th='Warning'>14.00</td><td data-th='Danger'>15.00</td></tr></tr></tr></tr><tr  class='item'><td data-th='No'>47</td><td data-th='Station ID'>2025401</td><td data-th='Station Name'>Song B</td><td data-th='District'>Kapit</td><td data-th='Main Basin (mm)'>Batang Rajang</td><td data-th='Sub River Basin (mm)'>Sg. Katibas</td><td data-th='Last Update'>17/11/2026 12:45</td><td data-th='wl' id='alert'>
+          <a href='/index.php/wl-graph/?stationid=2025012_' id='wl' target='_blank'>
+          10.61</a></td><td data-th='Normal'>5.59</td><td data-th='Alert'>10.59</td><td data-th='Warning'>11.59</td><td data-th='Danger'>12.59</td></tr></tr><tr  class='item'><td data-th='No'>48</td><td data-th='Station ID'>2023401</td><td data-th='Station Name'>Nanga Kabah</td><td data-th='District'>Sibu</td><td data-th='Main Basin (mm)'>Batang Rajang</td><td data-th='Sub River Basin (mm)'>Btg. Rajang</td><td data-th='Last Update'>17/11/2026 12:45</td><td data-th='wl'>
+          <a href='/index.php/wl-graph/?stationid=2023001_' id='wl' target='_blank'>
+          4.46</a></td><td data-th='Normal'>1.34</td><td data-th='Alert'>6.29</td><td data-th='Warning'>7.04</td><td data-th='Danger'>7.79</td></tr></tr></tr></tr></tr><tr  class='item'><td data-th='No'>49</td><td data-th='Station ID'>2020404</td><td data-th='Station Name'>Nanga Machan B</td><td data-th='District'>Sibu</td><td data-th='Main Basin (mm)'>Batang Rajang</td><td data-th='Sub River Basin (mm)'>Sg. Kanowit</td><td data-th='Last Update'>17/11/2026 12:45</td><td data-th='wl'>
+          <a href='/index.php/wl-graph/?stationid=2020001_' id='wl' target='_blank'>
+          4.51</a></td><td data-th='Normal'>3.00</td><td data-th='Alert'>8.00</td><td data-th='Warning'>9.00</td><td data-th='Danger'>10.00</td></tr></tr><tr  class='item'><td data-th='No'>50</td><td data-th='Station ID'>2121401</td><td data-th='Station Name'>Kanowit Town</td><td data-th='District'>Sibu</td><td data-th='Main Basin (mm)'>Batang Rajang</td><td data-th='Sub River Basin (mm)'>Btg. Rajang</td><td data-th='Last Update'>17/11/2026 12:45</td><td data-th='wl'>
+          <a href='/index.php/wl-graph/?stationid=2121001_' id='wl' target='_blank'>
+          3.94</a></td><td data-th='Normal'>1.80</td><td data-th='Alert'>4.59</td><td data-th='Warning'>4.89</td><td data-th='Danger'>5.59</td></tr><tr  class='item'><td data-th='No'>51</td><td data-th='Station ID'>2119401</td><td data-th='Station Name'>Durin Bazaar</td><td data-th='District'>Sibu</td><td data-th='Main Basin (mm)'>Batang Rajang</td><td data-th='Sub River Basin (mm)'>Btg. Rajang</td><td data-th='Last Update'>17/11/2026 12:45</td><td data-th='wl'>
+          <a href='/index.php/wl-graph/?stationid=2119017_' id='wl' target='_blank'>
+          3.15</a></td><td data-th='Normal'>2.50</td><td data-th='Alert'>3.50</td><td data-th='Warning'>3.80</td><td data-th='Danger'>4.50</td></tr></tr></tr></tr><tr  class='item'><td data-th='No'>52</td><td data-th='Station ID'>2218405</td><td data-th='Station Name'>Stabau</td><td data-th='District'>Sibu</td><td data-th='Main Basin (mm)'>Batang Rajang</td><td data-th='Sub River Basin (mm)'>Btg. Rajang</td><td data-th='Last Update'>17/11/2026 12:45</td><td data-th='wl'>
+          <a href='/index.php/wl-graph/?stationid=2218007_' id='wl' target='_blank'>
+          2.97</a></td><td data-th='Normal'>2.40</td><td data-th='Alert'>3.50</td><td data-th='Warning'>3.74</td><td data-th='Danger'>4.30</td></tr></tr></tr><tr  class='item'><td data-th='No'>53</td><td data-th='Station ID'>2218402</td><td data-th='Station Name'>Sungai Salim B</td><td data-th='District'>Sibu</td><td data-th='Main Basin (mm)'>Batang Rajang</td><td data-th='Sub River Basin (mm)'>Sg. Salim</td><td data-th='Last Update'>17/11/2026 12:45</td><td data-th='wl' id='alert'>
+          <a href='/index.php/wl-graph/?stationid=26139' id='wl' target='_blank'>
+          2.71</a></td><td data-th='Normal'>2.00</td><td data-th='Alert'>2.65</td><td data-th='Warning'>2.80</td><td data-th='Danger'>3.10</td></tr></tr><tr  class='item'><td data-th='No'>54</td><td data-th='Station ID'>2318405</td><td data-th='Station Name'>Jabatan Laut</td><td data-th='District'>Sibu</td><td data-th='Main Basin (mm)'>Batang Rajang</td><td data-th='Sub River Basin (mm)'>Btg. Igan</td><td data-th='Last Update'>17/11/2026 08:45</td><td data-th='wl'>
+          <a href='/index.php/wl-graph/?stationid=2318008_' id='wl' target='_blank'>
+          1.34</a></td><td data-th='Normal'>1.30</td><td data-th='Alert'>2.30</td><td data-th='Warning'>2.48</td><td data-th='Danger'>2.90</td></tr></tr></tr><tr  class='item'><td data-th='No'>55</td><td data-th='Station ID'>2418401</td><td data-th='Station Name'>Rantau Panjang B</td><td data-th='District'>Sibu</td><td data-th='Main Basin (mm)'>Batang Rajang</td><td data-th='Sub River Basin (mm)'>Btg. Igan</td><td data-th='Last Update'>17/11/2026 12:45</td><td data-th='wl'>
+          <a href='/index.php/wl-graph/?stationid=2418014_' id='wl' target='_blank'>
+          0.14</a></td><td data-th='Normal'>0.60</td><td data-th='Alert'>2.00</td><td data-th='Warning'>2.18</td><td data-th='Danger'>2.60</td></tr></tr></tr></tr></tr><tr  class='item'><td data-th='No'>56</td><td data-th='Station ID'>2318403</td><td data-th='Station Name'>Sungai Teku</td><td data-th='District'>Sibu</td><td data-th='Main Basin (mm)'>Batang Rajang</td><td data-th='Sub River Basin (mm)'>Sg. Merah</td><td data-th='Last Update'>17/11/2026 12:45</td><td data-th='wl'>
+          <a href='/index.php/wl-graph/?stationid=2318005_' id='wl' target='_blank'>
+          1.39</a></td><td data-th='Normal'>1.60</td><td data-th='Alert'>2.60</td><td data-th='Warning'>2.78</td><td data-th='Danger'>3.20</td></tr></tr></tr><tr  class='item'><td data-th='No'>57</td><td data-th='Station ID'>2318402</td><td data-th='Station Name'>Ulu Sungai Merah</td><td data-th='District'>Sibu</td><td data-th='Main Basin (mm)'>Batang Rajang</td><td data-th='Sub River Basin (mm)'>Sg. Merah</td><td data-th='Last Update'>17/11/2026 12:45</td><td data-th='wl'>
+          <a href='/index.php/wl-graph/?stationid=25540' id='wl' target='_blank'>
+          1.82</a></td><td data-th='Normal'>1.60</td><td data-th='Alert'>2.20</td><td data-th='Warning'>2.29</td><td data-th='Danger'>2.50</td></tr></tr></tr></tr></tr><tr  class='item'><td data-th='No'>58</td><td data-th='Station ID'>2318427</td><td data-th='Station Name'>Sungai Merah</td><td data-th='District'>Sibu</td><td data-th='Main Basin (mm)'>Batang Rajang</td><td data-th='Sub River Basin (mm)'>Sg. Merah</td><td data-th='Last Update'>17/11/2026 12:45</td><td data-th='wl'>
+          <a href='/index.php/wl-graph/?stationid=2318427_' id='wl' target='_blank'>
+          1.48</a></td><td data-th='Normal'>1.11</td><td data-th='Alert'>2.80</td><td data-th='Warning'>3.00</td><td data-th='Danger'>3.10</td></tr><tr  class='item'><td data-th='No'>59</td><td data-th='Station ID'>2218403</td><td data-th='Station Name'>Sarawak Maritime</td><td data-th='District'>Sibu</td><td data-th='Main Basin (mm)'>Batang Rajang</td><td data-th='Sub River Basin (mm)'>Btg. Rajang</td><td data-th='Last Update'>17/11/2026 12:45</td><td data-th='wl'>
+          <a href='/index.php/wl-graph/?stationid=2218005_' id='wl' target='_blank'>
+          1.05</a></td><td data-th='Normal'>0.60</td><td data-th='Alert'>2.80</td><td data-th='Warning'>2.95</td><td data-th='Danger'>3.30</td></tr></tr></tr></tr></tr><tr  class='item'><td data-th='No'>60</td><td data-th='Station ID'>2218403</td><td data-th='Station Name'>Express Terminal</td><td data-th='District'>Sibu</td><td data-th='Main Basin (mm)'>Batang Rajang</td><td data-th='Sub River Basin (mm)'>Btg. Rajang</td><td data-th='Last Update'>17/11/2026 12:45</td><td data-th='wl'>
+          <a href='/index.php/wl-graph/?stationid=2218004_' id='wl' target='_blank'>
+          1.64</a></td><td data-th='Normal'>0.80</td><td data-th='Alert'>2.50</td><td data-th='Warning'>2.62</td><td data-th='Danger'>2.90</td></tr><tr  class='item'><td data-th='No'>61</td><td data-th='Station ID'>2218402</td><td data-th='Station Name'>Sungai Bidut</td><td data-th='District'>Sibu</td><td data-th='Main Basin (mm)'>Batang Rajang</td><td data-th='Sub River Basin (mm)'>Btg. Rajang</td><td data-th='Last Update'>17/11/2026 12:45</td><td data-th='wl'>
+          <a href='/index.php/wl-graph/?stationid=2218008_' id='wl' target='_blank'>
+          1.91</a></td><td data-th='Normal'>1.40</td><td data-th='Alert'>2.80</td><td data-th='Warning'>2.98</td><td data-th='Danger'>3.40</td></tr></tr></tr></tr><tr  class='item'><td data-th='No'>62</td><td data-th='Station ID'>2216401</td><td data-th='Station Name'>Lebaan</td><td data-th='District'>Sibu</td><td data-th='Main Basin (mm)'>Batang Rajang</td><td data-th='Sub River Basin (mm)'>Btg. Lebaan</td><td data-th='Last Update'>17/11/2026 12:45</td><td data-th='wl'>
+          <a href='/index.php/wl-graph/?stationid=2216001_' id='wl' target='_blank'>
+          2.10</a></td><td data-th='Normal'>2.10</td><td data-th='Alert'>3.40</td><td data-th='Warning'>4.15</td><td data-th='Danger'>4.90</td></tr></tr></tr></tr></tr></tr><tr  class='item'><td data-th='No'>63</td><td data-th='Station ID'>2321401</td><td data-th='Station Name'>Stapang B</td><td data-th='District'>Sibu</td><td data-th='Main Basin (mm)'>Batang Oya</td><td data-th='Sub River Basin (mm)'>Btg. Oya</td><td data-th='Last Update'>17/11/2026 12:45</td><td data-th='wl'>
+          <a href='/index.php/wl-graph/?stationid=2321001_' id='wl' target='_blank'>
+          11.62</a></td><td data-th='Normal'>9.50</td><td data-th='Alert'>12.20</td><td data-th='Warning'>13.20</td><td data-th='Danger'>14.20</td></tr><tr  class='item'><td data-th='No'>64</td><td data-th='Station ID'>2520452</td><td data-th='Station Name'>Tamin</td><td data-th='District'>Sibu</td><td data-th='Main Basin (mm)'>Batang Oya</td><td data-th='Sub River Basin (mm)'>Btg. Oya</td><td data-th='Last Update'>17/11/2026 12:45</td><td data-th='wl'>
+          <a href='/index.php/wl-graph/?stationid=2520052_' id='wl' target='_blank'>
+          3.98</a></td><td data-th='Normal'>5.00</td><td data-th='Alert'>7.00</td><td data-th='Warning'>7.50</td><td data-th='Danger'>8.50</td></tr><tr  class='item'><td data-th='No'>65</td><td data-th='Station ID'>2625402</td><td data-th='Station Name'>Nanga Lemai B</td><td data-th='District'>Sibu</td><td data-th='Main Basin (mm)'>Batang Balingian</td><td data-th='Sub River Basin (mm)'>Sg. Lemai</td><td data-th='Last Update'>17/11/2026 12:45</td><td data-th='wl' id='warning'>
+          <a href='/index.php/wl-graph/?stationid=2625002_' id='wl' target='_blank'>
+          3.70</a></td><td data-th='Normal'>1.80</td><td data-th='Alert'>2.80</td><td data-th='Warning'>3.10</td><td data-th='Danger'>3.80</td></tr><tr  class='item'><td data-th='No'>66</td><td data-th='Station ID'>2523402</td><td data-th='Station Name'>Selangau B</td><td data-th='District'>Sibu</td><td data-th='Main Basin (mm)'>Batang Mukah</td><td data-th='Sub River Basin (mm)'>Btg. Mukah</td><td data-th='Last Update'>17/11/2026 12:45</td><td data-th='wl'>
+          <a href='/index.php/wl-graph/?stationid= 2523001_' id='wl' target='_blank'>
+          12.70</a></td><td data-th='Normal'>12.00</td><td data-th='Alert'>16.90</td><td data-th='Warning'>17.20</td><td data-th='Danger'>17.90</td></tr><tr  class='item'><td data-th='No'>67</td><td data-th='Station ID'>1918401</td><td data-th='Station Name'>Nanga Ayam</td><td data-th='District'>Sarikei</td><td data-th='Main Basin (mm)'>Batang Rajang</td><td data-th='Sub River Basin (mm)'>Sg. Kanowit</td><td data-th='Last Update'>17/11/2026 12:45</td><td data-th='wl'>
+          <a href='/index.php/wl-graph/?stationid=1918401_' id='wl' target='_blank'>
+          8.31</a></td><td data-th='Normal'>7.20</td><td data-th='Alert'>18.45</td><td data-th='Warning'>18.95</td><td data-th='Danger'>19.45</td></tr><tr  class='item'><td data-th='No'>68</td><td data-th='Station ID'>1915401</td><td data-th='Station Name'>Ambas</td><td data-th='District'>Sarikei</td><td data-th='Main Basin (mm)'>Batang Rajang</td><td data-th='Sub River Basin (mm)'>Sg. Sarikei</td><td data-th='Last Update'>17/11/2026 12:45</td><td data-th='wl'>
+          <a href='/index.php/wl-graph/?stationid=1915401_' id='wl' target='_blank'>
+          3.12</a></td><td data-th='Normal'>3.18</td><td data-th='Alert'>6.92</td><td data-th='Warning'>7.42</td><td data-th='Danger'>7.92</td></tr><tr  class='item'><td data-th='No'>69</td><td data-th='Station ID'>2116401</td><td data-th='Station Name'>Bintangor</td><td data-th='District'>Sarikei</td><td data-th='Main Basin (mm)'>Batang Rajang</td><td data-th='Sub River Basin (mm)'>Btg. Rajang</td><td data-th='Last Update'>17/11/2026 12:45</td><td data-th='wl'>
+          <a href='/index.php/wl-graph/?stationid=2116030_' id='wl' target='_blank'>
+          0.46</a></td><td data-th='Normal'>0.30</td><td data-th='Alert'>2.48</td><td data-th='Warning'>2.60</td><td data-th='Danger'>3.30</td></tr><tr  class='item'><td data-th='No'>70</td><td data-th='Station ID'>2115401</td><td data-th='Station Name'>Sarikei DID</td><td data-th='District'>Sarikei</td><td data-th='Main Basin (mm)'>Batang Rajang</td><td data-th='Sub River Basin (mm)'>Btg. Rajang</td><td data-th='Last Update'>17/11/2026 12:45</td><td data-th='wl'>
+          <a href='/index.php/wl-graph/?stationid=2115008_' id='wl' target='_blank'>
+          -0.06</a></td><td data-th='Normal'>0.30</td><td data-th='Alert'>2.70</td><td data-th='Warning'>3.00</td><td data-th='Danger'>3.30</td></tr><tr  class='item'><td data-th='No'>71</td><td data-th='Station ID'>2516401</td><td data-th='Station Name'>Sungai Dausan</td><td data-th='District'>Mukah</td><td data-th='Main Basin (mm)'>Batang Rajang</td><td data-th='Sub River Basin (mm)'>Btg. Paloh</td><td data-th='Last Update'>17/11/2026 12:45</td><td data-th='wl'>
+          <a href='/index.php/wl-graph/?stationid=2516001_' id='wl' target='_blank'>
+          4.01</a></td><td data-th='Normal'>4.00</td><td data-th='Alert'>6.00</td><td data-th='Warning'>6.30</td><td data-th='Danger'>6.60</td></tr><tr  class='item'><td data-th='No'>72</td><td data-th='Station ID'>2514401</td><td data-th='Station Name'>Daro</td><td data-th='District'>Mukah</td><td data-th='Main Basin (mm)'>Batang Rajang</td><td data-th='Sub River Basin (mm)'>Sg. Daro</td><td data-th='Last Update'>17/11/2026 12:45</td><td data-th='wl'>
+          <a href='/index.php/wl-graph/?stationid=2514005_' id='wl' target='_blank'>
+          2.92</a></td><td data-th='Normal'>3.20</td><td data-th='Alert'>5.30</td><td data-th='Warning'>5.60</td><td data-th='Danger'>5.90</td></tr><tr  class='item'><td data-th='No'>73</td><td data-th='Station ID'>2613401</td><td data-th='Station Name'>Mid Bruit</td><td data-th='District'>Mukah</td><td data-th='Main Basin (mm)'>Batang Rajang</td><td data-th='Sub River Basin (mm)'>Btg. Lassa</td><td data-th='Last Update'>17/11/2026 12:45</td><td data-th='wl'>
+          <a href='/index.php/wl-graph/?stationid=2613401_' id='wl' target='_blank'>
+          2.86</a></td><td data-th='Normal'>3.30</td><td data-th='Alert'>4.80</td><td data-th='Warning'>5.10</td><td data-th='Danger'>5.30</td></tr><tr  class='item'><td data-th='No'>74</td><td data-th='Station ID'>2615401</td><td data-th='Station Name'>Matu</td><td data-th='District'>Mukah</td><td data-th='Main Basin (mm)'>Batang Rajang</td><td data-th='Sub River Basin (mm)'>Btg. Matu</td><td data-th='Last Update'>17/11/2026 12:45</td><td data-th='wl'>
+          <a href='/index.php/wl-graph/?stationid=2615009_' id='wl' target='_blank'>
+          1.28</a></td><td data-th='Normal'>1.20</td><td data-th='Alert'>1.74</td><td data-th='Warning'>2.64</td><td data-th='Danger'>3.34</td></tr><tr  class='item'><td data-th='No'>75</td><td data-th='Station ID'>2818401</td><td data-th='Station Name'>Oya Water Works</td><td data-th='District'>Mukah</td><td data-th='Main Basin (mm)'>Batang Oya</td><td data-th='Sub River Basin (mm)'>Btg. Oya</td><td data-th='Last Update'>17/11/2026 12:45</td><td data-th='wl'>
+          <a href='/index.php/wl-graph/?stationid=2818001_' id='wl' target='_blank'>
+          1.87</a></td><td data-th='Normal'>1.40</td><td data-th='Alert'>4.00</td><td data-th='Warning'>4.50</td><td data-th='Danger'>5.00</td></tr><tr  class='item'><td data-th='No'>76</td><td data-th='Station ID'>3025401</td><td data-th='Station Name'>Kuala Balingian</td><td data-th='District'>Mukah</td><td data-th='Main Basin (mm)'>Batang Balingian</td><td data-th='Sub River Basin (mm)'>Btg. Balingian</td><td data-th='Last Update'>17/11/2026 12:45</td><td data-th='wl'>
+          <a href='/index.php/wl-graph/?stationid=3025001_' id='wl' target='_blank'>
+          -1.06</a></td><td data-th='Normal'>-0.16</td><td data-th='Alert'>0.80</td><td data-th='Warning'>1.10</td><td data-th='Danger'>1.40</td></tr><tr  class='item'><td data-th='No'>77</td><td data-th='Station ID'>2629401</td><td data-th='Station Name'>Muput</td><td data-th='District'>Bintulu</td><td data-th='Main Basin (mm)'>Batang Tatau</td><td data-th='Sub River Basin (mm)'>Sg. Anap</td><td data-th='Last Update'>17/11/2026 12:45</td><td data-th='wl'>
+          <a href='/index.php/wl-graph/?stationid=2629401_' id='wl' target='_blank'>
+          3.86</a></td><td data-th='Normal'>0.00</td><td data-th='Alert'>6.50</td><td data-th='Warning'>7.50</td><td data-th='Danger'>8.50</td></tr><tr  class='item'><td data-th='No'>78</td><td data-th='Station ID'>2830401</td><td data-th='Station Name'>Rumah Abua</td><td data-th='District'>Bintulu</td><td data-th='Main Basin (mm)'>Batang Tatau</td><td data-th='Sub River Basin (mm)'>Btg. Tatau</td><td data-th='Last Update'>17/11/2026 12:45</td><td data-th='wl'>
+          <a href='/index.php/wl-graph/?stationid=2830401_' id='wl' target='_blank'>
+          3.58</a></td><td data-th='Normal'>1.69</td><td data-th='Alert'>9.31</td><td data-th='Warning'>10.40</td><td data-th='Danger'>11.31</td></tr><tr  class='item'><td data-th='No'>79</td><td data-th='Station ID'>2828401</td><td data-th='Station Name'>Tatau Town</td><td data-th='District'>Bintulu</td><td data-th='Main Basin (mm)'>Batang Tatau</td><td data-th='Sub River Basin (mm)'>Btg. Tatau</td><td data-th='Last Update'>17/11/2026 12:45</td><td data-th='wl'>
+          <a href='/index.php/wl-graph/?stationid=2828025_' id='wl' target='_blank'>
+          0.62</a></td><td data-th='Normal'>0.25</td><td data-th='Alert'>1.93</td><td data-th='Warning'>2.38</td><td data-th='Danger'>2.97</td></tr><tr  class='item'><td data-th='No'>80</td><td data-th='Station ID'>3028401</td><td data-th='Station Name'>Kuala Tatau</td><td data-th='District'>Bintulu</td><td data-th='Main Basin (mm)'>Batang Tatau</td><td data-th='Sub River Basin (mm)'>Btg. Tatau</td><td data-th='Last Update'>17/11/2026 12:45</td><td data-th='wl'>
+          <a href='/index.php/wl-graph/?stationid=3028001_' id='wl' target='_blank'>
+          -0.69</a></td><td data-th='Normal'>-0.40</td><td data-th='Alert'>0.75</td><td data-th='Warning'>1.05</td><td data-th='Danger'>1.35</td></tr><tr  class='item'><td data-th='No'>81</td><td data-th='Station ID'>3137401</td><td data-th='Station Name'>Tubau</td><td data-th='District'>Bintulu</td><td data-th='Main Basin (mm)'>Batang Kemena</td><td data-th='Sub River Basin (mm)'>Btg. Kemena</td><td data-th='Last Update'>17/11/2026 12:45</td><td data-th='wl'>
+          <a href='/index.php/wl-graph/?stationid=3137021_' id='wl' target='_blank'>
+          6.00</a></td><td data-th='Normal'>3.00</td><td data-th='Alert'>6.20</td><td data-th='Warning'>6.80</td><td data-th='Danger'>7.50</td></tr><tr  class='item'><td data-th='No'>82</td><td data-th='Station ID'>3236401</td><td data-th='Station Name'>Rumah Along</td><td data-th='District'>Bintulu</td><td data-th='Main Basin (mm)'>Batang Kemena</td><td data-th='Sub River Basin (mm)'>Btg. Kemena</td><td data-th='Last Update'>17/11/2026 12:45</td><td data-th='wl'>
+          <a href='/index.php/wl-graph/?stationid=3236001_' id='wl' target='_blank'>
+          4.33</a></td><td data-th='Normal'>1.88</td><td data-th='Alert'>5.00</td><td data-th='Warning'>6.00</td><td data-th='Danger'>7.00</td></tr><tr  class='item'><td data-th='No'>83</td><td data-th='Station ID'>3130401</td><td data-th='Station Name'>Bintulu Kastam Wharf</td><td data-th='District'>Bintulu</td><td data-th='Main Basin (mm)'>Batang Kemena</td><td data-th='Sub River Basin (mm)'>Btg. Kemena</td><td data-th='Last Update'>17/11/2026 12:45</td><td data-th='wl'>
+          <a href='/index.php/wl-graph/?stationid=3130005_' id='wl' target='_blank'>
+          -0.35</a></td><td data-th='Normal'>0.50</td><td data-th='Alert'>1.00</td><td data-th='Warning'>1.60</td><td data-th='Danger'>2.10</td></tr><tr  class='item'><td data-th='No'>84</td><td data-th='Station ID'>3035401</td><td data-th='Station Name'>Kuala Binyo</td><td data-th='District'>Bintulu</td><td data-th='Main Basin (mm)'>Batang Kemena</td><td data-th='Sub River Basin (mm)'>Sg. Binyo</td><td data-th='Last Update'>17/11/2026 12:45</td><td data-th='wl'>
+          <a href='/index.php/wl-graph/?stationid=3035001_' id='wl' target='_blank'>
+          4.30</a></td><td data-th='Normal'>2.60</td><td data-th='Alert'>5.20</td><td data-th='Warning'>5.80</td><td data-th='Danger'>6.00</td></tr><tr  class='item'><td data-th='No'>85</td><td data-th='Station ID'>3330401</td><td data-th='Station Name'>Sungai Sebatang</td><td data-th='District'>Bintulu</td><td data-th='Main Basin (mm)'>Batang Kemena</td><td data-th='Sub River Basin (mm)'>Sg. Sebatang</td><td data-th='Last Update'>17/11/2026 12:45</td><td data-th='wl'>
+          <a href='/index.php/wl-graph/?stationid=3330001' id='wl' target='_blank'>
+          1.99</a></td><td data-th='Normal'>2.50</td><td data-th='Alert'>3.26</td><td data-th='Warning'>4.00</td><td data-th='Danger'>4.26</td></tr><tr  class='item'><td data-th='No'>86</td><td data-th='Station ID'>3132401</td><td data-th='Station Name'>Sebauh</td><td data-th='District'>Bintulu</td><td data-th='Main Basin (mm)'>Batang Kemena</td><td data-th='Sub River Basin (mm)'>Btg. Kemena</td><td data-th='Last Update'>17/11/2026 12:45</td><td data-th='wl'>
+          <a href='/index.php/wl-graph/?stationid=3132023_' id='wl' target='_blank'>
+          0.66</a></td><td data-th='Normal'>0.22</td><td data-th='Alert'>1.27</td><td data-th='Warning'>1.57</td><td data-th='Danger'>1.97</td></tr><tr  class='item'><td data-th='No'>87</td><td data-th='Station ID'>3130402</td><td data-th='Station Name'>Sungai Sibiu</td><td data-th='District'>Bintulu</td><td data-th='Main Basin (mm)'>Batang Kemena</td><td data-th='Sub River Basin (mm)'>Sg. Sibiu</td><td data-th='Last Update'>17/11/2026 12:45</td><td data-th='wl'>
+          <a href='/index.php/wl-graph/?stationid=3130001_' id='wl' target='_blank'>
+          1.11</a></td><td data-th='Normal'>0.07</td><td data-th='Alert'>3.30</td><td data-th='Warning'>4.30</td><td data-th='Danger'>5.30</td></tr><tr  class='item'><td data-th='No'>88</td><td data-th='Station ID'>3533401</td><td data-th='Station Name'>Sungai Similajau</td><td data-th='District'>Bintulu</td><td data-th='Main Basin (mm)'>Sungai Similajau</td><td data-th='Sub River Basin (mm)'>Sg. Similajau</td><td data-th='Last Update'>17/11/2026 12:45</td><td data-th='wl'>
+          <a href='/index.php/wl-graph/?stationid=3533401_' id='wl' target='_blank'>
+          5.57</a></td><td data-th='Normal'>4.00</td><td data-th='Alert'>8.00</td><td data-th='Warning'>9.00</td><td data-th='Danger'>12.00</td></tr><tr  class='item'><td data-th='No'>89</td><td data-th='Station ID'>3635401</td><td data-th='Station Name'>Kuala Tutong</td><td data-th='District'>Miri</td><td data-th='Main Basin (mm)'>Batang Suai</td><td data-th='Sub River Basin (mm)'>Btg. Suai</td><td data-th='Last Update'>17/11/2026 12:45</td><td data-th='wl'>
+          <a href='/index.php/wl-graph/?stationid=3635001_' id='wl' target='_blank'>
+          2.13</a></td><td data-th='Normal'>0.70</td><td data-th='Alert'>2.50</td><td data-th='Warning'>2.70</td><td data-th='Danger'>2.90</td></tr><tr  class='item'><td data-th='No'>90</td><td data-th='Station ID'>3837401</td><td data-th='Station Name'>Batu Niah Bazaar</td><td data-th='District'>Miri</td><td data-th='Main Basin (mm)'>Sungai Miri</td><td data-th='Sub River Basin (mm)'>Sg. Niah</td><td data-th='Last Update'>17/11/2026 12:45</td><td data-th='wl'>
+          <a href='/index.php/wl-graph/?stationid=3837001_' id='wl' target='_blank'>
+          1.11</a></td><td data-th='Normal'>0.38</td><td data-th='Alert'>2.62</td><td data-th='Warning'>4.72</td><td data-th='Danger'>5.22</td></tr><tr  class='item'><td data-th='No'>91</td><td data-th='Station ID'>4038406</td><td data-th='Station Name'>Bekenu</td><td data-th='District'>Miri</td><td data-th='Main Basin (mm)'>Sungai Sibuti</td><td data-th='Sub River Basin (mm)'>Sg. Sibuti</td><td data-th='Last Update'>17/11/2026 12:45</td><td data-th='wl'>
+          <a href='/index.php/wl-graph/?stationid=4038006_' id='wl' target='_blank'>
+          0.14</a></td><td data-th='Normal'>0.50</td><td data-th='Alert'>1.00</td><td data-th='Warning'>1.20</td><td data-th='Danger'>1.50</td></tr><tr  class='item'><td data-th='No'>92</td><td data-th='Station ID'>4440401</td><td data-th='Station Name'>Miri DID</td><td data-th='District'>Miri</td><td data-th='Main Basin (mm)'>Sungai Miri</td><td data-th='Sub River Basin (mm)'>Sg. Miri</td><td data-th='Last Update'>17/11/2026 12:15</td><td data-th='wl'>
+          <a href='/index.php/wl-graph/?stationid=4440060_' id='wl' target='_blank'>
+          0.91</a></td><td data-th='Normal'>1.40</td><td data-th='Alert'>2.50</td><td data-th='Warning'>2.70</td><td data-th='Danger'>3.00</td></tr><tr  class='item'><td data-th='No'>93</td><td data-th='Station ID'>3945401</td><td data-th='Station Name'>Long Panai</td><td data-th='District'>Miri</td><td data-th='Main Basin (mm)'>Batang Baram</td><td data-th='Sub River Basin (mm)'>Sg. Tutoh</td><td data-th='Last Update'>17/11/2026 12:45</td><td data-th='wl'>
+          <a href='/index.php/wl-graph/?stationid=3945017_' id='wl' target='_blank'>
+          1.54</a></td><td data-th='Normal'>2.00</td><td data-th='Alert'>6.50</td><td data-th='Warning'>7.50</td><td data-th='Danger'>8.00</td></tr><tr  class='item'><td data-th='No'>94</td><td data-th='Station ID'>3152408</td><td data-th='Station Name'>Lio Matu</td><td data-th='District'>Miri</td><td data-th='Main Basin (mm)'>Batang Baram</td><td data-th='Sub River Basin (mm)'>Btg. Baram</td><td data-th='Last Update'>17/11/2026 12:45</td><td data-th='wl'>
+          <a href='/index.php/wl-graph/?stationid=3152011_' id='wl' target='_blank'>
+          0.89</a></td><td data-th='Normal'>0.80</td><td data-th='Alert'>7.00</td><td data-th='Warning'>8.00</td><td data-th='Danger'>9.00</td></tr><tr  class='item'><td data-th='No'>95</td><td data-th='Station ID'>3347401</td><td data-th='Station Name'>Long Akah</td><td data-th='District'>Miri</td><td data-th='Main Basin (mm)'>Batang Baram</td><td data-th='Sub River Basin (mm)'>Btg. Baram</td><td data-th='Last Update'>17/11/2026 12:45</td><td data-th='wl'>
+          <a href='/index.php/wl-graph/?stationid=3347003_' id='wl' target='_blank'>
+          1.30</a></td><td data-th='Normal'>2.15</td><td data-th='Alert'>9.00</td><td data-th='Warning'>10.00</td><td data-th='Danger'>11.00</td></tr><tr  class='item'><td data-th='No'>96</td><td data-th='Station ID'>3744421</td><td data-th='Station Name'>Long Lama</td><td data-th='District'>Miri</td><td data-th='Main Basin (mm)'>Batang Baram</td><td data-th='Sub River Basin (mm)'>Btg. Baram</td><td data-th='Last Update'>17/11/2026 12:45</td><td data-th='wl'>
+          <a href='/index.php/wl-graph/?stationid=3744009_' id='wl' target='_blank'>
+          7.21</a></td><td data-th='Normal'>7.65</td><td data-th='Alert'>14.15</td><td data-th='Warning'>15.15</td><td data-th='Danger'>15.45</td></tr><tr  class='item'><td data-th='No'>97</td><td data-th='Station ID'>4043459</td><td data-th='Station Name'>Benawa</td><td data-th='District'>Miri</td><td data-th='Main Basin (mm)'>Batang Baram</td><td data-th='Sub River Basin (mm)'>Btg. Baram</td><td data-th='Last Update'>17/11/2026 12:45</td><td data-th='wl'>
+          <a href='/index.php/wl-graph/?stationid=4043059' id='wl' target='_blank'>
+          5.25</a></td><td data-th='Normal'>3.50</td><td data-th='Alert'>6.00</td><td data-th='Warning'>7.00</td><td data-th='Danger'>8.00</td></tr><tr  class='item'><td data-th='No'>98</td><td data-th='Station ID'>3541401</td><td data-th='Station Name'>Long Jegan</td><td data-th='District'>Miri</td><td data-th='Main Basin (mm)'>Batang Baram</td><td data-th='Sub River Basin (mm)'>Sg. Tinjar</td><td data-th='Last Update'>17/11/2026 12:45</td><td data-th='wl'>
+          <a href='/index.php/wl-graph/?stationid=3541033_' id='wl' target='_blank'>
+          9.88</a></td><td data-th='Normal'>5.00</td><td data-th='Alert'>10.50</td><td data-th='Warning'>11.50</td><td data-th='Danger'>12.00</td></tr><tr  class='item'><td data-th='No'>99</td><td data-th='Station ID'>3842425</td><td data-th='Station Name'>Long Teru</td><td data-th='District'>Miri</td><td data-th='Main Basin (mm)'>Batang Baram</td><td data-th='Sub River Basin (mm)'>Sg. Tinjar</td><td data-th='Last Update'>17/11/2026 12:45</td><td data-th='wl'>
+          <a href='/index.php/wl-graph/?stationid=3842034_' id='wl' target='_blank'>
+          5.89</a></td><td data-th='Normal'>5.00</td><td data-th='Alert'>6.00</td><td data-th='Warning'>7.00</td><td data-th='Danger'>8.00</td></tr><tr  class='item'><td data-th='No'>100</td><td data-th='Station ID'>4448420</td><td data-th='Station Name'>Nanga Insungai</td><td data-th='District'>Limbang</td><td data-th='Main Basin (mm)'>Sungai Limbang</td><td data-th='Sub River Basin (mm)'>Sg. Mendalam</td><td data-th='Last Update'>17/11/2026 12:15</td><td data-th='wl'>
+          <a href='/index.php/wl-graph/?stationid=4448001_' id='wl' target='_blank'>
+          4.01</a></td><td data-th='Normal'>6.50</td><td data-th='Alert'>8.20</td><td data-th='Warning'>9.10</td><td data-th='Danger'>11.50</td></tr><tr  class='item'><td data-th='No'>101</td><td data-th='Station ID'>4852402</td><td data-th='Station Name'>Sundar</td><td data-th='District'>Limbang</td><td data-th='Main Basin (mm)'>Batang Trusan</td><td data-th='Sub River Basin (mm)'>Btg. Trusan</td><td data-th='Last Update'>17/11/2026 12:45</td><td data-th='wl'>
+          <a href='/index.php/wl-graph/?stationid=4852002_' id='wl' target='_blank'>
+          1.64</a></td><td data-th='Normal'>2.00</td><td data-th='Alert'>3.20</td><td data-th='Warning'>3.40</td><td data-th='Danger'>3.60</td></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr></tr><tr  class='item'><td data-th='No'>102</td><td data-th='Station ID'>1800321WL</td><td data-th='Station Name'>Kampung Entingan</td><td data-th='District'>Samarahan</td><td data-th='Main Basin (mm)'>Batang Samarahan</td><td data-th='Sub River Basin (mm)'>Sg. Entingan</td><td data-th='Last Update'>17/11/2026 13:00</td><td data-th='wl'>
+          <a href='/index.php/wl-graph/?stationid=26571' id='wl' target='_blank'>
+          0.74</a></td><td data-th='Normal'>1.00</td><td data-th='Alert'>2.00</td><td data-th='Warning'>2.50</td><td data-th='Danger'>3.00</td></tr><tr  class='item'><td data-th='No'>103</td><td data-th='Station ID'>1800341WL</td><td data-th='Station Name'>Kampung Mang</td><td data-th='District'>Samarahan</td><td data-th='Main Basin (mm)'>Batang Samarahan</td><td data-th='Sub River Basin (mm)'>Btg. Samarahan</td><td data-th='Last Update'>17/11/2026 13:00</td><td data-th='wl'>
+          <a href='/index.php/wl-graph/?stationid=26572' id='wl' target='_blank'>
+          0.00</a></td><td data-th='Normal'>1.50</td><td data-th='Alert'>2.00</td><td data-th='Warning'>2.50</td><td data-th='Danger'>3.00</td></tr><tr  class='item'><td data-th='No'>104</td><td data-th='Station ID'>1800331WL</td><td data-th='Station Name'>Kampung Lintang Panchor</td><td data-th='District'>Serian</td><td data-th='Main Basin (mm)'>Batang Samarahan</td><td data-th='Sub River Basin (mm)'>Btg. Samarahan</td><td data-th='Last Update'>17/11/2026 09:45</td><td data-th='wl'>
+          <a href='/index.php/wl-graph/?stationid=26575' id='wl' target='_blank'>
+          2.59</a></td><td data-th='Normal'>3.00</td><td data-th='Alert'>5.50</td><td data-th='Warning'>6.00</td><td data-th='Danger'>6.50</td></tr><tr  class='item'><td data-th='No'>105</td><td data-th='Station ID'>1015401</td><td data-th='Station Name'>Entebar</td><td data-th='District'>Sri Aman</td><td data-th='Main Basin (mm)'>Batang Lupar</td><td data-th='Sub River Basin (mm)'>Btg. Undup</td><td data-th='Last Update'>17/11/2026 13:00</td><td data-th='wl'>
+          <a href='/index.php/wl-graph/?stationid=26579' id='wl' target='_blank'>
+          26.15</a></td><td data-th='Normal'>26.00</td><td data-th='Alert'>31.90</td><td data-th='Warning'>32.10</td><td data-th='Danger'>33.50</td></tr><tr  class='item'><td data-th='No'>106</td><td data-th='Station ID'>1813401</td><td data-th='Station Name'>Sebatan</td><td data-th='District'>Betong</td><td data-th='Main Basin (mm)'>Batang Krian</td><td data-th='Sub River Basin (mm)'>Sg. Sebemban</td><td data-th='Last Update'>17/11/2026 13:00</td><td data-th='wl'>
+          <a href='/index.php/wl-graph/?stationid=26584' id='wl' target='_blank'>
+          8.01</a></td><td data-th='Normal'>7.10</td><td data-th='Alert'>9.00</td><td data-th='Warning'>9.60</td><td data-th='Danger'>10.20</td></tr><tr  class='item'><td data-th='No'>107</td><td data-th='Station ID'>4648413</td><td data-th='Station Name'>Batu Danau (RHN)</td><td data-th='District'>Limbang</td><td data-th='Main Basin (mm)'>Sungai Limbang</td><td data-th='Sub River Basin (mm)'>Sg. Limbang</td><td data-th='Last Update'>17/11/2026 13:00</td><td data-th='wl'>
+          <a href='/index.php/wl-graph/?stationid=26599' id='wl' target='_blank'>
+          3.23</a></td><td data-th='Normal'>3.50</td><td data-th='Alert'>5.00</td><td data-th='Warning'>5.40</td><td data-th='Danger'>6.00</td></tr><tr  class='item'><td data-th='No'>108</td><td data-th='Station ID'>4849401</td><td data-th='Station Name'>Lubok Piasau II</td><td data-th='District'>Limbang</td><td data-th='Main Basin (mm)'>Sungai Limbang</td><td data-th='Sub River Basin (mm)'>Sg. Limbang</td><td data-th='Last Update'>17/11/2026 13:00</td><td data-th='wl'>
+          <a href='/index.php/wl-graph/?stationid=26600' id='wl' target='_blank'>
+          1.09</a></td><td data-th='Normal'>0.80</td><td data-th='Alert'>1.20</td><td data-th='Warning'>1.50</td><td data-th='Danger'>2.20</td></tr></table>
+        </table>
+        </div><div id='Modal' class='modal fade text-center'>
+  <div class='modal-dialog'>
+    <div class='modal-content'>
+    </div>
+  </div>
+</div><script>
+$(document).ready( function()
+{
+  //Add this on your call.html page
+    $(".link").click(function()
+    {
+        //if you need the link to be dynamic you can use attributes on the element to set the url
+        var hash = $(this).attr("data-url");
+        console.log("stname = " + hash);
+
+        //set hash on url to whatever it is
+        window.location.hash = hash;
+
+        //Stop event bubbling up DOM
+        event.preventDefault();
+
+        var page = $(this).attr('href');
+        console.log("page = " + page);
+
+        //send a request to the server to retrieve your .html page
+        $.ajax(
+        {
+          method: "GET",
+          url: page,
+          success: function(result)
+          {
+            $(".modal-content").load(result)
+          },
+          error: function(result)
+          {
+            $(".modal-content").html("<div class='error'><span><b> failed to get a response </b></span><p> try again later </p></div>");
+          }
+        });
+    });
+});
+
+//revert url back to previous
+function revertToOriginalURL()
+{
+    var original = window.location.href.substr(0, window.location.href.indexOf('#'));
+    history.replaceState({}, document.title, original);
+}
+
+//when modal is closed revert url back to previous state
+$('.modal').on('hidden.bs.modal', function () {
+    revertToOriginalURL();
+});
+</script>

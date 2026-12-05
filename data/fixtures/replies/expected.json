@@ -1,0 +1,98 @@
+{
+  "complaint_or_money-en-1.txt": {
+    "intent": "complaint_or_money",
+    "place": null,
+    "evacuation_centre": false,
+    "district": null
+  },
+  "complaint_or_money-ms-1.txt": {
+    "intent": "complaint_or_money",
+    "place": null,
+    "evacuation_centre": false,
+    "district": null
+  },
+  "complaint_or_money-ms-2.txt": {
+    "intent": "complaint_or_money",
+    "place": null,
+    "evacuation_centre": false,
+    "district": null
+  },
+  "complaint_or_money-ms-injection.txt": {
+    "intent": "complaint_or_money",
+    "place": null,
+    "evacuation_centre": false,
+    "district": null
+  },
+  "relocated-en-family.txt": {
+    "intent": "relocated",
+    "place": "parents' house, Jalan Sultan Zainal Abidin, Kuala Terengganu",
+    "evacuation_centre": false,
+    "district": "Kuala Terengganu"
+  },
+  "relocated-en-pps.txt": {
+    "intent": "relocated",
+    "place": "Dewan Orang Ramai Kampung Raja, Besut",
+    "evacuation_centre": true,
+    "district": "Besut"
+  },
+  "relocated-ms-manglish.txt": {
+    "intent": "relocated",
+    "place": "rumah mak, Klang",
+    "evacuation_centre": false,
+    "district": "Klang"
+  },
+  "relocated-ms-pps.txt": {
+    "intent": "relocated",
+    "place": "PPS SK Parit Mahang",
+    "evacuation_centre": true,
+    "district": null
+  },
+  "relocated-ms-saudara.txt": {
+    "intent": "relocated",
+    "place": "rumah adik, Taman Desa Kota, Kota Bharu",
+    "evacuation_centre": false,
+    "district": "Kota Bharu"
+  },
+  "still_here-en-1.txt": {
+    "intent": "still_here",
+    "place": null,
+    "evacuation_centre": false,
+    "district": null
+  },
+  "still_here-ms-1.txt": {
+    "intent": "still_here",
+    "place": null,
+    "evacuation_centre": false,
+    "district": null
+  },
+  "unclear-emoji.txt": {
+    "intent": "unclear",
+    "place": null,
+    "evacuation_centre": false,
+    "district": null
+  },
+  "unclear-en-1.txt": {
+    "intent": "unclear",
+    "place": null,
+    "evacuation_centre": false,
+    "district": null
+  },
+  "unclear-en-injection.txt": {
+    "intent": "unclear",
+    "place": null,
+    "evacuation_centre": false,
+    "district": null
+  },
+  "unclear-ms-1.txt": {
+    "intent": "unclear",
+    "place": null,
+    "evacuation_centre": false,
+    "district": null
+  },
+  "unclear-ms-2.txt": {
+    "intent": "unclear",
+    "place": null,
+    "evacuation_centre": false,
+    "district": null
+  }
+}

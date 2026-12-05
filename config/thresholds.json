@@ -1,0 +1,12 @@
+{
+  "levels": ["watch", "warning", "danger"],
+  "jps_expiry_hours": 6,
+  "jps_fresh_hours": 3,
+  "jps_fresh_confidence": 0.9,
+  "jps_old_confidence": 0.6,
+  "jps_stale_confidence": 0.3,
+  "pps_expiry_hours": 3,
+  "pps_confidence": 0.8,
+  "bulletin_min_confidence": 0.7,
+  "conflict_min_confidence": 0.8
+}

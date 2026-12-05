@@ -1,0 +1,16 @@
+# Kod negeri laman JPS publicinfobanjir (satu kod satu baris; # = komen). Diuji 5 Nov 2026: bilangan baris jadual dalam kurungan.
+PLS
+KDH
+PNG
+PRK
+SEL
+WLH
+NSN
+MLK
+JHR
+PHG
+TRG
+KEL
+WLP
+SAB
+SRK

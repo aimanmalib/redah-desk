@@ -1,0 +1,8 @@
+{
+  "normalise": "gpt-5-mini",
+  "classify": "gpt-5-mini",
+  "transcribe": "gpt-4o-mini-transcribe",
+  "realtime": "gpt-realtime-2.1",
+  "compiler": "gpt-6.2-sol",
+  "model_timeout_ms": 8000
+}

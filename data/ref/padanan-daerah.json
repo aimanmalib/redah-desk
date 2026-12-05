@@ -1,0 +1,126 @@
+{
+  "about": "District name table written by Team Redah before the event from three public files: DOSM population_district (1 January 2026), the JPS station registry (data.gov.my flood-warning, February 2024) and the JKM InfoBencana relief-centre page (17 November 2026). Data only. Apply it before matching names by normalised form.",
+  "registry_state": {
+    "W.P. Kuala Lumpur": "WILAYAH PERSEKUTUAN KUALA LUMPUR",
+    "W.P. Labuan": "WILAYAH PERSEKUTUAN LABUAN",
+    "W.P. Putrajaya": "WILAYAH PERSEKUTUAN PUTRAJAYA",
+    "Wp Kuala Lumpur": "WILAYAH PERSEKUTUAN KUALA LUMPUR",
+    "Wp Labuan": "WILAYAH PERSEKUTUAN LABUAN",
+    "Wp Putrajaya": "WILAYAH PERSEKUTUAN PUTRAJAYA",
+    "Penang": "PULAU PINANG",
+    "Pulau Pinang": "PULAU PINANG"
+  },
+  "dosm_to_registry": [
+    {
+      "state": "Perak",
+      "dosm": [
+        "Larut Dan Matang",
+        "Selama"
+      ],
+      "registry": [
+        "Larut Matang dan Selama"
+      ]
+    },
+    {
+      "state": "Selangor",
+      "dosm": [
+        "Ulu Langat"
+      ],
+      "registry": [
+        "Hulu Langat"
+      ]
+    },
+    {
+      "state": "Selangor",
+      "dosm": [
+        "Ulu Selangor"
+      ],
+      "registry": [
+        "Hulu Selangor"
+      ]
+    },
+    {
+      "state": "Pulau Pinang",
+      "dosm": [
+        "Timur Laut"
+      ],
+      "registry": [
+        "Timur Laut Pulau Pinang"
+      ]
+    },
+    {
+      "state": "Pulau Pinang",
+      "dosm": [
+        "Barat Daya"
+      ],
+      "registry": [
+        "Barat Daya Pulau Pinang"
+      ]
+    },
+    {
+      "state": "Kelantan",
+      "dosm": [
+        "Kecil Lojing"
+      ],
+      "registry": [
+        "Gua Musang"
+      ]
+    },
+    {
+      "state": "Perlis",
+      "dosm": [
+        "Perlis"
+      ],
+      "registry": [
+        "Arau",
+        "Kangar",
+        "Padang Besar"
+      ]
+    },
+    {
+      "state": "W.P. Kuala Lumpur",
+      "dosm": [
+        "W.P. Kuala Lumpur"
+      ],
+      "registry": [
+        "Kuala Lumpur"
+      ]
+    },
+    {
+      "state": "W.P. Labuan",
+      "dosm": [
+        "W.P. Labuan"
+      ],
+      "registry": [
+        "Labuan"
+      ]
+    },
+    {
+      "state": "W.P. Putrajaya",
+      "dosm": [
+        "W.P. Putrajaya"
+      ],
+      "registry": [
+        "Putrajaya"
+      ]
+    }
+  ],
+  "split_rule": "Several DOSM rows that map to one registry district are added together. One DOSM row that maps to several registry districts is split equally between them.",
+  "no_station": "DOSM districts with no station in the registry (Machang in Kelantan, and most districts of Sabah and Sarawak) keep their population share inside their state, as PRD section 5 says.",
+  "jkm_to_registry": [
+    {
+      "state": "Perak",
+      "jkm": "Larut, Matang dan Selama",
+      "registry": "Larut Matang dan Selama"
+    }
+  ],
+  "checked": "18 November 2026: with this table, every DOSM district in Peninsular Malaysia and the federal territories matches a registry district except Machang.",
+  "met_to_registry": {
+    "_about": "MetMalaysia warning area names that differ from the JPS registry, measured over 158 recorded thunderstorm and rain warning texts (5 to 24 Nov 2026). Apply before matching by normalised name. Machang has no registry district and stays a desk note.",
+    "Larut Matang": "Larut Matang dan Selama",
+    "Selama": "Larut Matang dan Selama",
+    "Timor Laut": "Timur Laut Pulau Pinang",
+    "Barat Daya": "Barat Daya Pulau Pinang",
+    "Pulau Tioman": "Rompin"
+  }
+}

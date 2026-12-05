@@ -1,0 +1,9 @@
+{
+  "rehearsal": null,
+  "open_pr": true,
+  "compile_timeout_s": 240,
+  "read_only": ["src/engine/", "src/lib/", "src/db/", "config/"],
+  "policy_intents": {
+    "road_closure": "One record per affected district (the corridor stays in the record's quote). Orders to those districts: hold_at_hub with promise date by the rule, and an informational message with the new date only when the date moves (none when the original promise still holds; no question)."
+  }
+}
