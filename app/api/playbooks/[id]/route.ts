@@ -1,4 +1,4 @@
-import { enginePending } from "../../../../src/compiler/approvals";
+import { engineReplanner } from "../../../../src/compiler/replanner";
 import {
   apiError,
   errorMessage,
@@ -17,7 +17,7 @@ export async function PATCH(
     return apiError("Supply enabled as a boolean", 400);
   try {
     playbookPaths(id);
-    await enginePending.setEnabled(id, body.enabled);
+    await engineReplanner.setEnabled(id, body.enabled);
     return Response.json({ id, enabled: body.enabled });
   } catch (error) {
     return apiError(errorMessage(error), 422);

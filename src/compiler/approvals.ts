@@ -29,16 +29,6 @@ export async function runAcceptance(
   return command(root, "npm", ["run", "accept"], { test: true });
 }
 
-function engineMissing(): Promise<never> {
-  return Promise.reject(new Error("engine not merged yet"));
-}
-
-export const enginePending: Replanner = {
-  accept: engineMissing,
-  setEnabled: engineMissing,
-  replan: engineMissing,
-};
-
 const acceptanceNames = [
   "Hold affected orders and notify only when the promise moves",
   "Leave orders outside the affected district alone",

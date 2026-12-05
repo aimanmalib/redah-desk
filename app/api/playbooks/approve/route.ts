@@ -1,5 +1,6 @@
+import { engineReplanner } from "../../../../src/compiler/replanner";
 import { openDb } from "../../../../src/db";
-import { approve, enginePending } from "../../../../src/compiler/approvals";
+import { approve } from "../../../../src/compiler/approvals";
 import {
   apiError,
   errorMessage,
@@ -12,7 +13,7 @@ export async function POST(request: Request) {
   if (typeof body?.runId !== "string") return apiError("Supply a runId", 400);
   const db = openDb();
   try {
-    return Response.json(await approve(db, body.runId, enginePending));
+    return Response.json(await approve(db, body.runId, engineReplanner));
   } catch (error) {
     return apiError(errorMessage(error), 422);
   } finally {
