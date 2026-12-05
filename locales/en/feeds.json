@@ -1,0 +1,15 @@
+{
+  "feeds.title": "Official feeds. <b>What the desk reads.</b>",
+  "feeds.lead": "NADMA's national disaster portal links these feeds from the technical agencies (read on 5 December 2026). The desk reads {reads} of them, takes {notice} from a pasted notice, and does not read {not_yet} yet.",
+  "feeds.group.weather": "Weather",
+  "feeds.group.flood": "Flood and drought",
+  "feeds.group.air": "Air pollution",
+  "feeds.group.roads": "Road closures",
+  "feeds.group.tides": "Tides",
+  "feeds.group.relief": "Relief centres",
+  "feeds.status.reads": "The desk reads it",
+  "feeds.status.not_yet": "Not read yet",
+  "feeds.status.notice_on": "From a pasted notice; its playbook was written by Codex and approved today",
+  "feeds.status.notice_off": "From a pasted notice; no playbook yet",
+  "feeds.note": "Weather warnings are read through the open data service of data.gov.my. A feed the desk does not read changes no parcel."
+}
