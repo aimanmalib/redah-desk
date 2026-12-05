@@ -1,0 +1,5 @@
+{
+  "chat.rules_only": "Rules only",
+  "chat.escalation.unclear": "The buyer’s location remains unclear.",
+  "chat.escalation.complaint_or_money": "The buyer raised a complaint or asked about money."
+}
