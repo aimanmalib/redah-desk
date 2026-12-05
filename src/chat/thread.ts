@@ -3,7 +3,7 @@ import { points } from "../../config/pickup-points.json";
 import type { Db } from "../db";
 import { storeMessage } from "../engine/apply";
 import { engineInChild } from "../engine/child";
-import { decideOrder, decideOrders } from "../engine/loop";
+import type { decideOrder } from "../engine/loop";
 import { now } from "../lib/clock";
 import type { Message, Order } from "../lib/types";
 import { orderById } from "../orders/queries";
@@ -64,6 +64,10 @@ function storeReply(db: Db, message: Message) {
 }
 
 type Decision = NonNullable<Awaited<ReturnType<typeof decideOrder>>>;
+
+function localEngine() {
+  return import(/* turbopackIgnore: true */ "../engine/loop");
+}
 
 function confirm(db: Db, order: Order, reply: Message, decision: Decision) {
   const { action, proposal } = decision;
@@ -188,7 +192,7 @@ async function processReply(
     const decision =
       process.env.NEXT_RUNTIME === "nodejs"
         ? (await engineInChild(["decide", orderId])).decisions[0]
-        : await decideOrder(db, orderId);
+        : await (await localEngine()).decideOrder(db, orderId);
     if (decision && reply.intent !== "unclear") {
       db.transaction(() => confirm(db, original, reply, decision)).immediate();
     }
@@ -223,5 +227,5 @@ export async function handleReply(
 
 export async function timeouts(db: Db) {
   const ids = timedOutOrders(db, now());
-  return ids.length ? decideOrders(db, ids) : [];
+  return ids.length ? (await localEngine()).decideOrders(db, ids) : [];
 }
