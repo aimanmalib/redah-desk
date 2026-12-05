@@ -1,4 +1,5 @@
-export const source = `import type { Playbook } from "../lib/types";
+export const source = `import { holdPromise } from "../engine/promise";
+import type { Playbook } from "../lib/types";
 
 export const meta = {
   id: "road-closure",
@@ -16,26 +17,26 @@ export const propose: Playbook["propose"] = (order, records, context) => {
     && record.status !== "needs_review" && record.status !== "expired");
   if (!active.length) return null;
 
-  const day = 24 * 60 * 60 * 1000;
-  const original = Date.parse(order.promise_date);
-  const expires = Math.max(...active.map((record) => Date.parse(record.expires_at)));
-  const promise = Math.max(original, expires + context.config.promise.handling_days * day);
-  const beyondCap = promise > original + context.config.promise.max_hold_days * day;
+  const baseline =
+    "original_promise_date" in context && typeof context.original_promise_date === "string"
+      ? context.original_promise_date
+      : order.promise_date;
+  const { date, withinLimit } = holdPromise(baseline, records, context.config.promise);
   return {
     order_id: order.id,
     disruption_ids: active.map((record) => record.id),
-    action: beyondCap ? "escalate" : "hold_at_hub",
+    action: withinLimit ? "hold_at_hub" : "escalate",
     reason_code: "road_closure",
     reason_ms: "Jalan ditutup.",
     reason_en: "Road closed.",
     playbook_id: meta.id,
     playbook_version: meta.version,
     needs_buyer_reply: false,
-    ...(beyondCap ? {} : {
+    ...(withinLimit ? {
       status: "held",
-      promise_date: new Date(promise).toISOString(),
-      ...(promise > original ? { message_template_id: "new_promise_date" } : {}),
-    }),
+      promise_date: date,
+      ...(date > order.promise_date ? { message_template_id: "new_promise_date" } : {}),
+    } : {}),
   };
 };
 `;
@@ -49,14 +50,14 @@ import actions from "../../config/actions.json";
 const order = {
   id: "order",
   address: { district: "Jeli", state: "Kelantan" },
-  promise_date: "2026-11-19T00:00:00.000Z",
+  promise_date: "2026-11-19",
 } as Order;
 const record = {
   id: "record",
   type: "road_closure",
   district: "Jeli",
   state: "Kelantan",
-  expires_at: order.promise_date,
+  expires_at: "2026-11-19T00:00:00.000Z",
 } as DisruptionRecord;
 const context = {
   now: new Date("2026-11-18T00:00:00.000Z"),
@@ -69,11 +70,11 @@ const context = {
 it("holds affected orders and informs buyers only when the promise moves", () => {
   expect(propose(order, [record], context)).toMatchObject({
     action: "hold_at_hub",
-    promise_date: "2026-11-20T00:00:00.000Z",
+    promise_date: "2026-11-20",
     message_template_id: "new_promise_date",
     needs_buyer_reply: false,
   });
-  expect(propose({ ...order, promise_date: "2026-11-21T00:00:00.000Z" }, [record], context)?.message_template_id).toBeUndefined();
+  expect(propose({ ...order, promise_date: "2026-11-21" }, [record], context)?.message_template_id).toBeUndefined();
 });
 
 it("ignores expired and out-of-district records and escalates beyond the cap", () => {

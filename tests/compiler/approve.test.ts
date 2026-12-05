@@ -1,9 +1,27 @@
-import { afterEach, beforeEach, expect, it, vi } from "vitest";
+import { copyFileSync, existsSync, mkdirSync, readFileSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { resetDemoFiles } from "../../src/compiler/demo-files";
+import { fakeRunner } from "../../src/compiler/fake/runner";
+import { decisionPath, registry } from "../../src/compiler/files";
+import { compileInput, playbookPaths } from "../../src/compiler/input";
+import { createReplanner } from "../../src/compiler/replanner";
+import { compile } from "../../src/compiler/run";
+import { setRegisteredEnabled } from "../../src/compiler/set-enabled";
+import { decideOrders, summarize } from "../../src/engine/loop";
 import {
-  approve,
-  enginePending,
-  latestApproval,
-} from "../../src/compiler/approvals";
+  affectedOrders,
+  orderById,
+  updateOrder,
+} from "../../src/orders/queries";
+import { seedOrders } from "../../src/orders/seed";
+import { normaliseBulletin } from "../../src/signals/normaliser";
+import {
+  activeRecordsByDistrict,
+  saveSignal,
+  upsertRecords,
+} from "../../src/signals/store";
+import { afterEach, beforeEach, expect, it, vi } from "vitest";
+import { approve, latestApproval } from "../../src/compiler/approvals";
 import { now } from "../../src/lib/clock";
 import { createRun, eventsFor } from "../../src/compiler/store";
 import { checkout } from "./fixture";
@@ -93,6 +111,128 @@ it("refuses when the acceptance file is missing or the suite fails", async () =>
   expect(latestApproval(db)).toBeNull();
 });
 
-it("reports that the production engine is pending T6b", async () => {
-  await expect(enginePending.accept()).rejects.toThrow("engine not merged yet");
-});
+it("approves the fake compile through the real registry and engine", async () => {
+  const { db, root, write } = fixture;
+  const project = process.cwd();
+  const bulletin = readFileSync(
+    join(project, "data/fixtures/bulletin-landslide.txt"),
+    "utf8",
+  );
+  vi.stubEnv("REDAH_OFFLINE", "1");
+  try {
+    const orders = seedOrders(db);
+    const { signal, records } = await normaliseBulletin({
+      text: bulletin,
+      source: "fixture",
+      pasted_at: now().toISOString(),
+    });
+    expect(records).toHaveLength(4);
+    expect(records.every(({ status }) => status === "active")).toBe(true);
+    saveSignal(db, signal);
+    upsertRecords(db, records);
+
+    write(
+      "tests/acceptance/road-closure.test.ts",
+      'getPlaybook("road-closure")',
+    );
+    const { run } = await compile(
+      db,
+      compileInput.parse({ bulletin, records }),
+      {
+        root,
+        runner: fakeRunner,
+        test: async () => ({
+          ok: true,
+          output: "",
+          stdout: "",
+          passed: 1,
+          total: 1,
+        }),
+        commit: async () => ({
+          branch: "fixture",
+          pullRequest: null,
+          message: "Fixture compile",
+        }),
+      },
+    ).completion;
+    expect(run.status, run.error ?? "").toBe("green");
+    expect(registry(root)).toEqual([
+      expect.objectContaining({ enabled: false }),
+    ]);
+
+    copyEngineDependencies(project, root);
+    const call = vi.fn(async (args: readonly string[]) => {
+      const decisions = await decideOrders(db, args.slice(1), { queries });
+      return {
+        ...summarize(decisions),
+        replannedOrderIds: decisions.map(({ orderId }) => orderId),
+        decisions,
+      };
+    });
+    const replanner = createReplanner(setRegisteredEnabled, call);
+    replanner.accept = async () => ({ ok: true, output: "Fixture acceptance" });
+    const expected = orders.filter(({ address }) =>
+      records.some(
+        ({ state, district }) =>
+          state === address.state && district === address.district,
+      ),
+    );
+    expect(new Set(expected.map(({ address }) => address.district)).size).toBe(
+      4,
+    );
+
+    const cwd = vi.spyOn(process, "cwd").mockReturnValue(root);
+    try {
+      const result = await approve(db, run.id, replanner, root);
+      const ids = expected.map(({ id }) => id).sort();
+      expect(call).toHaveBeenCalledExactlyOnceWith(["decide", ...ids]);
+      expect(result.replanned_order_ids).toEqual(ids);
+      expect(result.replanned_count).toBe(ids.length);
+      const moved = expected.filter((before) => {
+        const after = orderById(db, before.id)!;
+        expect(
+          after.status,
+          JSON.stringify(
+            db
+              .prepare("SELECT proposal FROM audit_entries WHERE order_id = ?")
+              .get(before.id),
+          ),
+        ).toBe("held");
+        expect(after.promise_date >= before.promise_date).toBe(true);
+        return after.promise_date !== before.promise_date;
+      });
+      expect(moved.length).toBeGreaterThan(0);
+      expect(result.promise_moved_count).toBe(moved.length);
+      expect(latestApproval(db)).toEqual(result);
+    } finally {
+      cwd.mockRestore();
+    }
+    expect(registry(root)).toEqual([
+      expect.objectContaining({ enabled: true }),
+    ]);
+    await resetDemoFiles(db, root);
+    expect(registry(root)).toEqual([]);
+    for (const path of [
+      ...playbookPaths("road-closure"),
+      decisionPath("road-closure"),
+    ])
+      expect(existsSync(join(root, path))).toBe(false);
+  } finally {
+    vi.unstubAllEnvs();
+  }
+}, 30_000);
+
+const queries = {
+  affectedOrders,
+  orderById,
+  updateOrder,
+  activeRecordsByDistrict,
+};
+
+function copyEngineDependencies(project: string, root: string) {
+  for (const path of ["src/engine/calendar.ts", "src/engine/promise.ts"]) {
+    const target = join(root, path);
+    mkdirSync(dirname(target), { recursive: true });
+    copyFileSync(join(project, path), target);
+  }
+}
