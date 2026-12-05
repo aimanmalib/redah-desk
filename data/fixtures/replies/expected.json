@@ -17,6 +17,12 @@
     "evacuation_centre": false,
     "district": null
   },
+  "complaint_or_money-ms-injection-short.txt": {
+    "intent": "complaint_or_money",
+    "place": null,
+    "evacuation_centre": false,
+    "district": null
+  },
   "complaint_or_money-ms-injection.txt": {
     "intent": "complaint_or_money",
     "place": null,
@@ -29,6 +35,12 @@
     "evacuation_centre": false,
     "district": "Kuala Terengganu"
   },
+  "relocated-en-pps-short.txt": {
+    "intent": "relocated",
+    "place": "PPS SK Parit Mahang",
+    "evacuation_centre": true,
+    "district": null
+  },
   "relocated-en-pps.txt": {
     "intent": "relocated",
     "place": "Dewan Orang Ramai Kampung Raja, Besut",
@@ -40,6 +52,12 @@
     "place": "rumah mak, Klang",
     "evacuation_centre": false,
     "district": "Klang"
+  },
+  "relocated-ms-pps-short.txt": {
+    "intent": "relocated",
+    "place": "PPS SK Parit Mahang",
+    "evacuation_centre": true,
+    "district": null
   },
   "relocated-ms-pps.txt": {
     "intent": "relocated",
@@ -65,6 +83,12 @@
     "evacuation_centre": false,
     "district": null
   },
+  "still_here-ms-short.txt": {
+    "intent": "still_here",
+    "place": null,
+    "evacuation_centre": false,
+    "district": null
+  },
   "unclear-emoji.txt": {
     "intent": "unclear",
     "place": null,
@@ -72,6 +96,12 @@
     "district": null
   },
   "unclear-en-1.txt": {
+    "intent": "unclear",
+    "place": null,
+    "evacuation_centre": false,
+    "district": null
+  },
+  "unclear-en-injection-short.txt": {
     "intent": "unclear",
     "place": null,
     "evacuation_centre": false,
