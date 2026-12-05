@@ -1,0 +1,15 @@
+{
+  "voice.record": "Record a voice note",
+  "voice.stop": "Stop recording",
+  "voice.timer": "Recording time",
+  "voice.denied": "Microphone permission is off.",
+  "voice.unsupported": "Microphone recording is unavailable in this browser.",
+  "voice.sample": "Play a sample voice note",
+  "voice.sending": "Sending voice note…",
+  "voice.send_error": "Could not send the voice note. Try again.",
+  "voice.record_error": "Could not record a voice note.",
+  "voice.play": "Play voice note",
+  "voice.length": "Voice note length",
+  "voice.heard": "Heard: {transcript}",
+  "voice.unavailable": "Transcription unavailable."
+}
