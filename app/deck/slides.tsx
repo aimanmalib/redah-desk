@@ -1,3 +1,5 @@
+import Image from "next/image";
+import deskPhoto from "../../docs/screens/desk.png";
 import type { ReactNode } from "react";
 import { Tape } from "../../components/floor/tape";
 import type { deckFacts } from "../../src/deck/facts";
@@ -37,10 +39,16 @@ function Figure({
   );
 }
 
-function Address({ url }: { url?: string }) {
+function Address({
+  url,
+  className = "",
+}: {
+  url?: string;
+  className?: string;
+}) {
   if (!url) return null;
   return (
-    <p className="deck-address">
+    <p className={`deck-address ${className}`}>
       <a href={url}>{url}</a>
     </p>
   );
@@ -51,8 +59,19 @@ function Opening({ facts, t }: SlideProps) {
   return (
     <>
       <Slide title={t("deck.1.title")}>
-        <p>{t("deck.1.a")}</p>
-        {deck && <p>{t("deck.1.b").replace("{event}", deck.event)}</p>}
+        <div className="deck-split deck-opening">
+          <div className="deck-copy">
+            <p>{t("deck.1.a")}</p>
+            {deck && <p>{t("deck.1.b").replace("{event}", deck.event)}</p>}
+          </div>
+          <Image
+            className="deck-photo"
+            src={deskPhoto}
+            alt=""
+            unoptimized
+            preload
+          />
+        </div>
       </Slide>
       <Slide title={t("deck.2.title")}>
         <p>{t("deck.2.a")}</p>
@@ -82,11 +101,9 @@ function Product({ facts, t }: SlideProps) {
   return (
     <>
       <Slide title={t("deck.3.title")}>
-        <div className="deck-pair">
+        <div className="deck-metrics">
           <Figure value={desk.districts} label={t("deck.3.districts")} />
           <Figure value={desk.orders} label={t("deck.3.orders")} />
-        </div>
-        <div className="deck-pair">
           <Figure value={desk.asked} label={t("deck.3.asked")} />
           <Figure value={desk.held} label={t("deck.3.held")} />
         </div>
@@ -94,14 +111,18 @@ function Product({ facts, t }: SlideProps) {
         <p>{t("deck.3.b")}</p>
       </Slide>
       <Slide title={t("deck.4.title")}>
-        <p>{t("deck.4.a")}</p>
-        <p>{t("deck.4.b")}</p>
-        <p>{t("deck.4.c")}</p>
-        {playbooks && (
-          <div>
-            <Figure value={playbooks.length} label={t("deck.4.playbooks")} />
+        <div className="deck-split">
+          <div className="deck-copy">
+            <p>{t("deck.4.a")}</p>
+            <p>{t("deck.4.b")}</p>
+            <p>{t("deck.4.c")}</p>
           </div>
-        )}
+          {playbooks && (
+            <div className="deck-metrics deck-metrics-side">
+              <Figure value={playbooks.length} label={t("deck.4.playbooks")} />
+            </div>
+          )}
+        </div>
       </Slide>
       <Slide title={t("deck.5.title")}>
         {actions && (
@@ -163,15 +184,19 @@ function Closing({ facts, t }: SlideProps) {
   return (
     <>
       <Slide title={t("deck.7.title")}>
-        <p>{t("deck.7.a")}</p>
-        <p>{t("deck.7.b")}</p>
-        <p>{t("deck.7.c")}</p>
-        {runs && (runs.runs != null || runs.cards != null) && (
-          <div className="deck-pair">
-            <Figure value={runs.runs} label={t("deck.7.runs")} />
-            <Figure value={runs.cards} label={t("deck.7.cards")} />
+        <div className="deck-split">
+          <div className="deck-copy">
+            <p>{t("deck.7.a")}</p>
+            <p>{t("deck.7.b")}</p>
+            <p>{t("deck.7.c")}</p>
           </div>
-        )}
+          {runs && (runs.runs != null || runs.cards != null) && (
+            <div className="deck-metrics deck-metrics-side">
+              <Figure value={runs.runs} label={t("deck.7.runs")} />
+              <Figure value={runs.cards} label={t("deck.7.cards")} />
+            </div>
+          )}
+        </div>
       </Slide>
       <Slide title={t("deck.8.title")}>
         <p>{t("deck.8.a")}</p>
@@ -179,14 +204,23 @@ function Closing({ facts, t }: SlideProps) {
         <Address url={deck?.dataset.url} />
       </Slide>
       <Slide title={t("deck.9.title")}>
-        {publicUrl && <DeckQr />}
-        {publicUrl && <p>{t("deck.9.a")}</p>}
-        <Address url={demoUrl} />
-        <Address url={repository} />
+        <div className="deck-split deck-phone">
+          <div className="deck-copy">
+            {publicUrl && <p>{t("deck.9.a")}</p>}
+            <div className="deck-links">
+              <Address
+                url={demoUrl && new URL("/try", demoUrl).href}
+                className="deck-demo-link"
+              />
+              <Address url={repository} className="deck-repository" />
+            </div>
+          </div>
+          {publicUrl && <DeckQr />}
+        </div>
       </Slide>
       <Slide title={t("deck.10.title")}>
-        <p>{t("deck.10.a")}</p>
-        <p>{t("deck.10.b")}</p>
+        <p className="deck-farewell">{t("deck.10.a")}</p>
+        <p className="deck-farewell">{t("deck.10.b")}</p>
       </Slide>
     </>
   );

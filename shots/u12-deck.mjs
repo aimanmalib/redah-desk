@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
 import { chromium } from "@playwright/test";
 
 const origin = "http://127.0.0.1:3121";
@@ -24,26 +25,37 @@ async function checkSlides(page, mobile) {
       const text = document.createRange();
       text.selectNodeContents(paper);
       const bounds = tape.getBoundingClientRect();
+      const lines = [...text.getClientRects()];
+      const roll = slide.querySelector(".deck-roll");
+      const slideBounds = slide.getBoundingClientRect();
       return {
         width: document.documentElement.scrollWidth,
         height: slide.clientHeight,
-        textFits: [...text.getClientRects()].every(
-          (rect) => rect.right <= bounds.right,
+        figures: [...slide.querySelectorAll(".deck-figure strong")].map(
+          (figure) => Number.parseFloat(getComputedStyle(figure).fontSize),
         ),
-        wraps:
-          text.getBoundingClientRect().height >
-          Number.parseFloat(getComputedStyle(tape).fontSize) * 1.4,
+        textFits: lines.every((rect) => rect.right <= bounds.right - 10),
+        wraps: lines.some((rect) => Math.abs(rect.top - lines[0].top) > 1),
+        rollFits: roll.getBoundingClientRect().bottom <= slideBounds.bottom,
       };
     }),
   );
   assert.equal(layout.length, 10);
-  for (const [index, { width, height, textFits, wraps }] of layout.entries()) {
+  for (const [
+    index,
+    { width, height, figures, textFits, wraps, rollFits },
+  ] of layout.entries()) {
     assert.equal(
       width,
       mobile ? 390 : 1280,
       `slide ${index + 1} document width`,
     );
     if (!mobile) {
+      assert.ok(
+        figures.every((size) => size >= 96),
+        `slide ${index + 1} figure size`,
+      );
+      assert.ok(rollFits, `slide ${index + 1} content fits`);
       assert.equal(height, 720, `slide ${index + 1} height`);
       assert.ok(
         textFits && !wraps,
@@ -78,6 +90,15 @@ try {
   for (let slide = 1; slide <= 10; slide++) await capture(page, slide);
   await checkSlides(page, false);
   await checkKeys(page);
+  const demo = page.locator(".deck-slide:nth-child(9) .deck-demo-link a");
+  const site = JSON.parse(await readFile("config/site.json", "utf8"));
+  assert.equal(await demo.getAttribute("href"), new URL("/try", site.url).href);
+  assert.equal(
+    await page
+      .locator(".deck-slide:first-child .deck-photo")
+      .evaluate((image) => image.complete && image.naturalWidth > 0),
+    true,
+  );
   await page.pdf({
     path: "shots/redah-deck.pdf",
     preferCSSPageSize: true,

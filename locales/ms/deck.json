@@ -7,7 +7,7 @@
   "deck.2.b": "Dalam masa kurang tiga minggu, daerah membuka pusat pemindahan banjir {openings} kali. Tolok sungai memberi amaran dahulu dalam {gauge_warned_first} sahaja.",
   "deck.2.c": "Sumber: flood-signals-my, dataset terbuka yang dibina hari ini oleh skrip tulisan Codex, daripada sebulan bacaan rasmi setiap jam.",
   "deck.3.title": "Meja membaca isyarat rasmi. <b>Kemudian bertindak atas setiap bungkusan.</b>",
-  "deck.3.districts": "daerah di bawah amaran rasmi",
+  "deck.3.districts": "daerah memerlukan tindakan",
   "deck.3.orders": "bungkusan berisiko",
   "deck.3.asked": "menunggu jawapan pembeli",
   "deck.3.held": "ditahan di hab",
