@@ -11,9 +11,9 @@
     "o-0270",
     "o-0299"
   ],
-  "call": false,
+  "call": true,
   "max_calls_per_hour": 60,
   "max_visitors": 40,
-  "landing": false,
+  "landing": true,
   "url_file": ".data/public-url.txt"
 }
