@@ -245,6 +245,10 @@
   }
 }
 
+[data-framed="true"][data-panel="replay"] #replay {
+  min-height: 100dvh;
+}
+
 .replay-layout {
   display: grid;
   grid-template-columns: minmax(0, 3fr) minmax(230px, 1fr);
@@ -262,6 +266,9 @@
 }
 .replay-proof strong {
   font-size: 52px;
+}
+.replay-proof .replay-inline-count {
+  display: inline;
 }
 .replay-proof small {
   display: block;
