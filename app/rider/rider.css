@@ -137,6 +137,10 @@
   white-space: nowrap;
 }
 
+.rider-plate[data-instruction="wait"] + .rider-line {
+  white-space: normal;
+}
+
 .rider-evidence {
   display: inline-block;
   background: var(--muted);
