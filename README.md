@@ -103,10 +103,19 @@ The model reads a pasted notice and sorts a buyer's reply. It never chooses an a
 
 ## Status
 
-Filled at the 15:30 feature freeze from the running build, one line per part of the demo, in four honest grades: works offline with
-recorded data; works live (needs `OPENAI_API_KEY` or network); scripted for the demo; designed but not built. The replay is a
-simulation: recorded public signals, synthetic orders and a simulated courier (`config/sim.json`); its numbers are not measured
-deliveries. Every screen's header names the data mode: live or recorded signals, and synthetic orders.
+This checkout's `npm run demo-reset` reported GREEN with 165 orders needing action across eight districts. `npm test` passed all 291 tests. Live feeds and model calls were outside these checks.
+
+Grades: works offline with recorded data, works live (needs `OPENAI_API_KEY` or network), scripted for the demo, and designed but not built.
+
+- **Signals and hourly desk replay** — works offline with recorded data. JPS, MetMalaysia and JKM snapshots feed the desk and its hour chips. Live polling needs network access.
+- **Parcel decision and consignment audit** — works offline with recorded data. The engine applies the playbook and guard to synthetic orders, and the consignment note shows the decision and its evidence.
+- **Buyer reply in the stage phone** — scripted for the demo. Sample Malay and English replies use recorded classifications in fake-model mode. Free-form classification needs `OPENAI_API_KEY`.
+- **Redirect and rider lane** — works offline with recorded data. A classified relocation reply goes through the engine and guard before the parcel moves to pickup.
+- **Hand-off to a person** — works offline with recorded data. A classified complaint or money request creates an escalation for an operator.
+- **Bulletin, compile run and code view** — scripted for the demo. The offline runner uses the sample landslide bulletin and a prepared road-closure playbook. Fresh generation uses the Codex SDK and requires network access and credentials.
+- **Playbook approval and replanning** — works offline with recorded data. Tests cover approval of the scripted compile through the registry and engine, and refusal when acceptance fails.
+- **Seller appeal pack** — works offline with recorded data. The printable pack gathers the seller's affected orders and their evidence.
+- **Replay comparison** — works offline with recorded data. The three-policy table uses recorded public signals, synthetic orders and a simulated courier (`config/sim.json`). The figures describe simulated deliveries.
 
 ## How Codex was used
 
