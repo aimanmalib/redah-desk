@@ -163,6 +163,7 @@
   "ops.replay.point": "{failed} failed · {late} late",
   "ops.replay.better": "fewer of both ↙",
   "ops.replay.no_human_line": "{share} resolved without a person · {escalations} sent to a person, with the thread",
+  "ops.replay.sensitivity": "At half the assumed failure rates: {low} failed attempts avoided. At one and a half times: {high}.",
   "ops.replay.avoided_vs": "fewer failed attempts than {policy}",
   "ops.replay.fewer_late": "fewer late orders than {policy}",
   "ops.lane.cause.reply": "buyer reply",

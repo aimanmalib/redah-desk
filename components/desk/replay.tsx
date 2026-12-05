@@ -1,5 +1,8 @@
 "use client";
 
+import { usePathname } from "next/navigation";
+import { useEffect, useState } from "react";
+import type { SensitivityResult } from "../../src/replay/sensitivity";
 import type { ReplaySummary } from "../../src/lib/types";
 import { fill } from "../../src/desk/format";
 import { useLocale } from "../locale-provider";
@@ -53,12 +56,59 @@ export function Replay({
                   escalations: agent.escalations,
                 })}
               </p>
+              <ReplaySensitivity />
             </div>
           )}
         </div>
       )}
       {!framed && !!results.length && <ReplayMetrics results={results} />}
     </Panel>
+  );
+}
+
+function ReplaySensitivity() {
+  return usePathname() === "/ops" ? <OpsReplaySensitivity /> : null;
+}
+
+function OpsReplaySensitivity() {
+  const [results, setResults] = useState<SensitivityResult[]>([]);
+  useEffect(() => {
+    const request = new AbortController();
+    void fetch("/api/replay/sensitivity", { signal: request.signal })
+      .then(async (response) => {
+        if (response.ok) setResults(await response.json());
+      })
+      .catch(() => {});
+    return () => request.abort();
+  }, []);
+  return <ReplaySensitivityLine results={results} />;
+}
+
+export function ReplaySensitivityLine({
+  results,
+}: {
+  results: SensitivityResult[];
+}) {
+  const { t } = useLocale();
+  const low = results.find(({ factor }) => factor === 0.5);
+  const high = results.find(({ factor }) => factor === 1.5);
+  if (results.length !== 2 || !low || !high) return null;
+
+  const values = { "{low}": low.avoided, "{high}": high.avoided };
+  return (
+    <div className="text-[15px] text-ink-3">
+      {t("ops.replay.sensitivity")
+        .split(/({low}|{high})/)
+        .map((part) =>
+          part === "{low}" || part === "{high}" ? (
+            <span className="font-bold" key={part}>
+              {values[part]}
+            </span>
+          ) : (
+            part
+          ),
+        )}
+    </div>
   );
 }
 

@@ -1,0 +1,14 @@
+[
+  {
+    "factor": 0.5,
+    "agent_failed": 53,
+    "deliver_anyway_failed": 61,
+    "avoided": 8
+  },
+  {
+    "factor": 1.5,
+    "agent_failed": 171,
+    "deliver_anyway_failed": 409,
+    "avoided": 238
+  }
+]

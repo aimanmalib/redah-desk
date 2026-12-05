@@ -11,28 +11,46 @@ import {
 import { buildHours } from "../src/replay/hours";
 import { policies } from "../src/replay/metrics";
 import { runScenario } from "../src/replay/runner";
+import { writeSensitivity } from "../src/replay/sensitivity";
 
-async function main() {
+function readArgs() {
   const { values } = parseArgs({
     options: {
       scenario: { type: "string", default: config.scenario },
       policy: { type: "string" },
       all: { type: "boolean" },
       hours: { type: "boolean" },
+      sensitivity: { type: "boolean" },
     },
   });
   if (
-    [values.hours, values.all, values.policy !== undefined].filter(Boolean)
-      .length !== 1 ||
+    [
+      values.hours,
+      values.all,
+      values.sensitivity,
+      values.policy !== undefined,
+    ].filter(Boolean).length !== 1 ||
     (values.policy !== undefined &&
       !policies.some((policy) => policy === values.policy))
   ) {
     throw new Error(
-      "Use --scenario <name> with one of --hours, --all or --policy <agent|deliver_anyway|hold_all>",
+      "Use --scenario <name> with one of --hours, --all, --sensitivity or --policy <agent|deliver_anyway|hold_all>",
     );
   }
 
+  return values;
+}
+
+async function main() {
+  const values = readArgs();
   const scenario = await loadScenario(values.scenario);
+  if (values.sensitivity) {
+    const path = replayPath(values.scenario, "sensitivity");
+    const results = await writeSensitivity(path, scenario);
+    console.table(results);
+    console.log(`Wrote replay sensitivity results to ${path}`);
+    return;
+  }
   if (values.hours) {
     const entries = await buildHours(scenario, clock.demo_now);
     const path = replayPath(values.scenario, "hours");

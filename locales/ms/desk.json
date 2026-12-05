@@ -163,6 +163,7 @@
   "ops.replay.point": "{failed} gagal · {late} lewat",
   "ops.replay.better": "kurang kedua-duanya ↙",
   "ops.replay.no_human_line": "{share} selesai tanpa pegawai · {escalations} dihantar kepada pegawai, dengan perbualan",
+  "ops.replay.sensitivity": "Pada separuh kadar gagal andaian: {low} cubaan gagal dielakkan. Pada satu setengah kali: {high}.",
   "ops.replay.avoided_vs": "kurang cubaan gagal berbanding {policy}",
   "ops.replay.fewer_late": "kurang pesanan lewat berbanding {policy}",
   "ops.lane.cause.reply": "balasan pembeli",

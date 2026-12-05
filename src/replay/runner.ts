@@ -153,6 +153,14 @@ export async function runScenario(
   scenario: Scenario,
   overrides: Partial<Options> = {},
 ) {
+  return compareSummaries(await runPolicies(scenario, policies, overrides));
+}
+
+export async function runPolicies(
+  scenario: Scenario,
+  selected: readonly ReplayPolicy[],
+  overrides: Partial<Options> = {},
+) {
   const options = {
     seed: seedOrders,
     courier: config,
@@ -163,12 +171,12 @@ export async function runScenario(
   const playbooks = await loadEnabledPlaybooks();
   const results = [];
   try {
-    for (const policy of policies) {
+    for (const policy of selected) {
       results.push(
         await simulatePolicy(scenario, policy, options, hours, playbooks),
       );
     }
-    return compareSummaries(results);
+    return results;
   } finally {
     setNow(null);
   }

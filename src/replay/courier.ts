@@ -2,7 +2,7 @@ import { createHash } from "node:crypto";
 import type config from "../../config/sim.json";
 import type { Level } from "../lib/types";
 
-export type Courier = typeof config;
+export type Courier = Omit<typeof config, "scenario" | "sensitivity_factors">;
 
 export function seededDraw(
   seed: number,
