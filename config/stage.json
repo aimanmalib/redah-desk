@@ -1,0 +1,141 @@
+{
+  "autoplay_seconds": 25,
+  "beats": [
+    {
+      "id": "signals",
+      "rail": 1,
+      "ops": "/ops",
+      "chat": null,
+      "rider": null,
+      "side": null,
+      "focus": [],
+      "headline": "stage.beat.signals.headline",
+      "caption": "stage.beat.signals.caption",
+      "status": {}
+    },
+    {
+      "id": "decision",
+      "rail": 2,
+      "ops": "/ops?order=o-0195",
+      "chat": "/chat/o-0195",
+      "rider": "/rider/Kuala%20Selangor?order=o-0195",
+      "side": null,
+      "focus": ["buyer"],
+      "headline": "stage.beat.decision.headline",
+      "caption": "stage.beat.decision.caption",
+      "status": {
+        "buyer": "stage.beat.decision.buyer",
+        "rider": "stage.beat.decision.rider"
+      }
+    },
+    {
+      "id": "buyer",
+      "rail": 3,
+      "ops": "/ops?order=o-0195",
+      "chat": "/chat/o-0195",
+      "rider": "/rider/Kuala%20Selangor?order=o-0195",
+      "side": null,
+      "focus": ["buyer"],
+      "headline": "stage.beat.buyer.headline",
+      "caption": "stage.beat.buyer.caption",
+      "status": {
+        "buyer": "stage.beat.buyer.buyer",
+        "rider": "stage.beat.buyer.rider"
+      }
+    },
+    {
+      "id": "redirect",
+      "rail": 4,
+      "ops": "/ops?order=o-0195",
+      "chat": "/chat/o-0195",
+      "rider": "/rider/Kuala%20Selangor?order=o-0195",
+      "side": null,
+      "focus": ["rider"],
+      "headline": "stage.beat.redirect.headline",
+      "caption": "stage.beat.redirect.caption",
+      "status": {
+        "buyer": "stage.beat.redirect.buyer",
+        "rider": "stage.beat.redirect.rider"
+      }
+    },
+    {
+      "id": "person",
+      "rail": 5,
+      "ops": "/ops?order=o-0209",
+      "chat": "/chat/o-0209",
+      "rider": "/rider/Kuala%20Selangor?order=o-0209",
+      "side": null,
+      "focus": ["buyer"],
+      "headline": "stage.beat.person.headline",
+      "caption": "stage.beat.person.caption",
+      "status": {
+        "buyer": "stage.beat.person.buyer",
+        "rider": "stage.beat.person.rider"
+      },
+      "personas": {
+        "buyer": {
+          "name": "Irfan Azmi",
+          "place": "Kuala Selangor"
+        }
+      }
+    },
+    {
+      "id": "compile",
+      "rail": 6,
+      "ops": "/ops?follow=bulletin",
+      "chat": null,
+      "rider": null,
+      "side": "/ops?only=compiler",
+      "focus": [],
+      "headline": "stage.beat.compile.headline",
+      "caption": "stage.beat.compile.caption",
+      "status": {}
+    },
+    {
+      "id": "approve",
+      "rail": 6,
+      "ops": "/ops?follow=bulletin",
+      "chat": null,
+      "rider": null,
+      "side": "/ops?only=compiler",
+      "focus": [],
+      "headline": "stage.beat.approve.headline",
+      "caption": "stage.beat.approve.caption",
+      "status": {}
+    },
+    {
+      "id": "seller",
+      "rail": 7,
+      "ops": "/seller/s-0012",
+      "chat": null,
+      "rider": null,
+      "side": null,
+      "focus": [],
+      "headline": "stage.beat.seller.headline",
+      "caption": "stage.beat.seller.caption",
+      "status": {}
+    },
+    {
+      "id": "replay",
+      "rail": 7,
+      "ops": "/ops?panel=replay",
+      "chat": null,
+      "rider": null,
+      "side": null,
+      "focus": [],
+      "headline": "stage.beat.replay.headline",
+      "caption": "stage.beat.replay.caption",
+      "status": {}
+    }
+  ],
+  "personas": {
+    "buyer": {
+      "name": "Maya Ravi",
+      "place": "Kuala Selangor"
+    },
+    "rider": {
+      "name": "Hafiz",
+      "place": "Kuala Selangor"
+    }
+  }
+}
