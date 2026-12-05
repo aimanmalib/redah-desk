@@ -124,6 +124,11 @@
   [data-framed="true"] .district-board li a {
     grid-template-columns: minmax(0, 1fr) auto auto;
   }
+  [data-framed="true"] .viewing-hour .district-board li a {
+    line-height: 1.2;
+    row-gap: 1px;
+    padding-block: 2px;
+  }
   [data-framed="true"] .district-evidence {
     display: block;
   }
@@ -146,6 +151,29 @@
   .desk-shell[data-framed="true"]
     .desk-proximity:has(.consignment, .bulletin-sheet) {
     padding-bottom: 14px;
+  }
+  [data-framed="true"] .bulletin-sheet {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    height: 184px;
+    padding: 0;
+  }
+  [data-framed="true"] .bulletin-sheet > div {
+    padding: 8px 12px;
+    overflow-y: auto;
+  }
+  [data-framed="true"] .bulletin-sheet > div + div {
+    border-inline-start: 2px solid var(--foreground);
+  }
+  [data-framed="true"] .bulletin-sheet .desk-ruled {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 16px;
+  }
+  [data-framed="true"] .bulletin-sheet .desk-ruled > li {
+    padding-block: 2px;
+    font-size: 13px;
+    line-height: 1.2;
   }
 }
 @media (max-width: 640px) {

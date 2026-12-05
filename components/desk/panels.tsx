@@ -10,7 +10,6 @@ import {
   reasonText,
   type Translate,
 } from "../../src/desk/format";
-import { Sheet } from "../floor/sheet";
 import { Button } from "../ui/button";
 import { Textarea } from "../ui/textarea";
 import { LevelChip, Panel } from "./shared";
@@ -111,7 +110,7 @@ export function Bulletin({
                 {record.district ?? t("ops.bulletin.no_district")}
               </strong>{" "}
               <LevelChip level={record.level} t={t} />
-              <blockquote>{record.quote}</blockquote>
+              {!sheet && <blockquote>{record.quote}</blockquote>}
               <p>
                 {fill(
                   t(
@@ -150,16 +149,15 @@ export function Bulletin({
   );
   if (sheet)
     return (
-      <Sheet
-        title={t("ops.bulletin.pasted")}
-        className="bulletin-sheet"
-        stamp={t("ops.stamp.evidence")}
-      >
-        <p className="font-semibold">
-          {bulletin?.text.split("\n")[0] ?? t("ops.bulletin.none")}
-        </p>
-        {records}
-      </Sheet>
+      <section className="floor-sheet bulletin-sheet">
+        <div>
+          <h2>{t("ops.bulletin.pasted")}</h2>
+          <p className="whitespace-pre-line">
+            {bulletin?.text.replace(/\n\s*\n/g, "\n") ?? t("ops.bulletin.none")}
+          </p>
+        </div>
+        {records && <div>{records}</div>}
+      </section>
     );
   return (
     <Panel id="bulletin" title={t("ops.bulletin")}>
