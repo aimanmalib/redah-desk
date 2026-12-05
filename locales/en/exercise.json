@@ -1,0 +1,21 @@
+{
+  "exercise.title": "Tabletop exercise: <b>{date}.</b>",
+  "exercise.lead": "The recorded flood, replayed as a tabletop exercise. Each change in the official signals is an inject; under it, what the desk would do. Nothing on this page is applied to a parcel.",
+  "exercise.inject": "Inject",
+  "exercise.cleared": "no longer at warning",
+  "exercise.response": "Desk response",
+  "exercise.total": "{n} parcels need action",
+  "exercise.delta_up": "{n} more parcels need action",
+  "exercise.delta_down": "{n} fewer parcels need action",
+  "exercise.quiet": "No change from {from} to {to}.",
+  "exercise.after": "After the exercise",
+  "exercise.sum.districts": "districts at warning or danger",
+  "exercise.sum.parcels": "parcels need action",
+  "exercise.by_source": "Level set by: river gauges in {gauges} districts, relief centres in {centres}, weather warnings in {warnings}.",
+  "exercise.discuss": "To discuss",
+  "exercise.q1": "Who answers the buyers who did not reply?",
+  "exercise.q2": "Which hub holds these parcels, and for how many days?",
+  "exercise.q3": "Which notice today had no playbook?",
+  "exercise.sim": "Recorded official signals, synthetic orders. The desk's field exercise would be shadow mode on one hub: proposals shown, people decide.",
+  "exercise.none": "No recorded window has been replayed yet."
+}
