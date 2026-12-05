@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { cookies } from "next/headers";
+import { cookies, headers } from "next/headers";
 import { Suspense, type ReactNode } from "react";
 import { Header } from "../components/header";
 import { LocaleProvider } from "../components/locale-provider";
@@ -32,6 +32,7 @@ async function LocalizedLayout({ children }: { children: ReactNode }) {
         <LocaleProvider locale={locale} dictionary={getDictionary(locale)}>
           <Suspense>
             <Header
+              publicView={(await headers()).get("x-redah-public") === "1"}
               mode={mode()}
               demoNow={clock.demo_now}
               offlineModel={process.env.REDAH_FAKE_MODEL === "1"}

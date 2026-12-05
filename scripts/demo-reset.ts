@@ -1,6 +1,7 @@
 import { resetDemoFiles } from "../src/compiler/demo-files";
 import { checkDemoState, resetDemoData } from "../src/compiler/demo-state";
 import { openDb } from "../src/db";
+import { resetTryVisitors } from "../src/public/visitors";
 
 async function main() {
   process.env.REDAH_OFFLINE = "1";
@@ -8,6 +9,7 @@ async function main() {
   try {
     await resetDemoFiles(db);
     await resetDemoData(db);
+    console.log(`Removed ${resetTryVisitors(db)} try visitors.`);
     const {
       dangerDistricts,
       needsAction,

@@ -1,0 +1,8 @@
+{
+  "orders": [],
+  "call": false,
+  "max_calls_per_hour": 60,
+  "max_visitors": 40,
+  "landing": false,
+  "url_file": ".data/public-url.txt"
+}

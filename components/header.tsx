@@ -10,10 +10,12 @@ export function Header({
   mode,
   demoNow,
   offlineModel,
+  publicView,
 }: {
   mode: DataMode;
   demoNow: string;
   offlineModel: boolean;
+  publicView?: boolean;
 }) {
   const { locale, t } = useLocale();
   const query = useSearchParams();
@@ -30,29 +32,37 @@ export function Header({
   const followed = query.get("order") ?? "demo";
   return (
     <header className="desk-header">
-      <Link href="/ops" className="wordmark">
-        {t("app.name")}
-      </Link>
-      <nav className="flex flex-wrap gap-3">
-        <Link
-          href="/ops"
-          aria-current={pathname === "/ops" ? "page" : undefined}
-        >
-          {t("nav.ops")}
-        </Link>
-        <Link
-          href="/seller/demo"
-          aria-current={pathname.startsWith("/seller/") ? "page" : undefined}
-        >
-          {t("nav.seller")}
-        </Link>
-        <Link
-          href={`/chat/${encodeURIComponent(followed)}`}
-          aria-current={pathname.startsWith("/chat/") ? "page" : undefined}
-        >
-          {t("nav.chat")}
-        </Link>
-      </nav>
+      {publicView ? (
+        <strong className="wordmark">{t("app.name")}</strong>
+      ) : (
+        <>
+          <Link href="/ops" className="wordmark">
+            {t("app.name")}
+          </Link>
+          <nav className="flex flex-wrap gap-3">
+            <Link
+              href="/ops"
+              aria-current={pathname === "/ops" ? "page" : undefined}
+            >
+              {t("nav.ops")}
+            </Link>
+            <Link
+              href="/seller/demo"
+              aria-current={
+                pathname.startsWith("/seller/") ? "page" : undefined
+              }
+            >
+              {t("nav.seller")}
+            </Link>
+            <Link
+              href={`/chat/${encodeURIComponent(followed)}`}
+              aria-current={pathname.startsWith("/chat/") ? "page" : undefined}
+            >
+              {t("nav.chat")}
+            </Link>
+          </nav>
+        </>
+      )}
       {mode === "recorded" ? (
         <span title={t("header.data_recorded.title")}>
           {t("header.data_recorded").replace("{time}", time)}
