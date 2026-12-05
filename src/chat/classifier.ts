@@ -2,7 +2,7 @@ import { z } from "zod";
 import models from "../../config/models.json";
 import sources from "../../config/sources.json";
 import type { Address, ClassifiedReply } from "../lib/types";
-import { getModel } from "../lib/model";
+import { getModel, type Model } from "../lib/model";
 import { matchDistrict, stateName } from "../signals/districts";
 
 const schema = z.strictObject({
@@ -59,6 +59,7 @@ function classifierInput(text: string, { district, state }: Destination) {
 export async function classifyReply(
   text: string,
   destination: Destination,
+  model?: Model,
 ): Promise<ClassifiedReply & { reason?: string }> {
   if (!text.trim()) return unclearReply;
   let timer: ReturnType<typeof setTimeout> | undefined;
@@ -67,14 +68,14 @@ export async function classifyReply(
       timer = setTimeout(reject, models.model_timeout_ms);
     });
     const input = classifierInput(text, destination);
-    const model = getModel();
+    const chosen = model ?? getModel();
     if (process.env.REDAH_FAKE_MODEL === "1") {
       return schema.parse(
-        await Promise.race([model.classify(schema, input), deadline]),
+        await Promise.race([chosen.classify(schema, input), deadline]),
       );
     }
     const { state, multiple_addresses, ...output } = await Promise.race([
-      model.classify(liveSchema, input),
+      chosen.classify(liveSchema, input),
       deadline,
     ]);
     const reply = schema.parse(output);
