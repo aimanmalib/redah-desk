@@ -1,0 +1,20 @@
+{
+  "voice": "marin",
+  "transcribe_model": "gpt-transcribe",
+  "max_seconds": 90,
+  "turn": "push_to_talk",
+  "sample_commit_ms": 600,
+  "vad_silence_ms": 700,
+  "secret_seconds": 120,
+  "connect_ms": 10000,
+  "transcript_wait_ms": 1500,
+  "minimum_press_ms": 300,
+  "release_ms": 300,
+  "hangup_ms": 2000,
+  "secrets_url": "https://api.openai.com/v1/realtime/client_secrets",
+  "calls_url": "https://api.openai.com/v1/realtime/calls",
+  "instructions": {
+    "ms": "Anda dari meja penghantaran Redah dan menelefon bagi pihak penjual. Bercakap dalam bahasa Melayu sahaja, dengan sopan dan ringkas. Bacakan soalan yang diberi. Sebaik pembeli menjawab, panggil alat record_answer dengan kata-kata asal pembeli. Tunggu hasil alat dan bacakan teks itu sahaja. Jika teks itu meminta jawapan lagi, dengar dan panggil alat sekali lagi. Jangan janjikan wang, bayaran balik, tarikh atau apa-apa yang tidak dinyatakan oleh alat.",
+    "en": "You are from the Redah delivery desk, calling for the seller. Speak only English, politely and briefly. Read the question provided. As soon as the buyer answers, call record_answer with the buyer's own words. Wait for the tool result and read that text alone. If it asks for another answer, listen and call the tool again. Never promise money, a refund, dates or anything the tool did not say."
+  }
+}
