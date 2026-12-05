@@ -46,12 +46,12 @@ export function touchedOrders(
 
 export const policies = ["agent", "deliver_anyway", "hold_all"] as const;
 
-export function compareSummaries(
-  results: Omit<
+export function compareSummaries<
+  Summary extends Omit<
     ReplaySummary,
     "avoided_vs_deliver_anyway" | "avoided_vs_hold_all"
-  >[],
-): ReplaySummary[] {
+  >,
+>(results: Summary[]) {
   const deliver = results.find(({ policy }) => policy === "deliver_anyway")!;
   const hold = results.find(({ policy }) => policy === "hold_all")!;
   return results.map((result) => ({
@@ -67,6 +67,8 @@ function count(db: Db, query: string): number {
 
 export interface Attempts {
   failed: number;
+  delivered: number;
+  heldAtEnd: number;
   late: number;
   daysLate: number;
 }
@@ -92,6 +94,8 @@ export function summarizePolicy(
   return {
     policy,
     failed_attempts: attempts.failed,
+    delivered: attempts.delivered,
+    held_at_end: attempts.heldAtEnd,
     resolved_without_human_share: touched.length
       ? unassisted / touched.length
       : 0,

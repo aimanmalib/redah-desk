@@ -1,6 +1,8 @@
 {
   "policy": "deliver_anyway",
   "failed_attempts": 163,
+  "delivered": 2000,
+  "held_at_end": 0,
   "resolved_without_human_share": 1,
   "escalations": 0,
   "messages_sent": 0,

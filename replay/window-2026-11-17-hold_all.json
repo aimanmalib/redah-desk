@@ -1,6 +1,8 @@
 {
   "policy": "hold_all",
   "failed_attempts": 68,
+  "delivered": 1335,
+  "held_at_end": 665,
   "resolved_without_human_share": 1,
   "escalations": 0,
   "messages_sent": 0,
