@@ -1,6 +1,6 @@
 {
   "landing.hero": "Setiap bungkusan dapat <b>keputusannya sendiri</b>\nketika sungai naik.",
-  "landing.sub": "Dibina untuk meja penghantaran sebuah marketplace. Redah membaca isyarat banjir rasmi, bertanya pembeli dahulu, dan menulis peraturan baharu sebagai kod yang diuji.",
+  "landing.sub": "Dibina untuk meja penghantaran sebuah marketplace. Redah membaca isyarat banjir rasmi, menahan bungkusan dahulu, kemudian bertanya pembeli, dan menulis peraturan baharu sebagai kod yang diuji.",
   "landing.stage": "Buka pentas",
   "landing.desk": "Buka meja",
   "landing.try": "Cuba di telefon anda: imbas dan jawab panggilan.",
@@ -44,5 +44,8 @@
   "landing.today.type.ribut": "ribut",
   "landing.built": "Cara Codex membina ini hari ini: {runs} larian atas {cards} kad tugas.",
   "landing.more.exercise": "Banjir yang dirakam sebagai latihan meja",
-  "landing.more.sources": "Suapan rasmi yang meja baca"
+  "landing.more.sources": "Suapan rasmi yang meja baca",
+  "landing.more.evals": "Prestasi setiap model pada prompt meja sendiri",
+  "landing.more.deck": "Slaid pembentangan",
+  "landing.more.rider": "Senarai larian rider"
 }

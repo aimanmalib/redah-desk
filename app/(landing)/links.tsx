@@ -1,3 +1,4 @@
+import { existsSync } from "node:fs";
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { z } from "zod";
@@ -27,6 +28,11 @@ export async function LandingLinks({
   publicRequest: boolean;
 }) {
   const totals = await builtTotals();
+  const optionalPages = publicRequest
+    ? []
+    : ["evals", "deck", "rider"].filter((page) =>
+        existsSync(join(process.cwd(), "app", page, "page.tsx")),
+      );
   return (
     <>
       {totals && (
@@ -44,6 +50,15 @@ export async function LandingLinks({
           <a className="underline underline-offset-2" href="/sources">
             {t("landing.more.sources")}
           </a>
+          {optionalPages.map((page) => (
+            <a
+              key={page}
+              className="underline underline-offset-2"
+              href={`/${page}`}
+            >
+              {t(`landing.more.${page}`)}
+            </a>
+          ))}
         </p>
       )}
     </>
