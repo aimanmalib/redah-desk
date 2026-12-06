@@ -14,5 +14,13 @@
     "priority": 0,
     "approved_by": null,
     "approved_at": null
+  },
+  {
+    "id": "road-closure",
+    "version": 1,
+    "enabled": false,
+    "priority": 0,
+    "approved_by": null,
+    "approved_at": null
   }
 ]
